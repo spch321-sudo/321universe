@@ -1,1 +1,25 @@
-# 321universe
+# 321認識宇宙
+
+認識神所造的宇宙和星系，認識銀河系、太陽系，和地球在宇宙裡的位置與角色。
+
+| 分頁 | 內容 | 來源檔 |
+|---|---|---|
+| 宇宙 | 十篇短文（經文、想一想、禱告），每天一節經文 | `src/read.txt` |
+| 我們在哪裡 | 宇宙地址八層：地球 → 地月系 → 太陽系 → 鄰近恆星 → 銀河系 → 本星系群 → 超星系團 → 可觀測宇宙 | `src/ladder.txt` |
+| 太陽系 | 太陽、八大行星、月亮、冥王星；軌道、大小、距離三種比較 | `src/solar.txt` |
+| 星系星空 | 八個星系、聖經裡的星空六則 | `src/galaxies.txt`、`src/sky.txt` |
+| 我的 | 小測驗（題庫 `src/quiz.txt`）、設定、資料來源 | |
+
+## 製作
+
+```
+python3 tools/build.py   # 產生 data/、index.html、sw.js、version.json 和 sc/
+```
+
+- 繁體是唯一的來源；簡體版由 OpenCC 轉字，另照 `src/words_sc.txt` 換成大陸通行的天文名詞。
+- 不要手改 `index.html`、`data/`、`sc/`，改 `tools/index.html` 和 `src/` 以後重跑 `build.py`。
+- 程式一律用 ES5。`tts321.js`、`bgm321.js`、`spk.css` 是各 321 App 共用的模組，不在這裡修改。
+- 圖都是程式畫的示意圖（`tools/index.html` 裡的 planet、galaxy、scene），不是照片。
+- 經文：和合本。`img/cover-en.jpg` 是英文版主視覺，英文版還沒做。
+
+貴格會新埔教會 · 國度321空中團契
