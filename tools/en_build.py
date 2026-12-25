@@ -67,7 +67,7 @@ def _en():
         if None in ts: print('!! 英文經文取不到', k); ts = [t for t in ts if t]
         VEN[k] = ['%s %d:%s' % ({'Psalms': 'Psalm'}.get(bk['en'], bk['en']), c, str(a) if a == z else '%d-%d' % (a, z)), ' '.join(ts)]
     E = ROOT + '/en'
-    dump(E + '/data', 'text.json', {'read': RE, 'solar': secs(P[0]), 'ladder': secs(P[1]), 'gal': secs(P[2]), 'sky': secs(P[3]), 'quiz': QE, 'verses': VEN})
+    dump(E + '/data', 'text.json', {'read': RE, 'solar': addph(secs(P[0]), 'b', 1), 'ladder': secs(P[1]), 'gal': addph(secs(P[2]), 'g', 1), 'sky': addph(secs(P[3]), 'k', 1), 'quiz': QE, 'verses': VEN})
     h = re.sub(r'/\* ──.*?── \*/', '', tpl)
     for x in [x for x in rd('src/en/patch.txt').split('\n@@@@\n') if x.strip()]:
         a, b2 = x.strip('\n').split('\n====\n')
@@ -77,7 +77,7 @@ def _en():
     for a, b2 in sorted(UI, key=lambda x: -len(x[0])): h = h.replace(a, b2)
     for x, y in [('lang="zh-TW"', 'lang="en"'), ('href="favicon.png"', 'href="../favicon.png"'), ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
                  ('href="spk.css', 'href="../spk.css'), ('src="tts321.js', 'src="../tts321.js'), ('src="bgm321.js', 'src="../bgm321.js'),
-                 ('img/cover-tc.jpg', '../img/cover-en.jpg'), ("icon:'icon-512.png'", "icon:'../icon-512.png'"), ("'version.json?t='", "'../version.json?t='"),
+                 ('img/cover-tc.jpg', '../img/cover-en.jpg'), ('img/nasa/', '../img/nasa/'), ("icon:'icon-512.png'", "icon:'../icon-512.png'"), ("'version.json?t='", "'../version.json?t='"),
                  ("register('sw.js')", "register('../sw.js')"), ("REF321.init({lang:'tc'})", "REF321.init({lang:'en'})"), ('@@LANG@@', 'en'),
                  ('"PingFang TC","Noto Sans TC","Microsoft JhengHei",', '"Segoe UI",Roboto,"Helvetica Neue",')]:
         if x not in h: print('!! 英文版樣板找不到', x)

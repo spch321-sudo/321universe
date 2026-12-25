@@ -67,12 +67,23 @@ def sections(f):
             if r: cur['v'].append(r)
         else: cur['p'].append(l.strip())
     return out
+PHOTO = {}
+for l in lines('src/photos.txt'):
+    p = [x.strip() for x in l.split('|')]
+    if len(p) != 6 or not os.path.exists(ROOT + '/img/nasa/' + p[1] + '.jpg'): print('!! 照片', l[:30]); continue
+    PHOTO[p[0]] = p
+def addph(secs, kind, lang=0):
+    for x in secs:
+        p = PHOTO.get(kind + '.' + x['id'])
+        if p: x['ph'] = [p[1], p[3], p[5] if lang else p[4], p[2]]
+    return secs
 SOLAR = sections('src/solar.txt'); LADDER = sections('src/ladder.txt'); GAL = sections('src/galaxies.txt'); SKY = sections('src/sky.txt')
 QUIZ = []
 for l in lines('src/quiz.txt'):
     p = [x.strip() for x in l.split('|')]
     if len(p) != 5 or len(set(p[1:])) != 4: print('!! 題庫格式', l[:30]); continue
     QUIZ.append(p)
+addph(SOLAR, 'b'); addph(GAL, 'g'); addph(SKY, 'k')
 TEXT = {'read': READ, 'solar': SOLAR, 'ladder': LADDER, 'gal': GAL, 'sky': SKY, 'quiz': QUIZ, 'verses': VERSES}
 def dump(d, name, obj, conv=None):
     s = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
@@ -95,7 +106,7 @@ try:
     h = sc(tpl)
     for x, y in [('lang="zh-TW"', 'lang="zh-CN"'), ('href="favicon.png"', 'href="../favicon.png"'), ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
                  ('href="spk.css', 'href="../spk.css'), ('src="tts321.js', 'src="../tts321.js'), ('src="bgm321.js', 'src="../bgm321.js'),
-                 ('img/cover-tc.jpg', '../img/cover-sc.jpg'), ('@@LANG@@', 'sc'), ("icon:'icon-512.png'", "icon:'../icon-512.png'"), ("'version.json?t='", "'../version.json?t='"),
+                 ('img/cover-tc.jpg', '../img/cover-sc.jpg'), ('img/nasa/', '../img/nasa/'), ('@@LANG@@', 'sc'), ("icon:'icon-512.png'", "icon:'../icon-512.png'"), ("'version.json?t='", "'../version.json?t='"),
                  ("register('sw.js')", "register('../sw.js')"), ("REF321.init({lang:'tc'})", "REF321.init({lang:'sc'})"), ("script:'tc'", "script:'sc'"), ("STD321='tw'", "STD321='cn'"), ("lang:'zh-TW'", "lang:'zh-CN'")]:
         if x not in h: print('!! 簡體版樣板找不到', x)
         h = h.replace(x, y)

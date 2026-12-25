@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321 Explore the Universe">
 <meta property="og:image" content="../img/cover-en.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612260559">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612260618">
 <style>
 :root{--bg:#0a0f24;--card:#151c38;--ink:#eef1fa;--sub:#a3add0;--line:#2b3560;--navy:#070b1f;--gold:#ffd35c;--btn:#3b4fb8;--fs:19px;
 --spk-bar-bottom:calc(66px + env(safe-area-inset-bottom));--spk-bar-bg:#070b1f;--spk-bar-on:#ffd35c;--spk-now:#5a4c1c;--spk-bar-z:55;--spk-bar-gap-right:60px}
@@ -39,7 +39,8 @@ a{color:#9db8ff}body.light a{color:#27378f}
 .ec{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .ec i{flex:0 0 44px;height:44px;line-height:44px;border-radius:50%;background:var(--btn);color:#fff;text-align:center;font-style:normal;font-weight:700}
 .ec.done i{background:#2e7d32}
-.ec .dot{flex:0 0 44px;height:44px;border-radius:50%}
+.ec .dot{flex:0 0 52px;width:52px;height:52px;border-radius:50%;object-fit:cover;background:#000}
+.ph{margin:10px 0;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.4)}.ph img{display:block;width:100%;height:auto}.ph figcaption{padding:8px 12px;font-size:.8em;color:#c9d2f0;line-height:1.5;background:#0b1030}.ph figcaption small{display:block;color:#8f9bc4}
 .ec span{flex:1}.ec b{display:block;font-size:1.06em}.ec small{display:block;color:var(--sub);font-size:.82em;line-height:1.5}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .btn{border:0;background:var(--btn);color:#fff;border-radius:12px;padding:10px 16px;min-height:48px;font-size:.92em}
@@ -94,10 +95,10 @@ blockquote p{margin:0}blockquote small{display:block;color:var(--sub);margin-top
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612260559"></script>
-<script src="../bgm321.js?v=1.0.202612260559"></script>
+<script src="../tts321.js?v=1.0.202612260618"></script>
+<script src="../bgm321.js?v=1.0.202612260618"></script>
 <script>
-var APPVER='1.0.202612260559',LANG='en',KEY='wu321';
+var APPVER='1.0.202612260618',LANG='en',KEY='wu321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',geo:'https://spch321-sudo.github.io/321worldgeo/',hist:'https://spch321-sudo.github.io/321worldhistory/'};
 var ST={fs:0,light:0,read:{},seen:{},best:0},TX={read:[],solar:[],ladder:[],gal:[],sky:[],quiz:[],verses:{}},cur='read',arg='',app;
 function $(i){return document.getElementById(i)}
@@ -120,6 +121,8 @@ window.addEventListener('hashchange',route);
 function short(n){return String(n).replace(/ (and|\().*$/,'')}
 function byId(l,id){for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null}
 function ixOf(l,id){for(var i=0;i<l.length;i++)if(l[i].id===id)return i;return -1}
+function photo(s){return s.ph?'<figure class="ph"><img src="../img/nasa/'+s.ph[0]+'.jpg" alt="'+esc(s.n)+'" loading="lazy"><figcaption>'+esc(s.ph[2])+'<small>Image: '+esc(s.ph[1])+' ('+esc(s.ph[3])+')</small></figcaption></figure>':''}
+function thumb(s,alt){return s.ph?'<img class="dot" src="../img/nasa/'+s.ph[0]+'.jpg" alt="" loading="lazy">':alt}
 function vbox(k){var v=TX.verses[k];if(!v)return '';return '<blockquote><p>'+esc(v[1])+'</p><small data-noread>'+esc(v[0])+' (WEB)</small></blockquote>'}
 
 
@@ -219,7 +222,7 @@ function vSolar(){$('ttl').textContent='Solar System';var L=TX.solar,i,b,h='<div
  if(SV==='orbit')h+=solarOrbit()+'<p class="sub">Tap a world in the picture to read about it. This is a diagram: the real orbits are far wider, and the worlds far smaller.</p>';
  else if(SV==='size')h+=solarSize()+'<p class="sub">The sizes here are drawn to true scale. Swipe left and right. Earth is only one eleventh as wide as Jupiter.</p>';
  else h+=solarDist();
- for(i=0;i<L.length;i++){b=L[i];h+='<button class="ec" onclick="go(\'b\',\''+b.id+'\')"><span class="dot" style="background:radial-gradient(circle at 35% 30%,#fff8,'+b.c+' 40%,#0008)"></span><span><b>'+esc(b.n)+(ST.seen['b'+b.id]?' ✓':'')+'</b><small>'+esc(b.k)+' · '+esc(b.s)+'</small></span></button>'}
+ for(i=0;i<L.length;i++){b=L[i];h+='<button class="ec" onclick="go(\'b\',\''+b.id+'\')">'+thumb(b,'<span class="dot" style="background:radial-gradient(circle at 35% 30%,#fff8,'+b.c+' 40%,#0008)"></span>')+'<span><b>'+esc(b.n)+(ST.seen['b'+b.id]?' ✓':'')+'</b><small>'+esc(b.k)+' · '+esc(b.s)+'</small></span></button>'}
  app.innerHTML=h;var sv=app.getElementsByTagName('svg')[0];if(sv)sv.addEventListener('click',function(e){var id=e.target.getAttribute('data-b');if(id)go('b',id)})}
 function secHTML(s,pic,list,kind,back,backName){var ix=ixOf(list,s.id),j,h='<div class="card"><div class="hd"><div><h2>'+esc(s.n)+'</h2><span class="sub">'+esc(s.k)+'</span></div></div></div>'+pic+'<div id="read"><p class="sub" style="font-size:1em">'+esc(s.s)+'</p>';
  if(s.f.length){h+='<div class="card" data-noread><div class="facts">';for(j=0;j<s.f.length;j++)h+='<div><small>'+esc(s.f[j][0])+'</small>'+esc(s.f[j][1])+'</div>';h+='</div></div>'}
@@ -227,16 +230,16 @@ function secHTML(s,pic,list,kind,back,backName){var ix=ixOf(list,s.id),j,h='<div
  h+='</div><div class="acts" data-noread><button class="btn g" onclick="speak()">▶ Read aloud</button><button class="btn o" onclick="BGM321.open()">🎵 Background music</button></div><div class="acts">'+(ix>0?'<button class="btn o" onclick="go(\''+kind+'\',\''+list[ix-1].id+'\')">‹ '+esc(short(list[ix-1].n))+'</button>':'')+(ix<list.length-1?'<button class="btn o" onclick="go(\''+kind+'\',\''+list[ix+1].id+'\')">'+esc(short(list[ix+1].n))+' ›</button>':'')+'<button class="btn o" onclick="go(\''+back+'\')">'+backName+'</button></div>';
  if(!ST.seen[kind+s.id]){ST.seen[kind+s.id]=1;save()}CHCUR={t:s.n};$('ttl').textContent=s.n;return h}
 function vBody(){var b=byId(TX.solar,arg);if(!b){vSolar();return}var r=b.id==='sun'?70:b.x.d>100000?74:b.x.d>40000?62:b.x.d>10000?56:b.x.d>4000?44:34;
- app.innerHTML=secHTML(b,wrap(400,230,stars(90,400,230,9)+planet(b,200,115,r,'b0')),TX.solar,'b','solar','Back to Solar System')}
+ app.innerHTML=secHTML(b,photo(b)||wrap(400,230,stars(90,400,230,9)+planet(b,200,115,r,'b0')),TX.solar,'b','solar','Back to Solar System')}
 
 
 function galPic(g){return wrap(400,230,stars(100,400,230,13)+galaxy(200,115,g.x.shape==='irr'?70:100,g.x.shape,g.id.length*7+g.id.charCodeAt(1),g.c,g.x.shape==='edge'?0.16:g.id==='mw'?0.78:0.5,g.id==='mw'?900:700)+(g.id==='mw'?pin(200+100*0.53*Math.cos(1.1),115+100*0.53*Math.sin(1.1)*0.78,'Sun',1):''))}
-function vGal(){$('ttl').textContent='Galaxies & Sky';var G=TX.gal,K=TX.sky,i,h='<div class="card"><h3>Galaxies</h3><p class="sub">A galaxy is an “island of stars,” from hundreds of millions to hundreds of billions of them. The pictures below are diagrams drawn to suggest each galaxy’s shape, not photographs.</p><div class="facts"><div><small>Spiral galaxy</small>A disk with spiral arms</div><div><small>Barred spiral</small>With a bar through the center</div><div><small>Elliptical galaxy</small>Shaped like a ball or a football</div><div><small>Irregular galaxy</small>No regular shape</div></div></div>';
- for(i=0;i<G.length;i++)h+='<button class="ec" onclick="go(\'g\',\''+G[i].id+'\')"><span class="dot" style="background:radial-gradient(circle,#fff,'+G[i].c+' 30%,#0000 70%)"></span><span><b>'+esc(G[i].n)+(ST.seen['g'+G[i].id]?' ✓':'')+'</b><small>'+esc(G[i].k)+' · '+esc(G[i].s)+'</small></span></button>';
+function vGal(){$('ttl').textContent='Galaxies & Sky';var G=TX.gal,K=TX.sky,i,h='<div class="card"><h3>Galaxies</h3><p class="sub">A galaxy is an “island of stars,” from hundreds of millions to hundreds of billions of them. Tap a name to see its photo and read about it.</p><div class="facts"><div><small>Spiral galaxy</small>A disk with spiral arms</div><div><small>Barred spiral</small>With a bar through the center</div><div><small>Elliptical galaxy</small>Shaped like a ball or a football</div><div><small>Irregular galaxy</small>No regular shape</div></div></div>';
+ for(i=0;i<G.length;i++)h+='<button class="ec" onclick="go(\'g\',\''+G[i].id+'\')">'+thumb(G[i],'<span class="dot" style="background:radial-gradient(circle,#fff,'+G[i].c+' 30%,#0000 70%)"></span>')+'<span><b>'+esc(G[i].n)+(ST.seen['g'+G[i].id]?' ✓':'')+'</b><small>'+esc(G[i].k)+' · '+esc(G[i].s)+'</small></span></button>';
  h+='<div class="card"><h3>The Sky in the Bible</h3><p class="sub">Again and again the Bible tells us to lift up our eyes to the sky. Here are the stars and signs it mentions.</p></div>';
- for(i=0;i<K.length;i++)h+='<button class="ec" onclick="go(\'k\',\''+K[i].id+'\')"><i style="background:#1d2752">★</i><span><b>'+esc(K[i].n)+(ST.seen['k'+K[i].id]?' ✓':'')+'</b><small>'+esc(K[i].k)+' · '+esc(K[i].s)+'</small></span></button>';
+ for(i=0;i<K.length;i++)h+='<button class="ec" onclick="go(\'k\',\''+K[i].id+'\')">'+thumb(K[i],'<i style="background:#1d2752">★</i>')+'<span><b>'+esc(K[i].n)+(ST.seen['k'+K[i].id]?' ✓':'')+'</b><small>'+esc(K[i].k)+' · '+esc(K[i].s)+'</small></span></button>';
  app.innerHTML=h}
-function vGalaxy(){var g=byId(TX.gal,arg);if(!g){vGal();return}app.innerHTML=secHTML(g,galPic(g),TX.gal,'g','gal','Back to Galaxies & Sky')}
+function vGalaxy(){var g=byId(TX.gal,arg);if(!g){vGal();return}app.innerHTML=secHTML(g,photo(g)||galPic(g),TX.gal,'g','gal','Back to Galaxies & Sky')}
 function skyPic(s){var o=stars(140,400,230,17),P={orion:[[150,40,3.2,'#ffb08a'],[250,48,2.6,'#cfe2ff'],[178,112,2.4,'#dfeaff'],[200,118,2.4,'#dfeaff'],[222,124,2.4,'#dfeaff'],[160,196,2.6,'#dfeaff'],[256,190,3.4,'#bcd7ff']],pleiades:[[190,100,3,'#bcd7ff'],[214,96,2.6,'#bcd7ff'],[204,116,2.8,'#bcd7ff'],[226,120,2.4,'#bcd7ff'],[180,124,2.2,'#bcd7ff'],[198,136,2,'#bcd7ff'],[236,104,1.8,'#bcd7ff']],bear:[[70,70,2.8,'#fff0b0'],[120,62,2.8,'#fff0b0'],[160,82,2.8,'#fff0b0'],[200,104,2.8,'#fff0b0'],[214,150,2.8,'#fff0b0'],[280,160,2.8,'#fff0b0'],[296,110,2.8,'#fff0b0']]}[s.id],i,ln='';
  if(P){if(s.id==='orion')ln='M150 40L178 112L200 118L222 124L250 48M178 112L160 196M222 124L256 190';if(s.id==='bear')ln='M70 70L120 62L160 82L200 104L214 150L280 160L296 110L200 104';
   if(ln)o+='<path d="'+ln+'" fill="none" stroke="#5c6aa8" stroke-width="1"/>';if(s.id==='pleiades')o+='<circle cx="206" cy="114" r="46" fill="url(#gg)" opacity=".25"/>';
@@ -246,7 +249,7 @@ function skyPic(s){var o=stars(140,400,230,17),P={orion:[[150,40,3.2,'#ffb08a'],
  else if(s.id==='signs')o+='<circle cx="110" cy="110" r="50" fill="url(#gs)"/><circle cx="110" cy="110" r="26" fill="#ffc21a"/><circle cx="290" cy="110" r="28" fill="#e8ebef"/><circle cx="302" cy="104" r="26" fill="#03050f"/>';
  else o+=galaxy(200,125,150,'edge',23,'#c9a0ff',0.16,900);
  return wrap(400,230,o)}
-function vSky(){var s=byId(TX.sky,arg);if(!s){vGal();return}app.innerHTML=secHTML(s,skyPic(s),TX.sky,'k','gal','Back to Galaxies & Sky')}
+function vSky(){var s=byId(TX.sky,arg);if(!s){vGal();return}app.innerHTML=secHTML(s,skyPic(s)+photo(s),TX.sky,'k','gal','Back to Galaxies & Sky')}
 
 
 var QZ=null;
@@ -265,7 +268,7 @@ function vMe(){$('ttl').textContent='Me';var rd=0,sn=0,k,tot=TX.solar.length+TX.
  h+='<div class="card"><h3>Settings</h3><p>Text size</p><div class="chips">'+['Standard','Large','Extra large'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>Display</p><div class="chips"><button class="chip'+(!ST.light?' on':'')+'" onclick="ST.light=0;save();skin();vMe()">Dark (night sky)</button><button class="chip'+(ST.light?' on':'')+'" onclick="ST.light=1;save();skin();vMe()">Light</button></div><div class="acts"><button class="btn o" onclick="swLang()">🌐 Language</button><button class="btn o" onclick="BGM321.open()">🎵 Background music</button></div></div>';
  h+='<div class="card"><h3>More</h3><div class="acts" style="flex-direction:column;align-items:stretch"><button class="btn o" onclick="go(\'help\')">📘 How to use</button><button class="btn o" onclick="go(\'src\')">📚 Sources</button><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.geo+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌍 321 World Geography</a><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.hist+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌊 321 World History</a><button class="btn o" onclick="chkUpd(1)">🔄 Check for updates</button></div><p class="sub">Version '+APPVER+'<br>Xinpu Friend Church · Kingdom 321 Air Fellowship</p></div>';
  app.innerHTML=h}
-function vSrc(){$('ttl').textContent='Sources';app.innerHTML='<div class="card"><h3>Sources</h3><p><b>Astronomical figures</b>: rounded figures published by NASA and other agencies and in common use among astronomers. Many are estimates (for example, how many stars are in the Milky Way or how many galaxies are in the universe), and studies differ. Moon counts also rise as new moons are found.</p><p><b>Pictures</b>: the planets, galaxies and skies in this app are diagrams drawn by the program, not photographs. Unless marked “to scale,” sizes and distances are not to scale.</p><p><b>The age of the universe</b>: Christians understand the timing of Genesis in different ways. This app presents the sizes and distances that have been measured and does not settle the question of age.</p><p><b>Scripture</b>: World English Bible (public domain).</p><p><b>Readings</b>: written by our fellowship.</p><p class="sub">If you find a mistake, please tell your leader and we will correct it.</p></div><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ Back to Me</button></div>'}
+function vSrc(){$('ttl').textContent='Sources';app.innerHTML='<div class="card"><h3>Sources</h3><p><b>Astronomical figures</b>: rounded figures published by NASA and other agencies and in common use among astronomers. Many are estimates (for example, how many stars are in the Milky Way or how many galaxies are in the universe), and studies differ. Moon counts also rise as new moons are found.</p><p><b>Photos</b>: from NASA’s image library (images.nasa.gov). The credit and image number are shown under each photo. Many astronomy photos are taken in ultraviolet or infrared light, with color added afterward, so they differ from what the eye would see.</p><p><b>Diagrams</b>: the orbits, the cosmic address and the constellations are diagrams drawn by the program. Unless marked “to scale,” sizes and distances are not to scale.</p><p><b>The age of the universe</b>: Christians understand the timing of Genesis in different ways. This app presents the sizes and distances that have been measured and does not settle the question of age.</p><p><b>Scripture</b>: World English Bible (public domain).</p><p><b>Readings</b>: written by our fellowship.</p><p class="sub">If you find a mistake, please tell your leader and we will correct it.</p></div><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ Back to Me</button></div>'}
 function vHelp(){$('ttl').textContent='How to use';var S=[['✨ Universe','At the top is “Today’s verse,” a new one each day. Below are ten short readings. Tap one to read it.','Tap “▶ Read aloud” to listen. Tap “🎵 Background music” to add music.','When you finish, tap “I have finished this reading.” The number in the list turns into a green check mark.'],
  ['📍 Where We Are','Start from Earth and look outward one step at a time: Earth and Moon, the solar system, nearby stars, the Milky Way, the Local Group, the supercluster, and finally the whole observable universe.','Tap “One step out ›” to go to the next larger step. Tap “‹ One step in” to come back.','“Our cosmic address” at the bottom fills in step by step as you go.'],
  ['🪐 Solar System','There are three buttons at the top. “Orbits” shows where the planets are. “Compare sizes” lines up the worlds at true scale; swipe left and right. “Compare distances” shows how far each planet is from the Sun.','Tap a world in the picture, or a name in the list below, to read about it.'],

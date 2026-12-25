@@ -39,7 +39,8 @@ a{color:#9db8ff}body.light a{color:#27378f}
 .ec{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .ec i{flex:0 0 44px;height:44px;line-height:44px;border-radius:50%;background:var(--btn);color:#fff;text-align:center;font-style:normal;font-weight:700}
 .ec.done i{background:#2e7d32}
-.ec .dot{flex:0 0 44px;height:44px;border-radius:50%}
+.ec .dot{flex:0 0 52px;width:52px;height:52px;border-radius:50%;object-fit:cover;background:#000}
+.ph{margin:10px 0;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.4)}.ph img{display:block;width:100%;height:auto}.ph figcaption{padding:8px 12px;font-size:.8em;color:#c9d2f0;line-height:1.5;background:#0b1030}.ph figcaption small{display:block;color:#8f9bc4}
 .ec span{flex:1}.ec b{display:block;font-size:1.06em}.ec small{display:block;color:var(--sub);font-size:.82em;line-height:1.5}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .btn{border:0;background:var(--btn);color:#fff;border-radius:12px;padding:10px 16px;min-height:48px;font-size:.92em}
@@ -120,6 +121,8 @@ window.addEventListener('hashchange',route);
 function short(n){return String(n).replace(/[與（(].*$/,'')}
 function byId(l,id){for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null}
 function ixOf(l,id){for(var i=0;i<l.length;i++)if(l[i].id===id)return i;return -1}
+function photo(s){return s.ph?'<figure class="ph"><img src="img/nasa/'+s.ph[0]+'.jpg" alt="'+esc(s.n)+'" loading="lazy"><figcaption>'+esc(s.ph[2])+'<small>圖：'+esc(s.ph[1])+'（'+esc(s.ph[3])+'）</small></figcaption></figure>':''}
+function thumb(s,alt){return s.ph?'<img class="dot" src="img/nasa/'+s.ph[0]+'.jpg" alt="" loading="lazy">':alt}
 function vbox(k){var v=TX.verses[k];if(!v)return '';return '<blockquote><p>'+esc(v[1])+'</p><small data-noread>'+esc(v[0])+'（和合本）</small></blockquote>'}
 
 /* ── 畫圖：固定種子的亂數，每次畫出來都一樣 ── */
@@ -219,7 +222,7 @@ function vSolar(){$('ttl').textContent='太陽系';var L=TX.solar,i,b,h='<div cl
  if(SV==='orbit')h+=solarOrbit()+'<p class="sub">點圖上的星球看介紹。這是示意圖：真實的軌道比這遠得多，星球也小得多。</p>';
  else if(SV==='size')h+=solarSize()+'<p class="sub">各星球的大小是照真實比例畫的，可以左右滑動。地球只有木星的十一分之一。</p>';
  else h+=solarDist();
- for(i=0;i<L.length;i++){b=L[i];h+='<button class="ec" onclick="go(\'b\',\''+b.id+'\')"><span class="dot" style="background:radial-gradient(circle at 35% 30%,#fff8,'+b.c+' 40%,#0008)"></span><span><b>'+esc(b.n)+(ST.seen['b'+b.id]?' ✓':'')+'</b><small>'+esc(b.k)+'　'+esc(b.s)+'</small></span></button>'}
+ for(i=0;i<L.length;i++){b=L[i];h+='<button class="ec" onclick="go(\'b\',\''+b.id+'\')">'+thumb(b,'<span class="dot" style="background:radial-gradient(circle at 35% 30%,#fff8,'+b.c+' 40%,#0008)"></span>')+'<span><b>'+esc(b.n)+(ST.seen['b'+b.id]?' ✓':'')+'</b><small>'+esc(b.k)+'　'+esc(b.s)+'</small></span></button>'}
  app.innerHTML=h;var sv=app.getElementsByTagName('svg')[0];if(sv)sv.addEventListener('click',function(e){var id=e.target.getAttribute('data-b');if(id)go('b',id)})}
 function secHTML(s,pic,list,kind,back,backName){var ix=ixOf(list,s.id),j,h='<div class="card"><div class="hd"><div><h2>'+esc(s.n)+'</h2><span class="sub">'+esc(s.en)+'　'+esc(s.k)+'</span></div></div></div>'+pic+'<div id="read"><p class="sub" style="font-size:1em">'+esc(s.s)+'</p>';
  if(s.f.length){h+='<div class="card" data-noread><div class="facts">';for(j=0;j<s.f.length;j++)h+='<div><small>'+esc(s.f[j][0])+'</small>'+esc(s.f[j][1])+'</div>';h+='</div></div>'}
@@ -227,16 +230,16 @@ function secHTML(s,pic,list,kind,back,backName){var ix=ixOf(list,s.id),j,h='<div
  h+='</div><div class="acts" data-noread><button class="btn g" onclick="speak()">▶ 朗讀</button><button class="btn o" onclick="BGM321.open()">🎵 背景音樂</button></div><div class="acts">'+(ix>0?'<button class="btn o" onclick="go(\''+kind+'\',\''+list[ix-1].id+'\')">‹ '+esc(short(list[ix-1].n))+'</button>':'')+(ix<list.length-1?'<button class="btn o" onclick="go(\''+kind+'\',\''+list[ix+1].id+'\')">'+esc(short(list[ix+1].n))+' ›</button>':'')+'<button class="btn o" onclick="go(\''+back+'\')">'+backName+'</button></div>';
  if(!ST.seen[kind+s.id]){ST.seen[kind+s.id]=1;save()}CHCUR={t:s.n};$('ttl').textContent=s.n;return h}
 function vBody(){var b=byId(TX.solar,arg);if(!b){vSolar();return}var r=b.id==='sun'?70:b.x.d>100000?74:b.x.d>40000?62:b.x.d>10000?56:b.x.d>4000?44:34;
- app.innerHTML=secHTML(b,wrap(400,230,stars(90,400,230,9)+planet(b,200,115,r,'b0')),TX.solar,'b','solar','回到太陽系')}
+ app.innerHTML=secHTML(b,photo(b)||wrap(400,230,stars(90,400,230,9)+planet(b,200,115,r,'b0')),TX.solar,'b','solar','回到太陽系')}
 
 /* ── 星系與星空 ── */
 function galPic(g){return wrap(400,230,stars(100,400,230,13)+galaxy(200,115,g.x.shape==='irr'?70:100,g.x.shape,g.id.length*7+g.id.charCodeAt(1),g.c,g.x.shape==='edge'?0.16:g.id==='mw'?0.78:0.5,g.id==='mw'?900:700)+(g.id==='mw'?pin(200+100*0.53*Math.cos(1.1),115+100*0.53*Math.sin(1.1)*0.78,'太陽',1):''))}
-function vGal(){$('ttl').textContent='星系與星空';var G=TX.gal,K=TX.sky,i,h='<div class="card"><h3>星系</h3><p class="sub">星系是由幾億到幾千億顆恆星組成的「星之島」。下面的圖是照各星系的樣子畫的示意圖，不是照片。</p><div class="facts"><div><small>螺旋星系</small>有旋臂的圓盤</div><div><small>棒旋星系</small>中心多一根棒子</div><div><small>橢圓星系</small>圓球或橄欖球形</div><div><small>不規則星系</small>沒有固定形狀</div></div></div>';
- for(i=0;i<G.length;i++)h+='<button class="ec" onclick="go(\'g\',\''+G[i].id+'\')"><span class="dot" style="background:radial-gradient(circle,#fff,'+G[i].c+' 30%,#0000 70%)"></span><span><b>'+esc(G[i].n)+(ST.seen['g'+G[i].id]?' ✓':'')+'</b><small>'+esc(G[i].k)+'　'+esc(G[i].s)+'</small></span></button>';
+function vGal(){$('ttl').textContent='星系與星空';var G=TX.gal,K=TX.sky,i,h='<div class="card"><h3>星系</h3><p class="sub">星系是由幾億到幾千億顆恆星組成的「星之島」。點名字進去看照片和介紹。</p><div class="facts"><div><small>螺旋星系</small>有旋臂的圓盤</div><div><small>棒旋星系</small>中心多一根棒子</div><div><small>橢圓星系</small>圓球或橄欖球形</div><div><small>不規則星系</small>沒有固定形狀</div></div></div>';
+ for(i=0;i<G.length;i++)h+='<button class="ec" onclick="go(\'g\',\''+G[i].id+'\')">'+thumb(G[i],'<span class="dot" style="background:radial-gradient(circle,#fff,'+G[i].c+' 30%,#0000 70%)"></span>')+'<span><b>'+esc(G[i].n)+(ST.seen['g'+G[i].id]?' ✓':'')+'</b><small>'+esc(G[i].k)+'　'+esc(G[i].s)+'</small></span></button>';
  h+='<div class="card"><h3>聖經裡的星空</h3><p class="sub">聖經多次叫人抬頭看天。這裡是聖經提到的星和天象。</p></div>';
- for(i=0;i<K.length;i++)h+='<button class="ec" onclick="go(\'k\',\''+K[i].id+'\')"><i style="background:#1d2752">★</i><span><b>'+esc(K[i].n)+(ST.seen['k'+K[i].id]?' ✓':'')+'</b><small>'+esc(K[i].k)+'　'+esc(K[i].s)+'</small></span></button>';
+ for(i=0;i<K.length;i++)h+='<button class="ec" onclick="go(\'k\',\''+K[i].id+'\')">'+thumb(K[i],'<i style="background:#1d2752">★</i>')+'<span><b>'+esc(K[i].n)+(ST.seen['k'+K[i].id]?' ✓':'')+'</b><small>'+esc(K[i].k)+'　'+esc(K[i].s)+'</small></span></button>';
  app.innerHTML=h}
-function vGalaxy(){var g=byId(TX.gal,arg);if(!g){vGal();return}app.innerHTML=secHTML(g,galPic(g),TX.gal,'g','gal','回到星系與星空')}
+function vGalaxy(){var g=byId(TX.gal,arg);if(!g){vGal();return}app.innerHTML=secHTML(g,photo(g)||galPic(g),TX.gal,'g','gal','回到星系與星空')}
 function skyPic(s){var o=stars(140,400,230,17),P={orion:[[150,40,3.2,'#ffb08a'],[250,48,2.6,'#cfe2ff'],[178,112,2.4,'#dfeaff'],[200,118,2.4,'#dfeaff'],[222,124,2.4,'#dfeaff'],[160,196,2.6,'#dfeaff'],[256,190,3.4,'#bcd7ff']],pleiades:[[190,100,3,'#bcd7ff'],[214,96,2.6,'#bcd7ff'],[204,116,2.8,'#bcd7ff'],[226,120,2.4,'#bcd7ff'],[180,124,2.2,'#bcd7ff'],[198,136,2,'#bcd7ff'],[236,104,1.8,'#bcd7ff']],bear:[[70,70,2.8,'#fff0b0'],[120,62,2.8,'#fff0b0'],[160,82,2.8,'#fff0b0'],[200,104,2.8,'#fff0b0'],[214,150,2.8,'#fff0b0'],[280,160,2.8,'#fff0b0'],[296,110,2.8,'#fff0b0']]}[s.id],i,ln='';
  if(P){if(s.id==='orion')ln='M150 40L178 112L200 118L222 124L250 48M178 112L160 196M222 124L256 190';if(s.id==='bear')ln='M70 70L120 62L160 82L200 104L214 150L280 160L296 110L200 104';
   if(ln)o+='<path d="'+ln+'" fill="none" stroke="#5c6aa8" stroke-width="1"/>';if(s.id==='pleiades')o+='<circle cx="206" cy="114" r="46" fill="url(#gg)" opacity=".25"/>';
@@ -246,7 +249,7 @@ function skyPic(s){var o=stars(140,400,230,17),P={orion:[[150,40,3.2,'#ffb08a'],
  else if(s.id==='signs')o+='<circle cx="110" cy="110" r="50" fill="url(#gs)"/><circle cx="110" cy="110" r="26" fill="#ffc21a"/><circle cx="290" cy="110" r="28" fill="#e8ebef"/><circle cx="302" cy="104" r="26" fill="#03050f"/>';
  else o+=galaxy(200,125,150,'edge',23,'#c9a0ff',0.16,900);
  return wrap(400,230,o)}
-function vSky(){var s=byId(TX.sky,arg);if(!s){vGal();return}app.innerHTML=secHTML(s,skyPic(s),TX.sky,'k','gal','回到星系與星空')}
+function vSky(){var s=byId(TX.sky,arg);if(!s){vGal();return}app.innerHTML=secHTML(s,skyPic(s)+photo(s),TX.sky,'k','gal','回到星系與星空')}
 
 /* ── 小測驗 ── */
 var QZ=null;
@@ -265,7 +268,7 @@ function vMe(){$('ttl').textContent='我的';var rd=0,sn=0,k,tot=TX.solar.length
  h+='<div class="card"><h3>設定</h3><p>字的大小</p><div class="chips">'+['標準','大','特大'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>畫面</p><div class="chips"><button class="chip'+(!ST.light?' on':'')+'" onclick="ST.light=0;save();skin();vMe()">深色（星空）</button><button class="chip'+(ST.light?' on':'')+'" onclick="ST.light=1;save();skin();vMe()">淺色</button></div><div class="acts"><button class="btn o" onclick="swLang()">🌐 語言</button><button class="btn o" onclick="BGM321.open()">🎵 背景音樂</button></div></div>';
  h+='<div class="card"><h3>更多</h3><div class="acts" style="flex-direction:column;align-items:stretch"><button class="btn o" onclick="go(\'help\')">📘 使用說明</button><button class="btn o" onclick="go(\'src\')">📚 資料來源</button><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.geo+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌍 321世界地理</a><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.hist+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌊 321世界歷史</a><button class="btn o" onclick="chkUpd(1)">🔄 檢查更新</button></div><p class="sub">版本 '+APPVER+'<br>貴格會新埔教會 · 國度321空中團契</p></div>';
  app.innerHTML=h}
-function vSrc(){$('ttl').textContent='資料來源';app.innerHTML='<div class="card"><h3>資料來源</h3><p><b>天文數字</b>：採用美國太空總署（NASA）等機構公布、天文學界通用的約數。許多數字是估計值（例如銀河系有多少恆星、宇宙有多少星系），不同的研究會有出入；衛星的數目也會隨著新發現增加。</p><p><b>圖</b>：App 裡的星球、星系、星空都是程式畫的示意圖，不是照片；除了註明「照比例」的以外，大小和遠近都沒有照比例。</p><p><b>宇宙的年代</b>：基督徒對創世記的年代有不同的理解。本 App 只介紹觀測到的大小和距離，不替年代下定論。</p><p><b>經文</b>：和合本。</p><p><b>短文</b>：由本團契編寫。</p><p class="sub">發現錯誤，請告訴帶領的同工，我們會更正。</p></div><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ 回到我的</button></div>'}
+function vSrc(){$('ttl').textContent='資料來源';app.innerHTML='<div class="card"><h3>資料來源</h3><p><b>天文數字</b>：採用美國太空總署（NASA）等機構公布、天文學界通用的約數。許多數字是估計值（例如銀河系有多少恆星、宇宙有多少星系），不同的研究會有出入；衛星的數目也會隨著新發現增加。</p><p><b>照片</b>：取自美國太空總署的圖庫（images.nasa.gov），每張照片下面都註明出處和編號。許多天文照片是用紫外線或紅外線拍的，顏色是後來加上的，和肉眼看見的不一樣。</p><p><b>示意圖</b>：軌道、宇宙地址、星座等圖是程式畫的示意圖；除了註明「照比例」的以外，大小和遠近都沒有照比例。</p><p><b>宇宙的年代</b>：基督徒對創世記的年代有不同的理解。本 App 只介紹觀測到的大小和距離，不替年代下定論。</p><p><b>經文</b>：和合本。</p><p><b>短文</b>：由本團契編寫。</p><p class="sub">發現錯誤，請告訴帶領的同工，我們會更正。</p></div><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ 回到我的</button></div>'}
 function vHelp(){$('ttl').textContent='使用說明';var S=[['✨ 宇宙','最上面是「今天的經文」，每天換一節。下面有十篇短文，點一篇進去讀。','按「▶ 朗讀這一篇」可以用聽的；按「🎵 背景音樂」可以配上音樂。','讀完按「我讀完這一篇了」，目錄上的號碼會變成綠色的勾。'],
  ['📍 我們在哪裡','從地球出發，一層一層往外看：地月系、太陽系、鄰近的恆星、銀河系、本星系群、超星系團，直到整個看得見的宇宙。','按「往外一層 ›」走到更大的一層；按「‹ 往回一層」回來。','最下面的「我們的宇宙地址」會跟著一層一層寫出來。'],
  ['🪐 太陽系','上面有三個按鈕：「軌道」看各行星的位置；「大小比一比」照真實比例排出各星球，可以左右滑；「距離比一比」看各行星離太陽多遠。','點圖上的星球，或下面名單裡的名字，看每一顆的介紹。'],

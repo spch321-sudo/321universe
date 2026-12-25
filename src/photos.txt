@@ -1,0 +1,22 @@
+# 照片（NASA 圖庫 images.nasa.gov，公有領域）。每行：頁面（b 太陽系／g 星系／k 星空）.代號|檔名|NASA 編號|出處|中文說明|English caption
+b.sun|sun|GSFC_20171208_Archive_e001770|NASA/SDO|太陽（太陽動力學天文台拍的紫外線影像，顏色是後來加上的）|The Sun in ultraviolet light, seen by the Solar Dynamics Observatory (color added)
+b.mercury|mercury|PIA15162|NASA/JHUAPL/Carnegie Institution of Washington|水星（信使號）|Mercury, seen by MESSENGER
+b.venus|venus|PIA23791|NASA/JPL-Caltech|金星的雲層（水手 10 號，1974 年）|The clouds of Venus, seen by Mariner 10 in 1974
+b.earth|earth|as17-148-22727|NASA|地球（阿波羅 17 號的太空人拍攝，1972 年）|Earth, photographed by the Apollo 17 crew in 1972
+b.moon|moon|PIA00405|NASA/JPL/USGS|月亮（伽利略號）|The Moon, seen by the Galileo spacecraft
+b.mars|mars|PIA00407|NASA/JPL/USGS|火星（海盜號影像拼成）|Mars, a mosaic of Viking orbiter images
+b.jupiter|jupiter|PIA22946|NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill|木星（朱諾號，2019 年）|Jupiter, seen by Juno in 2019
+b.saturn|saturn|PIA06193|NASA/JPL/Space Science Institute|土星（卡西尼號，2004 年）|Saturn, seen by Cassini in 2004
+b.uranus|uranus|PIA18182|NASA/JPL-Caltech|天王星（航海家二號，1986 年）|Uranus, seen by Voyager 2 in 1986
+b.neptune|neptune|PIA01492|NASA/JPL|海王星（航海家二號，1989 年）|Neptune, seen by Voyager 2 in 1989
+b.pluto|pluto|PIA19952|NASA/JHUAPL/SwRI|冥王星（新視野號，2015 年；顏色經過加強）|Pluto, seen by New Horizons in 2015 (enhanced color)
+g.mw|mw|PIA10748|NASA/JPL-Caltech/R. Hurt|銀河系的想像圖：我們住在裡面，沒辦法從外面拍它|The Milky Way, an artist’s concept: we live inside it and cannot photograph it from outside
+g.m31|m31|PIA04921|NASA/JPL-Caltech|仙女座星系（紫外線影像）|The Andromeda Galaxy in ultraviolet light
+g.m33|m33|PIA11970|NASA/JPL-Caltech|三角座星系（紫外線與紅外線合成）|The Triangulum Galaxy, ultraviolet and infrared combined
+g.lmc|clouds|iss071e418742|NASA|從國際太空站看見的大、小麥哲倫雲（2024 年）|The Large and Small Magellanic Clouds seen from the International Space Station in 2024
+g.smc|clouds|iss071e418742|NASA|從國際太空站看見的大、小麥哲倫雲（2024 年）|The Large and Small Magellanic Clouds seen from the International Space Station in 2024
+g.m87|m87|PIA23122|NASA/JPL-Caltech/IPAC|M87（史匹哲太空望遠鏡的紅外線影像；小圖是從中心噴出的噴流）|M87 in infrared light, seen by the Spitzer Space Telescope; the inset shows the jets from its center
+g.m104|m104|PIA15226|NASA/ESA/Hubble Heritage Team (STScI/AURA)|草帽星系（哈伯太空望遠鏡）|The Sombrero Galaxy, seen by the Hubble Space Telescope
+g.m51|m51|GSFC_20171208_Archive_e001925|NASA/ESA/Hubble Heritage Team (STScI/AURA)|渦狀星系（哈伯太空望遠鏡）|The Whirlpool Galaxy, seen by the Hubble Space Telescope
+k.orion|orion|PIA01322|NASA/JPL-Caltech/STScI|獵戶座大星雲（哈伯與史匹哲太空望遠鏡合成）|The Orion Nebula, Hubble and Spitzer images combined
+k.pleiades|pleiades|PIA09262|NASA/JPL-Caltech/J. Stauffer|昴星團（史匹哲太空望遠鏡的紅外線影像，所以是紅色的；肉眼看是藍白色）|The Pleiades in infrared light from the Spitzer Space Telescope, which is why it looks red; to the eye the stars are blue-white

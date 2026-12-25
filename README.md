@@ -20,7 +20,7 @@ python3 tools/build.py   # 產生 data/、index.html、sw.js、version.json 和 
 - 繁體是唯一的來源；簡體版由 OpenCC 轉字，另照 `src/words_sc.txt` 換成大陸通行的天文名詞。
 - 不要手改 `index.html`、`data/`、`sc/`，改 `tools/index.html` 和 `src/` 以後重跑 `build.py`。
 - 程式一律用 ES5。`tts321.js`、`bgm321.js`、`spk.css` 是各 321 App 共用的模組，不在這裡修改。
-- 圖都是程式畫的示意圖（`tools/index.html` 裡的 planet、galaxy、scene），不是照片。
+- 照片在 `img/nasa/`，清單、出處和說明在 `src/photos.txt`（取自 images.nasa.gov，公有領域）；軌道、宇宙地址、星座是程式畫的示意圖。
 - 經文：和合本。
 
 貴格會新埔教會 · 國度321空中團契

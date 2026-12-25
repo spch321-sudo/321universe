@@ -59,3 +59,7 @@ settings:{get:function(){return ST.ttsen},save:save}
 {sel:'p,h2,h3',punct:'。！？；'}
 ====
 {sel:'p,h2,h3',punct:'.!?;'}
+@@@@
+<small>圖：'+esc(s.ph[1])+'（'+esc(s.ph[3])+'）</small>
+====
+<small>Image: '+esc(s.ph[1])+' ('+esc(s.ph[3])+')</small>
