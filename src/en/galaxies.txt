@@ -1,0 +1,47 @@
+## mw|Milky Way|Milky Way|Barred spiral galaxy|#b9c7ff|The galaxy we live in.
+N: shape=bar
+F: Diameter|About 100,000 light-years
+F: Thickness|The disk is about 1,000 light-years
+F: Stars|About 100 billion to 400 billion
+F: Central black hole|Sagittarius A*, about 4 million times as heavy as the Sun
+F: Where the Sun is|About 26,000 light-years from the center
+We live inside the Milky Way, so we cannot see its whole shape; we only see it from the side, as a band of light. Astronomers have pieced together what it looks like, bit by bit, by measuring the distances and motions of the stars.
+The Milky Way has a "bar" running through its center and a few major spiral arms. The Sun is in a small arm called the Orion Arm.
+V: 詩 147:4
+## m31|Andromeda Galaxy (M31)|Andromeda Galaxy (M31)|Spiral galaxy|#d6c2ff|The nearest large galaxy to us.
+N: shape=spiral
+F: Distance|About 2.5 million light-years
+F: Size|About 200,000 light-years across, bigger than the Milky Way
+F: Stars|An estimated one trillion or so
+F: How to see it|On a clear autumn night away from city lights, you can see it with your eyes as a small fuzzy patch
+It is the farthest object most people can see with their eyes alone. In the 1920s, Hubble measured its distance and proved that there are other galaxies beyond the Milky Way.
+The Andromeda Galaxy and the Milky Way are approaching each other at more than 100 kilometers per second, Astronomers are still studying whether they will collide; if they do, it will be billions of years from now.
+## m33|Triangulum Galaxy (M33)|Triangulum Galaxy (M33)|Spiral galaxy|#a9d4ff|The third-largest galaxy in the Local Group.
+N: shape=spiral
+F: Distance|About 2.7 million light-years
+F: Size|About 60,000 light-years across
+It faces us almost head-on, so its spiral arms show clearly. Inside it is a huge region where stars are being born.
+## lmc|Large Magellanic Cloud|Large Magellanic Cloud|Irregular galaxy|#ffe0b0|A cloud in the southern night sky.
+N: shape=irr
+F: Distance|About 160,000 light-years
+F: How to see it|Visible to the eye from the Southern Hemisphere
+It is a satellite galaxy of the Milky Way. In the sixteenth century, Magellan's fleet recorded it while sailing around the world, and so it got its name. In 1987, a supernova that could be seen with the naked eye appeared here.
+## smc|Small Magellanic Cloud|Small Magellanic Cloud|Irregular galaxy|#ffd0c0|Companion of the Large Magellanic Cloud.
+N: shape=irr
+F: Distance|About 200,000 light-years
+F: How to see it|Visible to the eye from the Southern Hemisphere
+It is also a satellite galaxy of the Milky Way. By studying the variable stars here, the astronomer Henrietta Leavitt found a way to measure the distances to galaxies.
+## m87|Messier 87|Messier 87|Elliptical galaxy|#ffd27a|Where the first picture of a black hole was taken.
+N: shape=ell
+F: Distance|About 55 million light-years
+F: Location|The center of the Virgo Cluster
+F: Central black hole|About 6.5 billion times as heavy as the Sun
+This is a giant elliptical galaxy with no spiral arms, like a glowing ball. The first image of a black hole, released in 2019, was of its center.
+## m104|Sombrero Galaxy (M104)|Sombrero Galaxy (M104)|Spiral galaxy|#f1e3c0|A galaxy seen from the side, like a wide-brimmed hat.
+N: shape=edge
+F: Distance|About 30 million light-years
+We see it almost exactly from the side. It bulges in the middle and has a dark ring of dust around its edge, so it looks like a Mexican sombrero.
+## m51|Whirlpool Galaxy (M51)|Whirlpool Galaxy (M51)|Spiral galaxy|#c7e0ff|One of the galaxies with the most beautiful spiral arms.
+N: shape=spiral
+F: Distance|About 20 million to 30 million light-years
+It faces us head-on, with two very clear spiral arms and a small galaxy attached beside it. In 1845, people first made out through a telescope that a galaxy could have a spiral shape, and this was the one they were looking at.

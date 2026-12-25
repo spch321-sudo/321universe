@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321认识宇宙">
 <meta property="og:image" content="../img/cover-sc.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612260555">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612260559">
 <style>
 :root{--bg:#0a0f24;--card:#151c38;--ink:#eef1fa;--sub:#a3add0;--line:#2b3560;--navy:#070b1f;--gold:#ffd35c;--btn:#3b4fb8;--fs:19px;
 --spk-bar-bottom:calc(66px + env(safe-area-inset-bottom));--spk-bar-bg:#070b1f;--spk-bar-on:#ffd35c;--spk-now:#5a4c1c;--spk-bar-z:55;--spk-bar-gap-right:60px}
@@ -57,7 +57,7 @@ blockquote p{margin:0}blockquote small{display:block;color:var(--sub);margin-top
 .sky text{fill:#dfe6ff;font-size:11px;font-family:inherit}
 .sky .lb{fill:#ffd35c;font-size:12px;font-weight:700}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.scroll svg{width:760px;max-width:none}
+.scroll svg{width:860px;max-width:none}
 .hd{display:flex;gap:14px;align-items:center}
 .hd h2{margin:0;font-size:1.45em;line-height:1.3}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -94,10 +94,10 @@ blockquote p{margin:0}blockquote small{display:block;color:var(--sub);margin-top
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612260555"></script>
-<script src="../bgm321.js?v=1.0.202612260555"></script>
+<script src="../tts321.js?v=1.0.202612260559"></script>
+<script src="../bgm321.js?v=1.0.202612260559"></script>
 <script>
-var APPVER='1.0.202612260555',LANG='sc',KEY='wu321';
+var APPVER='1.0.202612260559',LANG='sc',KEY='wu321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',geo:'https://spch321-sudo.github.io/321worldgeo/',hist:'https://spch321-sudo.github.io/321worldhistory/'};
 var ST={fs:0,light:0,read:{},seen:{},best:0},TX={read:[],solar:[],ladder:[],gal:[],sky:[],quiz:[],verses:{}},cur='read',arg='',app;
 function $(i){return document.getElementById(i)}
@@ -110,13 +110,14 @@ function skin(){document.body.className=(ST.light?'light ':'')+'fs'+(ST.fs||0)}
 function fsz(){ST.fs=((ST.fs||0)+1)%3;save();skin();toast(['标准字','大字','特大字'][ST.fs])}
 function sheet(h){$('sheet').innerHTML=h;$('ov').className='on'}
 function shut(){$('ov').className=''}
-function swLang(){var L=[['繁体中文','tc'],['简体中文','sc']],up=LANG==='tc'?'':'../';
+function swLang(){var L=[['繁体中文','tc'],['简体中文','sc'],['English','en']],up=LANG==='tc'?'':'../';
  sheet('<button class="x" onclick="shut()">✕</button><h3>语言 · Language</h3><div class="acts" style="flex-direction:column;align-items:stretch">'+L.map(function(l){return l[1]===LANG?'<button class="btn g" onclick="shut()">✓ '+l[0]+'</button>':'<button class="btn o" onclick="location.href=\''+up+(l[1]==='tc'?'':l[1]+'/')+'index.html\'+(location.hash||\'\')">'+l[0]+'</button>'}).join('')+'</div>')}
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/read').replace(/^#\//,'').split('/');cur=h[0]||'read';arg=h[1]||'';
  var tab={ch:'read',b:'solar',g:'gal',k:'gal',quiz:'me',src:'me',help:'me'}[cur]||cur,b=$('nav').getElementsByTagName('button'),i;for(i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-t')===tab?'on':'';
  ({read:vRead,ch:vCh,where:vWhere,solar:vSolar,b:vBody,gal:vGal,g:vGalaxy,k:vSky,me:vMe,quiz:vQuiz,src:vSrc,help:vHelp}[cur]||vRead)();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
+function short(n){return String(n).replace(/[与（(].*$/,'')}
 function byId(l,id){for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null}
 function ixOf(l,id){for(var i=0;i<l.length;i++)if(l[i].id===id)return i;return -1}
 function vbox(k){var v=TX.verses[k];if(!v)return '';return '<blockquote><p>'+esc(v[1])+'</p><small data-noread>'+esc(v[0])+'（和合本）</small></blockquote>'}
@@ -205,14 +206,14 @@ function solarOrbit(){var L=TX.solar,o=stars(120,400,400,3),i,b,r,a,x,y,sz;
  for(i=0;i<L.length;i++){b=L[i];if(b.id==='sun'||b.id==='moon')continue;r=22+b.x.o*18;o+='<circle cx="200" cy="200" r="'+r+'" fill="none" stroke="#39457a" stroke-width=".8"'+(b.id==='pluto'?' stroke-dasharray="3 3"':'')+'/>'}
  o+=planet(byId(L,'sun'),200,200,13,'s0')+'<circle cx="200" cy="200" r="20" fill="#fff" opacity="0" data-b="sun"/>';
  for(i=0;i<L.length;i++){b=L[i];if(b.id==='sun'||b.id==='moon')continue;r=22+b.x.o*18;a=b.x.o*2.25+0.4;x=+(200+r*Math.cos(a)).toFixed(1);y=+(200+r*Math.sin(a)).toFixed(1);sz=b.x.d>100000?9:b.x.d>40000?6.5:b.x.d>10000?4.6:b.x.d>4000?3.6:2.6;
-  o+=planet(b,x,y,sz,'o'+i)+'<text x="'+x+'" y="'+(y+sz+12)+'" text-anchor="middle">'+esc(b.n.slice(0,3))+'</text><circle cx="'+x+'" cy="'+y+'" r="17" fill="#fff" opacity="0" data-b="'+b.id+'"/>'}
+  o+=planet(b,x,y,sz,'o'+i)+'<text x="'+x+'" y="'+(y+sz+12)+'" text-anchor="middle">'+esc(short(b.n))+'</text><circle cx="'+x+'" cy="'+y+'" r="17" fill="#fff" opacity="0" data-b="'+b.id+'"/>'}
  return wrap(400,400,o)}
-function solarSize(){var L=TX.solar,k=96/139820,o=stars(120,760,240,5),x=120,i,b,r;
+function solarSize(){var L=TX.solar,k=96/139820,o=stars(120,860,240,5),x=120,i,b,r;
  o+='<circle cx="-420" cy="110" r="'+(1392700*k/2)+'" fill="#ffc21a"/><circle cx="-420" cy="110" r="'+(1392700*k/2+26)+'" fill="none" stroke="#ffb300" stroke-width="26" opacity=".25"/><text class="lb" x="96" y="28">‹ 太阳</text><text x="96" y="44">只画得下一小边</text>';
- for(i=0;i<L.length;i++){b=L[i];if(b.id==='sun')continue;r=Math.max(b.x.d*k/2,0.9);x+=r+16;o+=planet(b,x,110,r,'z'+i)+'<circle cx="'+x+'" cy="110" r="'+Math.max(r,16)+'" fill="#fff" opacity="0" data-b="'+b.id+'"/><text x="'+x+'" y="'+(110+Math.max(r,10)+ (b.x.ring==1?26:18))+'" text-anchor="middle">'+esc(b.n.slice(0,3))+'</text>';x+=r+16+(b.x.ring==1?44:0)}
- return wrap(760,240,o,'scroll')}
+ for(i=0;i<L.length;i++){b=L[i];if(b.id==='sun')continue;r=Math.max(b.x.d*k/2,0.9);x+=r+22;o+=planet(b,x,110,r,'z'+i)+'<circle cx="'+x+'" cy="110" r="'+Math.max(r,16)+'" fill="#fff" opacity="0" data-b="'+b.id+'"/><text x="'+x+'" y="'+(110+Math.max(r,10)+ (b.x.ring==1?26:18))+'" text-anchor="middle">'+esc(short(b.n))+'</text>';x+=r+22+(b.x.ring==1?44:0)}
+ return wrap(860,240,o,'scroll')}
 function solarDist(){var L=TX.solar,h='<div class="card"><h3>离太阳有多远</h3><p class="sub">长条是照真实比例画的。括号里是阳光走到那里要多久。</p>',i,b;
- for(i=0;i<L.length;i++){b=L[i];if(b.id==='sun'||b.id==='moon')continue;h+='<div class="bar"><span><b>'+esc(b.n.slice(0,3))+'</b><em style="font-style:normal">'+b.x.au+' 天文单位（'+lightTime(b.x.au)+'）</em></span><div><i style="width:'+Math.max(0.8,b.x.au/39.5*100)+'%;background:'+b.c+'"></i></div></div>'}
+ for(i=0;i<L.length;i++){b=L[i];if(b.id==='sun'||b.id==='moon')continue;h+='<div class="bar"><span><b>'+esc(short(b.n))+'</b><em style="font-style:normal">'+b.x.au+' 天文单位（'+lightTime(b.x.au)+'）</em></span><div><i style="width:'+Math.max(0.8,b.x.au/39.5*100)+'%;background:'+b.c+'"></i></div></div>'}
  return h+'<p class="sub">1 天文单位＝地球到太阳的距离，约 1 亿 5,000 万公里。</p></div>'}
 function vSolar(){$('ttl').textContent='太阳系';var L=TX.solar,i,b,h='<div class="chips">'+[['orbit','轨道'],['size','大小比一比'],['dist','距离比一比']].map(function(m){return '<button class="chip'+(SV===m[0]?' on':'')+'" onclick="SV=\''+m[0]+'\';vSolar()">'+m[1]+'</button>'}).join('')+'</div>';
  if(SV==='orbit')h+=solarOrbit()+'<p class="sub">点图上的星球看介绍。这是示意图：真实的轨道比这远得多，星球也小得多。</p>';
@@ -223,7 +224,7 @@ function vSolar(){$('ttl').textContent='太阳系';var L=TX.solar,i,b,h='<div cl
 function secHTML(s,pic,list,kind,back,backName){var ix=ixOf(list,s.id),j,h='<div class="card"><div class="hd"><div><h2>'+esc(s.n)+'</h2><span class="sub">'+esc(s.en)+'　'+esc(s.k)+'</span></div></div></div>'+pic+'<div id="read"><p class="sub" style="font-size:1em">'+esc(s.s)+'</p>';
  if(s.f.length){h+='<div class="card" data-noread><div class="facts">';for(j=0;j<s.f.length;j++)h+='<div><small>'+esc(s.f[j][0])+'</small>'+esc(s.f[j][1])+'</div>';h+='</div></div>'}
  for(j=0;j<s.p.length;j++)h+='<p>'+esc(s.p[j])+'</p>';for(j=0;j<s.v.length;j++)h+=vbox(s.v[j]);
- h+='</div><div class="acts" data-noread><button class="btn g" onclick="speak()">▶ 朗读</button><button class="btn o" onclick="BGM321.open()">🎵 背景音乐</button></div><div class="acts">'+(ix>0?'<button class="btn o" onclick="go(\''+kind+'\',\''+list[ix-1].id+'\')">‹ '+esc(list[ix-1].n.slice(0,5))+'</button>':'')+(ix<list.length-1?'<button class="btn o" onclick="go(\''+kind+'\',\''+list[ix+1].id+'\')">'+esc(list[ix+1].n.slice(0,5))+' ›</button>':'')+'<button class="btn o" onclick="go(\''+back+'\')">'+backName+'</button></div>';
+ h+='</div><div class="acts" data-noread><button class="btn g" onclick="speak()">▶ 朗读</button><button class="btn o" onclick="BGM321.open()">🎵 背景音乐</button></div><div class="acts">'+(ix>0?'<button class="btn o" onclick="go(\''+kind+'\',\''+list[ix-1].id+'\')">‹ '+esc(short(list[ix-1].n))+'</button>':'')+(ix<list.length-1?'<button class="btn o" onclick="go(\''+kind+'\',\''+list[ix+1].id+'\')">'+esc(short(list[ix+1].n))+' ›</button>':'')+'<button class="btn o" onclick="go(\''+back+'\')">'+backName+'</button></div>';
  if(!ST.seen[kind+s.id]){ST.seen[kind+s.id]=1;save()}CHCUR={t:s.n};$('ttl').textContent=s.n;return h}
 function vBody(){var b=byId(TX.solar,arg);if(!b){vSolar();return}var r=b.id==='sun'?70:b.x.d>100000?74:b.x.d>40000?62:b.x.d>10000?56:b.x.d>4000?44:34;
  app.innerHTML=secHTML(b,wrap(400,230,stars(90,400,230,9)+planet(b,200,115,r,'b0')),TX.solar,'b','solar','回到太阳系')}

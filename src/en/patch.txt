@@ -1,0 +1,61 @@
+<p class="sub">第 '+(i+1)+' 層，共 '+L.length+' 層</p>
+====
+<p class="sub">Step '+(i+1)+' of '+L.length+'</p>
+@@@@
+第 '+(QZ.i+1)+' 題，共 '+QZ.qs.length+' 題</p>
+====
+Question '+(QZ.i+1)+' of '+QZ.qs.length+'</p>
+@@@@
+答對 <b>'+QZ.ok+'</b> / '+QZ.qs.length+' 題</p><p class="sub">最好的紀錄：'+(ST.best||0)+' 題</p>
+====
+Correct: <b>'+QZ.ok+'</b> / '+QZ.qs.length+'</p><p class="sub">Best score: '+(ST.best||0)+'</p>
+@@@@
+</b>讀本讀完（共 '+TX.read.length+'）</span>
+====
+</b>Readings finished (of '+TX.read.length+')</span>
+@@@@
+</b>看過的星球與星系（共 '+tot+'）</span>
+====
+</b>Worlds and galaxies visited (of '+tot+')</span>
+@@@@
+function lightTime(au){var m=au*8.317;if(m<60)return Math.round(m)+' 分鐘';return (Math.round(m/6)/10)+' 小時'}
+====
+function lightTime(au){var m=au*8.317;if(m<60)return Math.round(m)+' min';return (Math.round(m/6)/10)+' hr'}
+@@@@
+b.x.au+' 天文單位（'+lightTime(b.x.au)+'）</em>
+====
+b.x.au+' AU ('+lightTime(b.x.au)+')</em>
+@@@@
+<span class="sub">'+esc(s.en)+'　'+esc(s.k)+'</span>
+====
+<span class="sub">'+esc(s.k)+'</span>
+@@@@
+replace(/[與（(].*$/,'')
+====
+replace(/ (and|\().*$/,'')
+@@@@
+voices:{xc:{name:'zh-CN-Xiaochen:DragonHDLatestNeural',label:'曉辰'},tw:{name:'zh-TW-YunJheNeural',label:'雲哲'},cn:{name:'zh-CN-Yunfan:DragonHDLatestNeural',label:'雲帆'}},
+  defaultVoice:'xc',lang:'zh-TW',say:say,script:'tc',
+====
+voices:{andrew:{name:'en-US-AndrewMultilingualNeural',label:'Andrew'},ava:{name:'en-US-AvaMultilingualNeural',label:'Ava'},ryan:{name:'en-GB-RyanNeural',label:'Ryan'}},
+  defaultVoice:'andrew',lang:'en-US',say:[],chunk:{punct:'.!?\n',min:220,max:520},
+@@@@
+if(!ST.tts)ST.tts={human:1,voice:'xc',rate:0,follow:1}
+====
+if(!ST.ttsen)ST.ttsen={human:1,voice:'andrew',rate:0,follow:1}
+@@@@
+settings:{get:function(){return ST.tts},save:save}
+====
+settings:{get:function(){return ST.ttsen},save:save}
+@@@@
+ try{t=PRON321.fixDiff(t,STD321,VN321[ST.tts.voice]||'')}catch(e){}return t}
+====
+ return t}
+@@@@
+.replace(/[「」『』《》【】]/g,'').replace(/321/g,'三二一').replace(/[—─–]+/g,'，')
+====
+.replace(/321/g,'three two one').replace(/[—─–]+/g,', ')
+@@@@
+{sel:'p,h2,h3',punct:'。！？；'}
+====
+{sel:'p,h2,h3',punct:'.!?;'}

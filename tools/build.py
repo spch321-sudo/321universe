@@ -106,6 +106,7 @@ try:
     json.dump(man, io.open(ROOT + '/sc/manifest.json', 'w', encoding='utf-8'), ensure_ascii=False)
 except ImportError:
     print('!! 沒有 opencc，略過簡體版')
+exec(io.open(ROOT + '/tools/en_build.py', encoding='utf-8').read())
 print('版本', VER, '讀本', len(READ), '太陽系', len(SOLAR), '宇宙地址', len(LADDER), '星系', len(GAL), '星空', len(SKY), '題庫', len(QUIZ), '經文', len(VERSES))
 if BAD: print('!! 取不到的出處：', BAD)
 if '--verses' in sys.argv:

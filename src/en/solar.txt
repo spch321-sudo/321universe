@@ -1,0 +1,117 @@
+## sun|Sun|Sun|Star|#ffb300|The center of the solar system, a medium-sized star.
+N: d=1392700 au=0 o=0
+F: Diameter|About 1.39 million km (109 times Earth's)
+F: Distance from Earth|About 150 million km; light takes 8 minutes 20 seconds
+F: Surface temperature|About 5,500°C
+F: Core temperature|About 15 million °C
+F: One spin|About 25 days at the equator
+F: Share of the solar system's mass|More than 99.8%
+The Sun is the star closest to us. It is not solid. It is a ball of extremely hot gas that shines and gives off heat through nuclear fusion at its center.
+About 1.3 million Earths could fit inside it. Yet among the hundreds of billions of stars in the Milky Way, it is just a very ordinary one.
+Never look straight at the Sun with your eyes, and especially not through a telescope. It can damage your eyes.
+V: 創 1:16
+V: 詩 84:11
+## mercury|Mercury|Mercury|Rocky planet|#9e9e9e|The smallest and fastest planet.
+N: d=4879 au=0.39 o=1
+F: Diameter|4,879 km (0.38 times Earth's)
+F: Distance from the Sun|About 58 million km (0.39 AU)
+F: One trip around the Sun|88 days
+F: One spin|About 59 days
+F: Moons|0
+F: Temperature|About 430°C by day, about minus 180°C by night
+Mercury is the closest planet to the Sun, and its year is only eighty-eight days long. It has almost no atmosphere to hold in heat, so its days are scorching and its nights are bitterly cold, a difference of more than 600 degrees.
+Its surface is covered with craters and looks a lot like the Moon.
+## venus|Venus|Venus|Rocky planet|#e6c27a|The brightest planet, and also the hottest.
+N: d=12104 au=0.72 o=2
+F: Diameter|12,104 km (0.95 times Earth's)
+F: Distance from the Sun|About 108 million km (0.72 AU)
+F: One trip around the Sun|225 days
+F: One spin|243 days (and it spins backward)
+F: Moons|0
+F: Surface temperature|About 465°C
+Venus is the "morning star" at dawn and the "evening star" at dusk. It is the brightest thing in the night sky after the Moon.
+It is about the same size as Earth, but it is wrapped in a thick layer of carbon dioxide that traps the heat. Its surface is even hotter than Mercury's, and its air pressure is ninety times Earth's. Two planets of the same size, with a small difference in distance and a different blanket of air, turned out completely differently.
+V: 啟 22:16
+## earth|Earth|Earth|Rocky planet|#2f7de1|The only planet known to have life: our home.
+N: d=12742 au=1 o=3
+F: Diameter|12,742 km
+F: Distance from the Sun|About 150 million km (1 AU)
+F: One trip around the Sun|365 and 1/4 days
+F: One spin|23 hours 56 minutes
+F: Moons|1 (the Moon)
+F: Average temperature|About 15°C
+F: Surface|About 71% ocean
+Seen from space, Earth is a blue planet. It has liquid water, air we can breathe, and a magnetic field and ozone layer that protect life.
+An "astronomical unit" uses the average distance from Earth to the Sun as a measuring stick for distances in the solar system.
+V: 賽 45:18
+V: 詩 24:1
+## moon|Moon|Moon|Earth's moon|#cfd3d6|Earth's only natural satellite.
+N: d=3474 au=1 o=3.4
+F: Diameter|3,474 km (a little more than a quarter of Earth's)
+F: Distance from Earth|About 384,400 km; light takes 1.3 seconds
+F: One trip around Earth|About 27.3 days
+F: One cycle of phases|About 29.5 days
+F: People on the Moon|12 people, from 1969 to 1972
+The Moon makes no light of its own. What we see is sunlight bouncing off it. It takes the same time to circle Earth as it does to spin once, so it always shows us the same face.
+The Moon's gravity raises and lowers the ocean tides and also keeps Earth's tilt steady. Just about thirty Earths could be lined up between Earth and the Moon.
+The feasts in the Bible were set by the Moon: Passover falls right at the full moon.
+V: 詩 104:19
+V: 詩 8:3-4
+## mars|Mars|Mars|Rocky planet|#c8553d|The red planet.
+N: d=6779 au=1.52 o=4
+F: Diameter|6,779 km (a little more than half of Earth's)
+F: Distance from the Sun|About 228 million km (1.52 AU)
+F: One trip around the Sun|687 days
+F: One spin|24 hours 37 minutes
+F: Moons|2
+F: Average temperature|About minus 63°C
+The soil of Mars contains iron oxide, which is rust, and that is why it is red. It has Olympus Mons, the tallest volcano in the solar system, about 22,000 meters high, two and a half times as high as Mount Everest.
+Mars has ice, and it also has signs that water once flowed there. People have sent several rovers to it, but so far no life has been found.
+## jupiter|Jupiter|Jupiter|Gas giant|#d8a878|The largest planet.
+N: d=139820 au=5.2 o=5
+F: Diameter|About 140,000 km (11 times Earth's)
+F: Distance from the Sun|About 778 million km (5.2 AU)
+F: One trip around the Sun|About 11.9 years
+F: One spin|Less than 10 hours
+F: Moons|More than 95 known
+F: Mass|318 times Earth's
+Jupiter is more than twice as heavy as the other seven planets put together. It has no solid ground. It is a giant ball of gas made of hydrogen and helium.
+Its "Great Red Spot" is a storm that has been raging for at least 190 years, and it is bigger than Earth. In 1610 Galileo looked through his telescope and saw four moons circling Jupiter, and people learned that not everything in the heavens goes around Earth.
+## saturn|Saturn|Saturn|Gas giant|#e3cf9c|The planet with the rings.
+N: d=116460 au=9.5 o=6 ring=1
+F: Diameter|About 116,000 km (9 times Earth's)
+F: Distance from the Sun|About 1.43 billion km (9.5 AU)
+F: One trip around the Sun|About 29.5 years
+F: One spin|About 10.7 hours
+F: Moons|More than two hundred known, the most of any planet
+Saturn's rings are made of countless chunks of ice and rock. They stretch 280,000 km from one side to the other, yet in most places they are only a few dozen meters thick.
+On average, Saturn is less dense than water. Its largest moon, Titan, has a thick atmosphere and lakes of methane on its surface.
+## uranus|Uranus|Uranus|Ice giant|#9ad7dd|The planet that spins lying down.
+N: d=50724 au=19.2 o=7 ring=2
+F: Diameter|About 50,700 km (4 times Earth's)
+F: Distance from the Sun|About 2.87 billion km (19.2 AU)
+F: One trip around the Sun|About 84 years
+F: One spin|About 17 hours
+F: Moons|More than 28 known
+F: Lowest temperature|About minus 224°C
+Uranus is tipped over by ninety-eight degrees, so it rolls around the Sun almost lying on its side. Because of this, its north and south poles each have about forty-two years of daylight and forty-two years of darkness.
+It was the first planet discovered with a telescope, in 1781. Before that, people knew only the five that can be seen with the naked eye.
+## neptune|Neptune|Neptune|Ice giant|#3f66d8|The farthest planet, calculated first and found afterward.
+N: d=49244 au=30.1 o=8
+F: Diameter|About 49,000 km (3.9 times Earth's)
+F: Distance from the Sun|About 4.5 billion km (30 AU); light takes over 4 hours
+F: One trip around the Sun|About 165 years
+F: One spin|About 16 hours
+F: Moons|16 known
+Neptune is thirty times as far from the Sun as Earth is, and the sunlight there is only one nine-hundredth as strong as ours. Its winds are the strongest in the solar system, reaching 2,000 km per hour.
+In 1846 astronomers first worked out where it was from the wobbles in the orbit of Uranus. Then they searched with a telescope, and there it was.
+V: 耶 33:25
+## pluto|Pluto and beyond|Pluto and beyond|Dwarf planet|#c9b29b|Beyond the planets, the solar system is still vast.
+N: d=2377 au=39.5 o=9
+F: Diameter|2,377 km (smaller than the Moon)
+F: Distance from the Sun|About 5.9 billion km on average (39.5 AU)
+F: One trip around the Sun|About 248 years
+F: Moons|5
+F: Exploration|New Horizons flew past in 2015
+Pluto was discovered in 1930 and was reclassified as a "dwarf planet" in 2006. Others like it include Ceres, Eris, Makemake, and Haumea.
+Beyond Neptune lies the Kuiper Belt, a ring of small, icy bodies. Farther out, scientists believe there is also an Oort Cloud surrounding the whole solar system, the home of many comets. Voyager 1, launched in 1977, is now about one light-day from Earth and is still within reach of the Sun's gravity.
