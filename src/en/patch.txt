@@ -79,3 +79,27 @@ mp[0]+', about '+mp[1]+'% lit. '+(r.moon[0]>0?'Now in the '+dirName(r.moon[1])+'
 <small>'+dirName(up[i].az)+'，高度約 '+Math.round(up[i].alt)+'°</small>
 ====
 <small>In the '+dirName(up[i].az)+', about '+Math.round(up[i].alt)+'° up</small>
+@@@@
+t='手機朝向'+dirName(az)+'，'+(alt>=0?'仰角 '+Math.round(alt)+'°':'朝下 '+Math.round(-alt)+'°（請把手機舉高）')
+====
+t='Pointing '+dirName(az)+', '+(alt>=0?Math.round(alt)+'° up':Math.round(-alt)+'° below the horizon (raise your phone)')
+@@@@
+t+='　'+tg[1]+'現在在地平線下'
+====
+t+=' · '+tg[1]+' is below the horizon now'
+@@@@
+t+='　找到'+tg[1]+'了'
+====
+t+=' · You found '+tg[1]
+@@@@
+t+='　照箭頭的方向轉，去找'+tg[1]
+====
+t+=' · Turn the way the arrow points to find '+tg[1]
+@@@@
+t+='　（這支手機沒有提供指南針，方向可能不準）'
+====
+t+=' (this phone has no compass, so directions may be off)'
+@@@@
+(r.pl[i].hid?'離太陽太近，這陣子看不見。':r.pl[i].alt>0?'現在在'+dirName(r.pl[i].az)+'，高度約 '+Math.round(r.pl[i].alt)+'°。':'這個時間在地平線下。')
+====
+(r.pl[i].hid?'Too close to the Sun to be seen these days.':r.pl[i].alt>0?'Now in the '+dirName(r.pl[i].az)+', about '+Math.round(r.pl[i].alt)+'° up.':'Below the horizon at this time.')

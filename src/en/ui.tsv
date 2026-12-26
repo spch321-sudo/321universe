@@ -213,7 +213,6 @@ Android：用 Chrome 打開，按右上角「⋮」，選「加到主畫面」�
 這個時間沒有容易認的星座在高處。換個時間試試。	No easy constellations are high in the sky at this hour. Try another time.
 觀星小提醒	Stargazing tips
 1. 找一個沒有路燈的地方，讓眼睛在黑暗裡適應十到二十分鐘。	1. Find a place away from streetlights and give your eyes ten to twenty minutes to get used to the dark.
-2. 圖上只有恆星和月亮，沒有行星。如果天上有一顆很亮、不閃爍、圖上卻找不到的「星」，多半是金星、木星、火星或土星。	2. The chart shows only stars and the Moon, not planets. If you see a very bright “star” that does not twinkle and is not on the chart, it is probably Venus, Jupiter, Mars or Saturn.
 3. 城市裡通常只看得見圖上比較大的星點。	3. In a city you can usually see only the larger dots on the chart.
 4. 千萬不要用眼睛或望遠鏡直接看太陽。	4. Never look straight at the Sun, with your eyes or with a telescope.
 最上面的「🔭 今晚的星空」是星圖：先選地點（或按「📍 用我的位置」），再選時間，就看得到那時候天上的星座。	“🔭 Tonight’s Sky” at the top is a star chart. Choose a place (or tap “📍 Use my location”), then a time, and you will see the constellations in the sky at that moment.
@@ -221,7 +220,24 @@ Android：用 Chrome 打開，按右上角「⋮」，選「加到主畫面」�
 點金色的星座名字，或星圖下面名單裡的星座，可以看介紹和現在的方位。	Tap a gold constellation name, or one in the list under the chart, to read about it and see where it is now.
 再往下是星系，和聖經裡提到的星和天象。點名字進去看。	Below that are the galaxies, and the stars and signs mentioned in the Bible. Tap a name to open it.
 星圖	Star chart
-：恆星的位置和星座連線取自 d3-celestial（Olaf Frohn，BSD 授權）。星圖是照地點和時間算出來的，月亮的位置是簡化算法，誤差約一度；行星沒有畫。	: star positions and constellation lines come from d3-celestial (Olaf Frohn, BSD license). The chart is computed for the place and time you choose. The Moon’s position uses a simplified formula, accurate to about one degree. Planets are not shown.
 這支手機沒有提供位置，請從名單選一個城市	This phone does not provide a location. Please choose a city from the list
 正在取得位置…	Getting your location…
 沒有取得位置，請從名單選一個城市	Could not get your location. Please choose a city from the list
+水星	Mercury
+金星	Venus
+火星	Mars
+木星	Jupiter
+土星	Saturn
+行星	Planets
+行星看起來像一顆很亮、不太閃爍的星。金星和木星比所有的恆星都亮。	A planet looks like a very bright star that hardly twinkles. Venus and Jupiter outshine every star.
+2. 圖上金色字的光點是月亮和行星（水星、金星、火星、木星、土星）。行星會慢慢在星座之間移動，所以每個月的位置都不一樣。	2. The dots labeled in gold are the Moon and the planets (Mercury, Venus, Mars, Jupiter, Saturn). Planets move slowly among the constellations, so they are in a different place each month.
+📱 跟著手機轉動	📱 Follow my phone
+按了以後，把手機舉向天空，畫面會跟著你轉，就像透過手機看星星。第一次會問要不要允許「動作與方向」，請按允許。	After you tap this, hold your phone up to the sky and the view turns with you, as if you were looking at the stars through your phone. The first time, it asks to allow “Motion & Orientation.” Tap Allow.
+跟著手機轉動的時候，看的是現在的天空。	While following your phone, the view shows the sky right now.
+把手機舉向天空…	Hold your phone up to the sky…
+✕ 結束，回到圓形星圖	✕ Stop and go back to the round chart
+畫面就是手機背面朝向的那一片天空。綠線是地平線。先在下面點一個星座，畫面會出現箭頭帶你去找。方向如果不準，把手機在空中畫幾次 8 字校正指南針，並遠離磁鐵和金屬。	The view is the part of the sky the back of your phone is facing. The green line is the horizon. Tap a constellation below and an arrow will lead you to it. If the direction seems off, wave your phone in a figure 8 a few times to calibrate the compass, and keep away from magnets and metal.
+這支手機沒有提供方向感應，沒辦法跟著轉動	This phone does not provide orientation sensing, so the view cannot follow it
+沒有得到「動作與方向」的許可，沒辦法跟著轉動	Permission for “Motion & Orientation” was not given, so the view cannot follow your phone
+按「📱 跟著手機轉動」，再把手機舉向天空，畫面會跟著你轉。先點一個星座，畫面上的箭頭會帶你去找它。	Tap “📱 Follow my phone,” then hold your phone up to the sky and the view turns with you. Tap a constellation first, and an arrow on the screen will lead you to it.
+：恆星的位置和星座連線取自 d3-celestial（Olaf Frohn，BSD 授權）。星圖是照地點和時間算出來的，月亮和行星的位置是簡化算法，誤差約一度以內。「跟著手機轉動」靠手機的指南針和陀螺儀，準確度依手機而定。	: star positions and constellation lines come from d3-celestial (Olaf Frohn, BSD license). The chart is computed for the place and time you choose. The Moon and planets use simplified formulas, accurate to within about one degree. “Follow my phone” relies on your phone’s compass and gyroscope, so its accuracy depends on the phone.

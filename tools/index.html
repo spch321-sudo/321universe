@@ -113,7 +113,7 @@ function sheet(h){$('sheet').innerHTML=h;$('ov').className='on'}
 function shut(){$('ov').className=''}
 function swLang(){var L=[['繁體中文','tc'],['简体中文','sc'],['English','en']],up=LANG==='tc'?'':'../';
  sheet('<button class="x" onclick="shut()">✕</button><h3>語言 · Language</h3><div class="acts" style="flex-direction:column;align-items:stretch">'+L.map(function(l){return l[1]===LANG?'<button class="btn g" onclick="shut()">✓ '+l[0]+'</button>':'<button class="btn o" onclick="location.href=\''+up+(l[1]==='tc'?'':l[1]+'/')+'index.html\'+(location.hash||\'\')">'+l[0]+'</button>'}).join('')+'</div>')}
-function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
+function go(t,a){stopSpeak();if(t!=='sky')liveStop(0);location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/read').replace(/^#\//,'').split('/');cur=h[0]||'read';arg=h[1]||'';
  var tab={ch:'read',b:'solar',g:'gal',k:'gal',sky:'gal',quiz:'me',src:'me',help:'me'}[cur]||cur,b=$('nav').getElementsByTagName('button'),i;for(i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-t')===tab?'on':'';
  ({read:vRead,ch:vCh,where:vWhere,solar:vSolar,b:vBody,gal:vGal,g:vGalaxy,k:vSky,sky:vSkyMap,me:vMe,quiz:vQuiz,src:vSrc,help:vHelp}[cur]||vRead)();window.scrollTo(0,0)}
@@ -253,9 +253,9 @@ function vSky(){var s=byId(TX.sky,arg);if(!s){vGal();return}app.innerHTML=secHTM
 
 /* ── 觀星 ── */
 var SKY=null,SO={city:0,t:0,sel:'',all:0,geo:null},RAD=Math.PI/180;
-var CITIES=[['臺北',25.03,121.56,8,''],['高雄',22.63,120.30,8,''],['吉隆坡',3.14,101.69,8,''],['新加坡',1.35,103.82,8,''],['香港',22.32,114.17,8,''],['上海',31.23,121.47,8,''],['北京',39.90,116.40,8,''],['奧克蘭',-36.85,174.76,12,'s'],['雪梨',-33.87,151.21,10,'s'],['耶路撒冷',31.78,35.22,2,'n'],['倫敦',51.51,-0.13,0,'n'],['洛杉磯',34.05,-118.24,-8,'n'],['紐約',40.71,-74.01,-5,'n']];
-function skyLoc(){if(SO.city<0&&SO.geo)return {n:'我的位置',lat:SO.geo[0],lon:SO.geo[1],tz:-(new Date(SO.t)).getTimezoneOffset()/60};
- var c=CITIES[Math.max(0,SO.city)],m=(new Date(SO.t)).getUTCMonth(),d=c[4]==='s'?(m>=9||m<=2):c[4]==='n'?(m>=3&&m<=9):0;return {n:c[0],lat:c[1],lon:c[2],tz:c[3]+(d?1:0)}}
+var CITIES=[['臺北',25.03,121.56,8,'',-4.5],['高雄',22.63,120.30,8,'',-4],['吉隆坡',3.14,101.69,8,'',0],['新加坡',1.35,103.82,8,'',0],['香港',22.32,114.17,8,'',-3],['上海',31.23,121.47,8,'',-6],['北京',39.90,116.40,8,'',-7.5],['奧克蘭',-36.85,174.76,12,'s',19.5],['雪梨',-33.87,151.21,10,'s',12.5],['耶路撒冷',31.78,35.22,2,'n',5],['倫敦',51.51,-0.13,0,'n',0.5],['洛杉磯',34.05,-118.24,-8,'n',11.5],['紐約',40.71,-74.01,-5,'n',-12.5]];
+function skyLoc(){if(SO.city<0&&SO.geo){var bd=1e9,dc=0,k,dd;for(k=0;k<CITIES.length;k++){dd=Math.abs(CITIES[k][1]-SO.geo[0])+Math.abs(((CITIES[k][2]-SO.geo[1]+540)%360)-180);if(dd<bd){bd=dd;dc=CITIES[k][5]}}return {n:'我的位置',lat:SO.geo[0],lon:SO.geo[1],tz:-(new Date(SO.t)).getTimezoneOffset()/60,decl:dc}}
+ var c=CITIES[Math.max(0,SO.city)],m=(new Date(SO.t)).getUTCMonth(),d=c[4]==='s'?(m>=9||m<=2):c[4]==='n'?(m>=3&&m<=9):0;return {n:c[0],lat:c[1],lon:c[2],tz:c[3]+(d?1:0),decl:c[5]}}
 function skyWhen(){var L=skyLoc(),d=new Date(SO.t+L.tz*3600000),h=d.getUTCHours(),mi=d.getUTCMinutes();
  return (d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日 '+(h<5?'凌晨':h<12?'上午':h<18?'下午':'晚上')+' '+(h%12||12)+':'+(mi<10?'0':'')+mi}
 function skyAt(h){var L=skyLoc(),d=new Date(Date.now()+L.tz*3600000);SO.t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h)-L.tz*3600000;if(h<12&&SO.t<Date.now())SO.t+=86400000;vSkyMap()}
@@ -266,6 +266,20 @@ function sunPos(t){var n=t/86400000+2440587.5-2451545,g=(357.528+0.9856003*n)*RA
 function moonPos(t){var n=t/86400000+2440587.5-2451545,T=n/36525,s=function(a,b){return Math.sin((a+b*T)*RAD)};
  var lam=218.32+481267.881*T+6.29*s(135.0,477198.87)-1.27*s(259.3,-413335.36)+0.66*s(235.7,890534.22)+0.21*s(269.9,954397.74)-0.19*s(357.5,35999.05)-0.11*s(186.5,966404.03);
  var bet=5.13*s(93.3,483202.02)+0.28*s(228.2,960400.89)-0.28*s(318.3,6003.15)-0.17*s(217.6,-407332.21),q=ecl2eq(lam,bet,n);return {ra:q[0],dec:q[1],lam:((lam%360)+360)%360}}
+/* ── 行星（JPL 的簡化軌道根數，1800–2050 年適用）── */
+var PLN=[['水星','#cfcfcf',[0.38709927,0.00000037,0.20563593,0.00001906,7.00497902,-0.00594749,252.25032350,149472.67411175,77.45779628,0.16047689,48.33076593,-0.12534081]],
+ ['金星','#fff3c4',[0.72333566,0.00000390,0.00677672,-0.00004107,3.39467605,-0.00078890,181.97909950,58517.81538729,131.60246718,0.00268329,76.67984255,-0.27769418]],
+ ['火星','#ff8a65',[1.52371034,0.00001847,0.09339410,0.00007882,1.84969142,-0.00813131,-4.55343205,19140.30268499,-23.94362959,0.44441088,49.55953891,-0.29257343]],
+ ['木星','#ffe0b0',[5.20288700,-0.00011607,0.04838624,-0.00013253,1.30439695,-0.00183714,34.39644051,3034.74612775,14.72847983,0.21252668,100.47390909,0.20469106]],
+ ['土星','#f1d98c',[9.53667594,-0.00125060,0.05386179,-0.00050991,2.48599187,0.00193609,49.95424423,1222.49362201,92.59887831,-0.41897216,113.66242448,-0.28867794]]],
+ EMB=[1.00000261,0.00000562,0.01671123,-0.00004392,-0.00001531,-0.01294668,100.46457166,35999.37244981,102.93768193,0.32327364,0,0];
+function helio(e,T){var a=e[0]+e[1]*T,ec=e[2]+e[3]*T,I=(e[4]+e[5]*T)*RAD,L=e[6]+e[7]*T,w=e[8]+e[9]*T,O=e[10]+e[11]*T,M=(((L-w)%360+540)%360-180)*RAD,om=(w-O)*RAD,E=M+ec*Math.sin(M),i;O*=RAD;
+ for(i=0;i<8;i++)E=E-(E-ec*Math.sin(E)-M)/(1-ec*Math.cos(E));
+ var xp=a*(Math.cos(E)-ec),yp=a*Math.sqrt(1-ec*ec)*Math.sin(E),co=Math.cos(om),so=Math.sin(om),cO=Math.cos(O),sO=Math.sin(O),cI=Math.cos(I),sI=Math.sin(I);
+ return [(co*cO-so*sO*cI)*xp+(-so*cO-co*sO*cI)*yp,(co*sO+so*cO*cI)*xp+(-so*sO+co*cO*cI)*yp,so*sI*xp+co*sI*yp]}
+function planets(t){var n=t/86400000+2440587.5-2451545,T=n/36525,E=helio(EMB,T),sl=sunPos(t).lam,out=[],i,p,dx,dy,dz,lam,bet,q,el;
+ for(i=0;i<PLN.length;i++){p=helio(PLN[i][2],T);dx=p[0]-E[0];dy=p[1]-E[1];dz=p[2]-E[2];lam=Math.atan2(dy,dx)/RAD;bet=Math.atan2(dz,Math.sqrt(dx*dx+dy*dy))/RAD;q=ecl2eq(lam,bet,n);el=Math.abs(((lam-sl)%360+540)%360-180);out.push({n:PLN[i][0],c:PLN[i][1],ra:q[0],dec:q[1],el:el})}return out}
+
 function moonPhase(t){var e=((moonPos(t).lam-sunPos(t).lam)%360+360)%360,f=Math.round((1-Math.cos(e*RAD))/2*100),nm=e<12||e>348?'新月':e<78?'眉月':e<102?'上弦月':e<168?'盈凸月':e<192?'滿月':e<258?'虧凸月':e<282?'下弦月':'殘月';return [nm,f]}
 function dirName(az){return ['北方','東北方','東方','東南方','南方','西南方','西方','西北方'][Math.round(az/45)%8]}
 function sxy(a){var r=188*(90-a[0])/90;return [(200-r*Math.sin(a[1]*RAD)).toFixed(1),(200-r*Math.cos(a[1]*RAD)).toFixed(1)]}
@@ -278,10 +292,11 @@ function skySVG(){var L=skyLoc(),lst=lstDeg(SO.t,L.lon),S=SKY.stars,i,j,k,a,p,q,
  if(sa[0]<=0)for(i=0;i<S.length;i++){a=altaz(S[i][0],S[i][1],lst,L.lat);if(a[0]<=0)continue;if(day&&S[i][2]>1.5)continue;p=sxy(a);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+Math.max(0.5,3.3-0.62*S[i][2]).toFixed(2)+'" fill="#fff" opacity="'+(S[i][2]<3?1:0.75)+'"/>';
    if(S[i].length>3&&S[i][2]<=1.5&&SKY.names[S[i][3]][0])o+='<text x="'+(+p[0]+5)+'" y="'+(+p[1]-4)+'" style="font-size:9px;fill:#cfd8ff">'+esc(SKY.names[S[i][3]][0])+'</text>'}
  for(i=0;i<cn.length;i++){c=cn[i].c;if(cn[i].alt<8)continue;if(!info[c.id]&&!SO.all&&c.id!==SO.sel)continue;p=sxy([cn[i].alt,cn[i].az]);o+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" data-k="'+c.id+'" style="font-size:'+(info[c.id]?12:9)+'px;font-weight:700;fill:'+(c.id===SO.sel?'#fff':info[c.id]?'#ffd35c':'#93a0d0')+';paint-order:stroke;stroke:#060a1c;stroke-width:3px">'+esc(c.n)+'</text>'}
+ var PL=planets(SO.t),pv=[];for(i=0;i<PL.length;i++){a=altaz(PL[i].ra,PL[i].dec,lst,L.lat);pv.push({p:PL[i],alt:a[0],az:a[1],hid:PL[i].el<(i===0?15:10)});if(a[0]>0&&!pv[i].hid){p=sxy(a);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.6" fill="'+PL[i].c+'" stroke="#fff" stroke-width=".6"/><text class="lb" x="'+(+p[0]+7)+'" y="'+(+p[1]+4)+'">'+PL[i].n+'</text>'}}
  if(ma[0]>0){p=sxy(ma);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#f4f1e4" stroke="#fff"/><text class="lb" x="'+(+p[0]+10)+'" y="'+(+p[1]+4)+'">月亮</text>'}
  if(sa[0]>0){p=sxy(sa);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#ffc21a"/><text class="lb" x="'+(+p[0]+12)+'" y="'+(+p[1]+4)+'">太陽</text>'}
  o+='<g style="font-size:15px;font-weight:700;fill:#fff"><text x="200" y="26" text-anchor="middle">北</text><text x="200" y="388" text-anchor="middle">南</text><text x="16" y="205">東</text><text x="370" y="205">西</text></g>';
- return {svg:'<div class="sky"><svg id="skm" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">'+o+'</svg></div>',sun:sa[0],moon:ma,cn:cn}}
+ return {svg:'<div class="sky"><svg id="skm" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">'+o+'</svg></div>',sun:sa[0],moon:ma,cn:cn,pl:pv}}
 function skyCard(cn){var c=null,i,x=null;for(i=0;i<cn.length;i++)if(cn[i].c.id===SO.sel){c=cn[i].c;x=cn[i]}if(!c)return '<div class="card" id="skc"><p class="sub">點星圖上金色的星座名字，或下面名單裡的星座，看它的介紹和現在的方位。</p></div>';
  var f=(TX.cons||{})[c.id],h='<div class="card" id="skc"><h3>'+esc(c.n)+'</h3><p><b>'+(x.alt>0?'現在在'+dirName(x.az)+'，高度約 '+Math.round(x.alt)+'°'+(x.alt>75?'（接近頭頂）':x.alt<20?'（貼近地平線，要找沒有遮蔽的地方）':''):'現在在地平線下，這個時間看不見')+'</b></p>';
  if(f)h+='<div class="facts"><div class="w" style="grid-column:1/3"><small>最容易看見的時候</small>'+esc(f[0])+'</div><div style="grid-column:1/3"><small>怎麼認</small>'+esc(f[1])+'</div></div><p>'+esc(f[2])+'</p>';
@@ -289,19 +304,62 @@ function skyCard(cn){var c=null,i,x=null;for(i=0;i<cn.length;i++)if(cn[i].c.id==
 function vSkyMap(){$('ttl').textContent='今晚的星空';if(!SKY){app.innerHTML='<div class="card"><p>星圖載入中…</p></div>';getj('data/sky.json',function(d){if(d){SKY=d;if(cur==='sky')vSkyMap()}else app.innerHTML='<div class="card"><p>星圖沒有載入成功，請檢查網路後再試一次。</p></div>'});return}
  if(!SO.t)SO.t=Date.now();var L=skyLoc(),r=skySVG(),i,mp=moonPhase(SO.t);
  var h='<div class="card"><h3>在哪裡看、什麼時候看</h3><div class="acts" style="margin:6px 0"><select class="srch" style="flex:1;min-width:150px;min-height:48px" onchange="SO.city=+this.value;vSkyMap()">'+(SO.geo?'<option value="-1"'+(SO.city<0?' selected':'')+'>我的位置</option>':'')+CITIES.map(function(c,k){return '<option value="'+k+'"'+(SO.city===k?' selected':'')+'>'+c[0]+'</option>'}).join('')+'</select><button class="btn o" onclick="skyGeo()">📍 用我的位置</button></div>';
- h+='<p style="margin:6px 0"><b>'+esc(L.n)+'　'+skyWhen()+'</b></p><div class="chips"><button class="chip" onclick="SO.t=Date.now();vSkyMap()">現在</button><button class="chip" onclick="skyAt(20)">今晚 8 點</button><button class="chip" onclick="skyAt(22)">今晚 10 點</button><button class="chip" onclick="skyAt(4)">凌晨 4 點</button><button class="chip" onclick="SO.t-=3600000;vSkyMap()">－1 小時</button><button class="chip" onclick="SO.t+=3600000;vSkyMap()">＋1 小時</button></div></div>';
+ h+='<p style="margin:6px 0"><b>'+esc(L.n)+'　'+skyWhen()+'</b></p>'+(LV.on?'<p class="sub">跟著手機轉動的時候，看的是現在的天空。</p>':'<div class="chips"><button class="chip" onclick="SO.t=Date.now();vSkyMap()">現在</button><button class="chip" onclick="skyAt(20)">今晚 8 點</button><button class="chip" onclick="skyAt(22)">今晚 10 點</button><button class="chip" onclick="skyAt(4)">凌晨 4 點</button><button class="chip" onclick="SO.t-=3600000;vSkyMap()">－1 小時</button><button class="chip" onclick="SO.t+=3600000;vSkyMap()">＋1 小時</button></div>')+'</div>';
  if(r.sun>0)h+='<div class="card"><p>☀️ 這個時間是白天，星星看不見。按「今晚 8 點」看晚上的星空。</p></div>';else if(r.sun>-6)h+='<div class="card"><p>🌅 這個時間天還沒有全黑，只看得見最亮的幾顆星。</p></div>';
- h+=r.svg+'<p class="sub">這張圖是躺著往上看的整片天空：中心是頭頂，圓邊是地平線。把手機舉到頭上，讓圖上的「北」朝向北方，圖就和天空對上了（所以東在左邊）。</p>';
+ if(LV.on)h=liveBlock()+h;else h+='<div class="acts"><button class="btn g" onclick="liveStart()">📱 跟著手機轉動</button></div><p class="sub">按了以後，把手機舉向天空，畫面會跟著你轉，就像透過手機看星星。第一次會問要不要允許「動作與方向」，請按允許。</p>'+r.svg+'<p class="sub">這張圖是躺著往上看的整片天空：中心是頭頂，圓邊是地平線。把手機舉到頭上，讓圖上的「北」朝向北方，圖就和天空對上了（所以東在左邊）。</p>';
  h+='<div class="chips"><button class="chip'+(SO.all?' on':'')+'" onclick="SO.all=SO.all?0:1;vSkyMap()">顯示全部 88 個星座的名字</button></div>'+skyCard(r.cn);
  h+='<div class="card"><h3>月亮</h3><p>'+mp[0]+'，亮面約 '+mp[1]+'%。'+(r.moon[0]>0?'現在在'+dirName(r.moon[1])+'，高度約 '+Math.round(r.moon[0])+'°。':'這個時間月亮在地平線下。')+(mp[1]>60?'月光很亮的晚上，暗的星會看不清楚。':'')+'</p></div>';
+ h+='<div class="card"><h3>行星</h3>';for(i=0;i<r.pl.length;i++)h+='<p><b style="color:'+r.pl[i].p.c+'">● '+r.pl[i].p.n+'</b>　'+(r.pl[i].hid?'離太陽太近，這陣子看不見。':r.pl[i].alt>0?'現在在'+dirName(r.pl[i].az)+'，高度約 '+Math.round(r.pl[i].alt)+'°。':'這個時間在地平線下。')+'</p>';h+='<p class="sub">行星看起來像一顆很亮、不太閃爍的星。金星和木星比所有的恆星都亮。</p></div>';
  var up=r.cn.filter(function(x){return x.alt>10&&(TX.cons||{})[x.c.id]}).sort(function(a,b){return b.alt-a.alt});
  h+='<div class="card"><h3>現在看得到的星座</h3><p class="sub">從最高的排到最低的。點一個，星圖上會亮起來。</p></div>';
  for(i=0;i<up.length;i++)h+='<button class="ec" onclick="skySel(\''+up[i].c.id+'\')"><i style="background:#1d2752">★</i><span><b>'+esc(up[i].c.n)+'</b><small>'+dirName(up[i].az)+'，高度約 '+Math.round(up[i].alt)+'°</small></span></button>';
  if(!up.length)h+='<p class="sub">這個時間沒有容易認的星座在高處。換個時間試試。</p>';
- h+='<div class="card"><h3>觀星小提醒</h3><p>1. 找一個沒有路燈的地方，讓眼睛在黑暗裡適應十到二十分鐘。</p><p>2. 圖上只有恆星和月亮，沒有行星。如果天上有一顆很亮、不閃爍、圖上卻找不到的「星」，多半是金星、木星、火星或土星。</p><p>3. 城市裡通常只看得見圖上比較大的星點。</p><p>4. 千萬不要用眼睛或望遠鏡直接看太陽。</p></div><div class="acts"><button class="btn o" onclick="go(\'gal\')">回到星系與星空</button></div>';
- app.innerHTML=h;var sv=$('skm');if(sv)sv.addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k)skySel(k,1)})}
-function skySel(k,stay){SO.sel=SO.sel===k&&stay?'':k;var y=window.pageYOffset;vSkyMap();if(stay)window.scrollTo(0,y);else{var m=$('skm');if(m){m.parentNode.scrollIntoView({block:'start'});window.scrollBy(0,-70)}}}
+ h+='<div class="card"><h3>觀星小提醒</h3><p>1. 找一個沒有路燈的地方，讓眼睛在黑暗裡適應十到二十分鐘。</p><p>2. 圖上金色字的光點是月亮和行星（水星、金星、火星、木星、土星）。行星會慢慢在星座之間移動，所以每個月的位置都不一樣。</p><p>3. 城市裡通常只看得見圖上比較大的星點。</p><p>4. 千萬不要用眼睛或望遠鏡直接看太陽。</p></div><div class="acts"><button class="btn o" onclick="go(\'gal\')">回到星系與星空</button></div>';
+ app.innerHTML=h;if(LV.on)liveInit();var sv=$('skm');if(sv)sv.addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k)skySel(k,1)})}
+function skySel(k,stay){SO.sel=SO.sel===k&&stay?'':k;var y=window.pageYOffset;vSkyMap();if(stay)window.scrollTo(0,y);else{var m=$('skm')||$('lvc');if(m){m.parentNode.scrollIntoView({block:'start'});window.scrollBy(0,-70)}}}
 function skyGeo(){if(!navigator.geolocation){toast('這支手機沒有提供位置，請從名單選一個城市');return}toast('正在取得位置…');navigator.geolocation.getCurrentPosition(function(p){SO.geo=[p.coords.latitude,p.coords.longitude];SO.city=-1;vSkyMap()},function(){toast('沒有取得位置，請從名單選一個城市')},{timeout:10000,maximumAge:600000})}
+
+/* ── 跟著手機轉動 ── */
+var LV={on:0,m:null,got:0,abs:0,raf:0,d:null,tm:0,rel:0};
+function liveStart(){var run=function(){LV.on=1;LV.got=0;LV.m=null;LV.rel=0;SO.t=Date.now();window.addEventListener('deviceorientationabsolute',liveEv,true);window.addEventListener('deviceorientation',liveEv,true);vSkyMap();window.scrollTo(0,0);
+  setTimeout(function(){if(LV.on&&!LV.got){toast('這支手機沒有提供方向感應，沒辦法跟著轉動');liveStop(1)}},3500)};
+ if(!window.DeviceOrientationEvent){toast('這支手機沒有提供方向感應，沒辦法跟著轉動');return}
+ if(typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')run();else toast('沒有得到「動作與方向」的許可，沒辦法跟著轉動')},function(){toast('沒有得到「動作與方向」的許可，沒辦法跟著轉動')})}else run()}
+function liveStop(draw){if(!LV.on)return;LV.on=0;window.removeEventListener('deviceorientationabsolute',liveEv,true);window.removeEventListener('deviceorientation',liveEv,true);clearInterval(LV.tm);if(draw&&cur==='sky')vSkyMap()}
+function liveEv(e){var al;if(e.webkitCompassHeading!=null)al=360-e.webkitCompassHeading;else{if(e.alpha==null)return;if(e.type==='deviceorientationabsolute'||e.absolute)LV.abs=1;else if(LV.abs)return;else LV.rel=1;al=e.alpha}
+ if(e.beta==null||e.gamma==null)return;LV.got=1;if(e.webkitCompassHeading!=null||LV.abs)LV.rel=0;
+ var A=(al-skyLoc().decl)*RAD,B=e.beta*RAD,G=e.gamma*RAD,cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),cG=Math.cos(G),sG=Math.sin(G);
+ var m=[cA*cG-sA*sB*sG,cG*sA+cA*sB*sG,-cB*sG, -cB*sA,cA*cB,sB, cG*sA*sB+cA*sG,sA*sG-cA*cG*sB,cB*cG],i;
+ if(LV.m)for(i=0;i<9;i++)LV.m[i]+=(m[i]-LV.m[i])*0.3;else LV.m=m;
+ if(!LV.raf)LV.raf=(window.requestAnimationFrame||function(f){return setTimeout(f,60)})(function(){LV.raf=0;liveDraw()})}
+function v3(a){var c=Math.cos(a[0]*RAD);return [c*Math.sin(a[1]*RAD),c*Math.cos(a[1]*RAD),Math.sin(a[0]*RAD)]}
+function livePrep(){var L=skyLoc(),lst=lstDeg(SO.t,L.lon),S=SKY.stars,i,j,k,d={st:[],ln:[],lb:[],ob:[],hz:[]},info=TX.cons||{},c,seg,a;
+ for(i=0;i<S.length;i++){a=altaz(S[i][0],S[i][1],lst,L.lat);d.st.push([v3(a),S[i][2],S[i].length>3&&S[i][2]<=1.5?SKY.names[S[i][3]][0]:''])}
+ for(i=0;i<SKY.con.length;i++){c=SKY.con[i];for(j=0;j<c.l.length;j++){seg=[];for(k=0;k<c.l[j].length;k++)seg.push(v3(altaz(c.l[j][k][0],c.l[j][k][1],lst,L.lat)));d.ln.push([seg,c.id])}
+  a=altaz(c.c[0],c.c[1],lst,L.lat);d.lb.push([v3(a),c.n,c.id,info[c.id]?1:0,a[0]])}
+ var sun=sunPos(SO.t),sa=altaz(sun.ra,sun.dec,lst,L.lat),mo=moonPos(SO.t),P=planets(SO.t);d.sun=sa[0];
+ d.ob.push([v3(altaz(mo.ra,mo.dec,lst,L.lat)),'月亮','#f4f1e4',8]);if(sa[0]>-2)d.ob.push([v3(sa),'太陽','#ffc21a',10]);
+ for(i=0;i<P.length;i++)if(P[i].el>(i===0?15:10))d.ob.push([v3(altaz(P[i].ra,P[i].dec,lst,L.lat)),P[i].n,P[i].c,5]);
+ for(i=0;i<=360;i+=4)d.hz.push(v3([0,i]));d.cd=[[v3([1.5,0]),'北'],[v3([1.5,90]),'東'],[v3([1.5,180]),'南'],[v3([1.5,270]),'西']];LV.d=d}
+function liveDraw(){var cv=$('lvc');if(!cv||!LV.on||!LV.d||!LV.m)return;var W=cv.clientWidth,H=cv.clientHeight,dp=window.devicePixelRatio||1;if(cv.width!==Math.round(W*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}
+ var g=cv.getContext('2d'),m=LV.m,f=(W/2)/Math.tan(32*RAD),cx=W/2,cy=H/2,d=LV.d,i,j,p,q,s;g.setTransform(dp,0,0,dp,0,0);
+ function pr(v){var z=-(v[0]*m[6]+v[1]*m[7]+v[2]*m[8]);if(z<0.15)return null;return [cx+f*(v[0]*m[0]+v[1]*m[1]+v[2]*m[2])/z,cy-f*(v[0]*m[3]+v[1]*m[4]+v[2]*m[5])/z]}
+ g.fillStyle=d.sun>0?'#2b5d9c':d.sun>-6?'#17305e':'#060a1c';g.fillRect(0,0,W,H);
+ g.strokeStyle='#4f8a5b';g.lineWidth=2;g.beginPath();q=null;for(i=0;i<d.hz.length;i++){p=pr(d.hz[i]);if(p&&q&&Math.abs(p[0]-q[0])<W)g.moveTo(q[0],q[1]),g.lineTo(p[0],p[1]);q=p}g.stroke();
+ g.font='700 18px sans-serif';g.textAlign='center';g.fillStyle='#9fe0ad';for(i=0;i<d.cd.length;i++){p=pr(d.cd[i][0]);if(p)g.fillText(d.cd[i][1],p[0],p[1]-6)}
+ for(i=0;i<d.ln.length;i++){s=d.ln[i];g.strokeStyle=s[1]===SO.sel?'#ffd35c':'#5f74c4';g.lineWidth=s[1]===SO.sel?2.2:1;g.beginPath();q=null;for(j=0;j<s[0].length;j++){p=pr(s[0][j]);if(p&&q&&Math.abs(p[0]-q[0])<W*2)g.moveTo(q[0],q[1]),g.lineTo(p[0],p[1]);q=p}g.stroke()}
+ g.textAlign='left';if(d.sun<=0)for(i=0;i<d.st.length;i++){s=d.st[i];if(s[0][2]<0)continue;p=pr(s[0]);if(!p||p[0]<-5||p[0]>W+5||p[1]<-5||p[1]>H+5)continue;g.fillStyle='rgba(255,255,255,'+(s[1]<3?1:0.75)+')';g.beginPath();g.arc(p[0],p[1],Math.max(0.9,4.4-0.8*s[1]),0,6.283);g.fill();if(s[2]){g.font='12px sans-serif';g.fillStyle='#cfd8ff';g.fillText(s[2],p[0]+7,p[1]-6)}}
+ g.textAlign='center';for(i=0;i<d.lb.length;i++){s=d.lb[i];if(!s[3]&&!SO.all&&s[2]!==SO.sel)continue;p=pr(s[0]);if(!p)continue;g.font='700 '+(s[3]?16:12)+'px sans-serif';g.lineWidth=4;g.strokeStyle='#060a1c';g.strokeText(s[1],p[0],p[1]);g.fillStyle=s[2]===SO.sel?'#fff':s[3]?'#ffd35c':'#93a0d0';g.fillText(s[1],p[0],p[1])}
+ g.textAlign='left';for(i=0;i<d.ob.length;i++){s=d.ob[i];p=pr(s[0]);if(!p)continue;g.fillStyle=s[2];g.beginPath();g.arc(p[0],p[1],s[3],0,6.283);g.fill();g.font='700 15px sans-serif';g.lineWidth=4;g.strokeStyle='#060a1c';g.strokeText(s[1],p[0]+s[3]+5,p[1]+5);g.fillStyle='#ffd35c';g.fillText(s[1],p[0]+s[3]+5,p[1]+5)}
+ g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,14,0,6.283);g.stroke();
+ var vw=[-m[6],-m[7],-m[8]],alt=Math.asin(Math.max(-1,Math.min(1,vw[2])))/RAD,az=(Math.atan2(vw[0],vw[1])/RAD+360)%360,t='手機朝向'+dirName(az)+'，'+(alt>=0?'仰角 '+Math.round(alt)+'°':'朝下 '+Math.round(-alt)+'°（請把手機舉高）'),tg=null;
+ for(i=0;i<d.lb.length;i++)if(d.lb[i][2]===SO.sel)tg=d.lb[i];
+ if(tg){if(tg[4]<0)t+='　'+tg[1]+'現在在地平線下';else{p=pr(tg[0]);if(p&&p[0]>20&&p[0]<W-20&&p[1]>20&&p[1]<H-20){g.strokeStyle='#ffd35c';g.lineWidth=2;g.beginPath();g.arc(p[0],p[1],34,0,6.283);g.stroke();t+='　找到'+tg[1]+'了'}
+   else{var x=tg[0][0]*m[0]+tg[0][1]*m[1]+tg[0][2]*m[2],y=tg[0][0]*m[3]+tg[0][1]*m[4]+tg[0][2]*m[5],n=Math.sqrt(x*x+y*y)||1,ux=x/n,uy=-y/n;g.strokeStyle='#ffd35c';g.fillStyle='#ffd35c';g.lineWidth=5;g.beginPath();g.moveTo(cx+ux*26,cy+uy*26);g.lineTo(cx+ux*78,cy+uy*78);g.stroke();
+    g.beginPath();g.moveTo(cx+ux*98,cy+uy*98);g.lineTo(cx+ux*74-uy*13,cy+uy*74+ux*13);g.lineTo(cx+ux*74+uy*13,cy+uy*74-ux*13);g.closePath();g.fill();t+='　照箭頭的方向轉，去找'+tg[1]}}}
+ if(LV.rel)t+='　（這支手機沒有提供指南針，方向可能不準）';var el=$('lvt');if(el&&el.textContent!==t)el.textContent=t}
+function liveBlock(){return '<div class="sky"><canvas id="lvc" style="display:block;width:100%;height:'+Math.round(Math.min(window.innerHeight*0.62,560))+'px"></canvas></div><p id="lvt" style="font-weight:700;color:var(--gold);min-height:3.4em">把手機舉向天空…</p><div class="acts"><button class="btn o" onclick="liveStop(1)">✕ 結束，回到圓形星圖</button></div><p class="sub">畫面就是手機背面朝向的那一片天空。綠線是地平線。先在下面點一個星座，畫面會出現箭頭帶你去找。方向如果不準，把手機在空中畫幾次 8 字校正指南針，並遠離磁鐵和金屬。</p>'}
+function liveInit(){livePrep();clearInterval(LV.tm);LV.tm=setInterval(function(){if(LV.on&&cur==='sky'){SO.t=Date.now();livePrep()}},60000);liveDraw()}
 
 /* ── 小測驗 ── */
 var QZ=null;
@@ -320,11 +378,11 @@ function vMe(){$('ttl').textContent='我的';var rd=0,sn=0,k,tot=TX.solar.length
  h+='<div class="card"><h3>設定</h3><p>字的大小</p><div class="chips">'+['標準','大','特大'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>畫面</p><div class="chips"><button class="chip'+(!ST.light?' on':'')+'" onclick="ST.light=0;save();skin();vMe()">深色（星空）</button><button class="chip'+(ST.light?' on':'')+'" onclick="ST.light=1;save();skin();vMe()">淺色</button></div><div class="acts"><button class="btn o" onclick="swLang()">🌐 語言</button><button class="btn o" onclick="BGM321.open()">🎵 背景音樂</button></div></div>';
  h+='<div class="card"><h3>更多</h3><div class="acts" style="flex-direction:column;align-items:stretch"><button class="btn o" onclick="go(\'help\')">📘 使用說明</button><button class="btn o" onclick="go(\'src\')">📚 資料來源</button><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.geo+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌍 321世界地理</a><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.hist+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌊 321世界歷史</a><button class="btn o" onclick="chkUpd(1)">🔄 檢查更新</button></div><p class="sub">版本 '+APPVER+'<br>貴格會新埔教會 · 國度321空中團契</p></div>';
  app.innerHTML=h}
-function vSrc(){$('ttl').textContent='資料來源';app.innerHTML='<div class="card"><h3>資料來源</h3><p><b>天文數字</b>：採用美國太空總署（NASA）等機構公布、天文學界通用的約數。許多數字是估計值（例如銀河系有多少恆星、宇宙有多少星系），不同的研究會有出入；衛星的數目也會隨著新發現增加。</p><p><b>照片</b>：取自美國太空總署的圖庫（images.nasa.gov），每張照片下面都註明出處和編號。許多天文照片是用紫外線或紅外線拍的，顏色是後來加上的，和肉眼看見的不一樣。</p><p><b>示意圖</b>：軌道、宇宙地址、星座等圖是程式畫的示意圖；除了註明「照比例」的以外，大小和遠近都沒有照比例。</p><p><b>宇宙的年代</b>：基督徒對創世記的年代有不同的理解。本 App 只介紹觀測到的大小和距離，不替年代下定論。</p><p><b>星圖</b>：恆星的位置和星座連線取自 d3-celestial（Olaf Frohn，BSD 授權）。星圖是照地點和時間算出來的，月亮的位置是簡化算法，誤差約一度；行星沒有畫。</p><p><b>經文</b>：和合本。</p><p><b>短文</b>：由本團契編寫。</p><p class="sub">發現錯誤，請告訴帶領的同工，我們會更正。</p></div><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ 回到我的</button></div>'}
+function vSrc(){$('ttl').textContent='資料來源';app.innerHTML='<div class="card"><h3>資料來源</h3><p><b>天文數字</b>：採用美國太空總署（NASA）等機構公布、天文學界通用的約數。許多數字是估計值（例如銀河系有多少恆星、宇宙有多少星系），不同的研究會有出入；衛星的數目也會隨著新發現增加。</p><p><b>照片</b>：取自美國太空總署的圖庫（images.nasa.gov），每張照片下面都註明出處和編號。許多天文照片是用紫外線或紅外線拍的，顏色是後來加上的，和肉眼看見的不一樣。</p><p><b>示意圖</b>：軌道、宇宙地址、星座等圖是程式畫的示意圖；除了註明「照比例」的以外，大小和遠近都沒有照比例。</p><p><b>宇宙的年代</b>：基督徒對創世記的年代有不同的理解。本 App 只介紹觀測到的大小和距離，不替年代下定論。</p><p><b>星圖</b>：恆星的位置和星座連線取自 d3-celestial（Olaf Frohn，BSD 授權）。星圖是照地點和時間算出來的，月亮和行星的位置是簡化算法，誤差約一度以內。「跟著手機轉動」靠手機的指南針和陀螺儀，準確度依手機而定。</p><p><b>經文</b>：和合本。</p><p><b>短文</b>：由本團契編寫。</p><p class="sub">發現錯誤，請告訴帶領的同工，我們會更正。</p></div><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ 回到我的</button></div>'}
 function vHelp(){$('ttl').textContent='使用說明';var S=[['✨ 宇宙','最上面是「今天的經文」，每天換一節。下面有十篇短文，點一篇進去讀。','按「▶ 朗讀這一篇」可以用聽的；按「🎵 背景音樂」可以配上音樂。','讀完按「我讀完這一篇了」，目錄上的號碼會變成綠色的勾。'],
  ['📍 我們在哪裡','從地球出發，一層一層往外看：地月系、太陽系、鄰近的恆星、銀河系、本星系群、超星系團，直到整個看得見的宇宙。','按「往外一層 ›」走到更大的一層；按「‹ 往回一層」回來。','最下面的「我們的宇宙地址」會跟著一層一層寫出來。'],
  ['🪐 太陽系','上面有三個按鈕：「軌道」看各行星的位置；「大小比一比」照真實比例排出各星球，可以左右滑；「距離比一比」看各行星離太陽多遠。','點圖上的星球，或下面名單裡的名字，看每一顆的介紹。'],
- ['🌌 星系星空','最上面的「🔭 今晚的星空」是星圖：先選地點（或按「📍 用我的位置」），再選時間，就看得到那時候天上的星座。','星圖的中心是頭頂，圓邊是地平線。把手機舉到頭上，讓圖上的「北」朝向北方，就和天空對上了。','點金色的星座名字，或星圖下面名單裡的星座，可以看介紹和現在的方位。','再往下是星系，和聖經裡提到的星和天象。點名字進去看。'],
+ ['🌌 星系星空','最上面的「🔭 今晚的星空」是星圖：先選地點（或按「📍 用我的位置」），再選時間，就看得到那時候天上的星座。','星圖的中心是頭頂，圓邊是地平線。把手機舉到頭上，讓圖上的「北」朝向北方，就和天空對上了。','點金色的星座名字，或星圖下面名單裡的星座，可以看介紹和現在的方位。','按「📱 跟著手機轉動」，再把手機舉向天空，畫面會跟著你轉。先點一個星座，畫面上的箭頭會帶你去找它。','再往下是星系，和聖經裡提到的星和天象。點名字進去看。'],
  ['👤 我的','可以做小測驗、調整字的大小、換深色或淺色畫面、換繁體或簡體、看資料來源、檢查更新。','右上角的「Aa」也可以隨時換字的大小。'],
  ['📲 加到手機桌面','iPhone：用 Safari 打開，按下面中間的「分享」，選「加入主畫面」。','Android：用 Chrome 打開，按右上角「⋮」，選「加到主畫面」或「安裝應用程式」。']],h='',i,j;
  for(i=0;i<S.length;i++){h+='<div class="card"><h3>'+S[i][0]+'</h3>';for(j=1;j<S[i].length;j++)h+='<p>'+j+'. '+S[i][j]+'</p>';h+='</div>'}

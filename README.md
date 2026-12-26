@@ -30,4 +30,5 @@ python3 tools/build.py   # 產生 data/、index.html、sw.js、version.json 和 
 - 星圖在「星系星空」分頁最上面，網址 `#/sky`。依地點和時間算出星星的高度和方位，畫成整片天空的圓形星圖。
 - 星表 `src/gen/sky.json` 由 `python3 tools/sky.py <d3-celestial 的 data 資料夾>` 產生（ofrohn/d3-celestial，BSD 授權）；星表不變就不用重跑。
 - 星座介紹在 `src/const.txt`（英文在 `src/en/const.txt`）；城市名單在 `tools/index.html` 的 `CITIES`。
-- 月亮和太陽用簡化算法（月亮誤差約一度）；行星沒有畫。
+- 太陽、月亮、行星（水、金、火、木、土）用簡化算法，誤差約一度以內；行星用 JPL 的簡化軌道根數（1800–2050 年適用）。
+- 「跟著手機轉動」用 DeviceOrientation 事件把星空投影到畫布上（`liveStart`、`liveEv`、`liveDraw`）；iOS 要先取得「動作與方向」許可。城市名單裡最後一欄是磁偏角，用來把指南針的磁北換成真北。
