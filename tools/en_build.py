@@ -73,11 +73,23 @@ def _en():
         if len(p) != 4 or p[0] not in CONS or CJK.search(l): print('!! 英文星座介紹', l[:20]); continue
         CE[p[0]] = p[1:]
     if len(CE) != len(CONS): print('!! 英文星座介紹少了', len(CE), len(CONS))
+    DE = []; de = lines('src/en/deepsky.txt')
+    if len(de) != len(DSO): print('!! 英文深空天體行數'); return
+    for i, l in enumerate(de):
+        p = [x.strip() for x in l.split('|')]
+        if len(p) != 5 or p[0] != DSO[i]['id'] or CJK.search(l): print('!! 英文深空天體', l[:20])
+        DE.append(dict(DSO[i], n=p[1], k=p[2], how=p[3], d=p[4]))
+    ME = []; me = lines('src/en/meteors.txt')
+    if len(me) != len(MET): print('!! 英文流星雨行數'); return
+    for i, l in enumerate(me):
+        p = [x.strip() for x in l.split('|')]
+        if len(p) != 3 or CJK.search(l): print('!! 英文流星雨', l[:20])
+        ME.append(dict(MET[i], n=p[0], per=p[1], d=p[2]))
     SE = json.loads(json.dumps(SKYD))
     for c in SE['con']: c['n'] = c['en']
     SE['names'] = [[n[1], n[1]] for n in SE['names']]
     dump(E + '/data', 'sky.json', SE)
-    dump(E + '/data', 'text.json', {'read': RE, 'solar': addph(secs(P[0]), 'b', 1), 'ladder': addph(secs(P[1]), 'w', 1), 'gal': addph(secs(P[2]), 'g', 1), 'sky': addph(secs(P[3]), 'k', 1), 'quiz': QE, 'cons': CE, 'verses': VEN})
+    dump(E + '/data', 'text.json', {'read': RE, 'solar': addph(secs(P[0]), 'b', 1), 'ladder': addph(secs(P[1]), 'w', 1), 'gal': addph(secs(P[2]), 'g', 1), 'sky': addph(secs(P[3]), 'k', 1), 'quiz': QE, 'cons': CE, 'dso': DE, 'met': ME, 'verses': VEN})
     h = re.sub(r'/\* ──.*?── \*/', '', tpl)
     for x in [x for x in rd('src/en/patch.txt').split('\n@@@@\n') if x.strip()]:
         a, b2 = x.strip('\n').split('\n====\n')
@@ -92,7 +104,7 @@ def _en():
                  ('"PingFang TC","Noto Sans TC","Microsoft JhengHei",', '"Segoe UI",Roboto,"Helvetica Neue",')]:
         if x not in h: print('!! 英文版樣板找不到', x)
         h = h.replace(x, y)
-    left = sorted(set(re.findall(u'[^\'"<>+=|,\\[\\]()]*[\u3400-\u9fff\uff00-\uffef\u3000-\u303f][^\'"<>|,\\[\\]()]*', h)) - set([u'繁體中文', u'简体中文', u'語言 · Language', u'－1 小時', u'＋1 小時']))
+    left = sorted(set(re.findall(u'[^\'"<>+=|,\\[\\]()]*[\u3400-\u9fff\uff00-\uffef\u3000-\u303f][^\'"<>|,\\[\\]()]*', h)) - set([u'繁體中文', u'简体中文', u'語言 · Language', u'－1 小時', u'＋1 小時', u'＋', u'－']))
     if left: print('!! 英文版還有中文：', left[:40])
     io.open(E + '/index.html', 'w', encoding='utf-8').write(h)
     man = json.load(io.open(ROOT + '/manifest.json', encoding='utf-8'))

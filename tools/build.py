@@ -86,13 +86,23 @@ for l in lines('src/const.txt'):
 SKYD = json.load(io.open(ROOT + '/src/gen/sky.json', encoding='utf-8'))
 for k in CONS:
     if k not in [c['id'] for c in SKYD['con']]: print('!! 星座代號', k)
+DSO = []
+for l in lines('src/deepsky.txt'):
+    p = [x.strip() for x in l.split('|')]
+    if len(p) != 8: print('!! 深空天體格式', l[:20]); continue
+    DSO.append({'id': p[0], 'n': p[1], 'k': p[2], 'ra': round(float(p[3]) * 15, 2), 'dec': float(p[4]), 'how': p[5], 'd': p[6], 'g': p[7]})
+MET = []
+for l in lines('src/meteors.txt'):
+    p = [x.strip() for x in l.split('|')]
+    if len(p) != 6: print('!! 流星雨格式', l[:20]); continue
+    MET.append({'n': p[0], 'pk': p[1], 'per': p[2], 'c': p[3], 'zhr': int(p[4]), 'd': p[5]})
 QUIZ = []
 for l in lines('src/quiz.txt'):
     p = [x.strip() for x in l.split('|')]
     if len(p) != 5 or len(set(p[1:])) != 4: print('!! 題庫格式', l[:30]); continue
     QUIZ.append(p)
 addph(SOLAR, 'b'); addph(GAL, 'g'); addph(SKY, 'k'); addph(LADDER, 'w')
-TEXT = {'read': READ, 'solar': SOLAR, 'ladder': LADDER, 'gal': GAL, 'sky': SKY, 'quiz': QUIZ, 'cons': CONS, 'verses': VERSES}
+TEXT = {'read': READ, 'solar': SOLAR, 'ladder': LADDER, 'gal': GAL, 'sky': SKY, 'quiz': QUIZ, 'cons': CONS, 'dso': DSO, 'met': MET, 'verses': VERSES}
 def dump(d, name, obj, conv=None):
     s = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
     if conv: s = conv(s)

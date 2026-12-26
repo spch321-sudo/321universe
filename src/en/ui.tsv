@@ -184,8 +184,6 @@ Android：用 Chrome 打開，按右上角「⋮」，選「加到主畫面」�
 ☀️ 這個時間是白天，星星看不見。按「今晚 8 點」看晚上的星空。	☀️ It is daytime at this hour, so the stars cannot be seen. Tap “8 PM tonight” to see the evening sky.
 🌅 這個時間天還沒有全黑，只看得見最亮的幾顆星。	🌅 The sky is not fully dark at this hour. Only the brightest stars can be seen.
 這張圖是躺著往上看的整片天空：中心是頭頂，圓邊是地平線。把手機舉到頭上，讓圖上的「北」朝向北方，圖就和天空對上了（所以東在左邊）。	This chart shows the whole sky as you lie on your back looking up: the center is straight overhead and the edge is the horizon. Hold your phone above your head with the “N” on the chart toward north, and the chart matches the sky (which is why east is on the left).
-顯示全部 88 個星座的名字	Show the names of all 88 constellations
-點星圖上金色的星座名字，或下面名單裡的星座，看它的介紹和現在的方位。	Tap a gold constellation name on the chart, or one in the list below, to read about it and see where it is now.
 最容易看見的時候	Best time to see it
 怎麼認	How to find it
 新月	New Moon
@@ -236,8 +234,48 @@ Android：用 Chrome 打開，按右上角「⋮」，選「加到主畫面」�
 跟著手機轉動的時候，看的是現在的天空。	While following your phone, the view shows the sky right now.
 把手機舉向天空…	Hold your phone up to the sky…
 ✕ 結束，回到圓形星圖	✕ Stop and go back to the round chart
-畫面就是手機背面朝向的那一片天空。綠線是地平線。先在下面點一個星座，畫面會出現箭頭帶你去找。方向如果不準，把手機在空中畫幾次 8 字校正指南針，並遠離磁鐵和金屬。	The view is the part of the sky the back of your phone is facing. The green line is the horizon. Tap a constellation below and an arrow will lead you to it. If the direction seems off, wave your phone in a figure 8 a few times to calibrate the compass, and keep away from magnets and metal.
 這支手機沒有提供方向感應，沒辦法跟著轉動	This phone does not provide orientation sensing, so the view cannot follow it
 沒有得到「動作與方向」的許可，沒辦法跟著轉動	Permission for “Motion & Orientation” was not given, so the view cannot follow your phone
 按「📱 跟著手機轉動」，再把手機舉向天空，畫面會跟著你轉。先點一個星座，畫面上的箭頭會帶你去找它。	Tap “📱 Follow my phone,” then hold your phone up to the sky and the view turns with you. Tap a constellation first, and an arrow on the screen will lead you to it.
 ：恆星的位置和星座連線取自 d3-celestial（Olaf Frohn，BSD 授權）。星圖是照地點和時間算出來的，月亮和行星的位置是簡化算法，誤差約一度以內。「跟著手機轉動」靠手機的指南針和陀螺儀，準確度依手機而定。	: star positions and constellation lines come from d3-celestial (Olaf Frohn, BSD license). The chart is computed for the place and time you choose. The Moon and planets use simplified formulas, accurate to within about one degree. “Follow my phone” relies on your phone’s compass and gyroscope, so its accuracy depends on the phone.
+畫面就是手機背面朝向的那一片天空。綠線是地平線。點畫面上的星座、行星或亮星，或在下面搜尋，畫面會出現箭頭帶你去找。「📷 疊上相機畫面」可以把星圖疊在相機拍到的天空上（視野未必完全對得上，只是參考）。方向如果不準，把手機在空中畫幾次 8 字校正指南針，並遠離磁鐵和金屬。	The view is the part of the sky the back of your phone is facing. The green line is the horizon. Tap a constellation, planet or bright star in the view, or search below, and an arrow will lead you to it. “📷 Add the camera view” lays the chart over what your camera sees (the two fields of view may not match exactly; it is only a guide). If the direction seems off, wave your phone in a figure 8 a few times to calibrate the compass, and keep away from magnets and metal.
+月亮的照片和介紹 ›	Photo and facts about the Moon ›
+‹ 上個月	‹ Previous month
+下個月 ›	Next month ›
+⏸ 停止	⏸ Stop
+▶ 讓天空轉動	▶ Let the sky turn
+☄️ 流星雨	☄️ Meteor showers
+上弦	First qtr
+下弦	Last qtr
+今天在這裡看不到	Not visible from here today
+整夜都在地平線上	Above the horizon all night
+今晚的天象	Tonight at a glance
+全部 88 個星座	All 88 constellations
+天完全黑	Fully dark
+怎麼看	How to see it
+類型	Type
+恆星	Star
+星座	Constellation
+找不到。試試星座、行星或星星的名字。	Nothing found. Try the name of a constellation, planet or star.
+放大	Zoom in
+縮小	Zoom out
+日出	Sunrise
+日落	Sunset
+星雲、星團、星系	Nebulae, clusters, galaxies
+每年固定的幾場，照接下來的日期排列。月光越亮，看得到的流星越少。	The regular showers of the year, in order of the next dates. The brighter the Moon, the fewer meteors you will see.
+沒有得到相機的許可	Permission to use the camera was not given
+疊上相機畫面	Add the camera view
+關掉相機畫面	Turn off the camera view
+看照片和介紹 ›	See the photo and read more ›
+這支手機沒辦法在這裡打開相機	This phone cannot open the camera here
+這陣子離太陽太近，看不見。	Too close to the Sun to be seen these days.
+離太陽太近，這陣子看不見	Too close to the Sun to be seen these days
+選日期和時間	Choose a date and time
+點星圖上的星座名字、行星、月亮或有名字的亮星，看它的介紹、現在的方位和升落時間。也可以在下面搜尋。	Tap a constellation name, a planet, the Moon or a named bright star on the chart to read about it and see where it is now and when it rises and sets. You can also search below.
+📅 月相月曆	📅 Moon calendar
+📅 這個月的月相	📅 This month’s Moon phases
+🔍 找星座、行星、星星、星雲	🔍 Find a constellation, planet, star or nebula
+🔴 夜視紅光	🔴 Night vision (red)
+最容易看見的時候	Best time to see it
+星圖下面的「今晚的天象」有日落、日出、天黑的時間，和每顆行星幾點升起、幾點落下；「📅 月相月曆」看整個月的月亮，「☄️ 流星雨」看接下來有哪幾場。	“Tonight at a glance” under the chart gives the times of sunset, sunrise and full darkness, and when each planet rises and sets. “📅 Moon calendar” shows the Moon for the whole month, and “☄️ Meteor showers” lists the ones coming up.
+「▶ 讓天空轉動」會讓時間快轉，看星星怎樣東升西落；也可以直接選任何一天的日期和時間。「🔴 夜視紅光」把畫面變成紅色，在暗處看手機比較不傷夜視力。	“▶ Let the sky turn” speeds up time so you can watch the stars rise in the east and set in the west. You can also choose any date and time. “🔴 Night vision (red)” turns the screen red, which is easier on your night vision in the dark.

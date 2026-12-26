@@ -1,0 +1,29 @@
+# Deep-sky objects for the stargazing page. Each line: id|name|type|how to see it|about it  (coordinates come from the Chinese file, same order)
+m31|Andromeda Galaxy M31|Galaxy|Naked eye in a dark place|The nearest large galaxy, 2.5 million light-years away. To the eye it is a small oval smudge.
+m33|Triangulum Galaxy M33|Galaxy|Binoculars|The third-largest galaxy in the Local Group. It is faint and needs a sky free of light pollution.
+dbl|Double Cluster in Perseus|Star cluster|Naked eye in a dark place|Two star clusters side by side between Cassiopeia and Perseus, beautiful in binoculars.
+m45|Pleiades M45|Star cluster|Naked eye|The Pleiades of the Bible, also called the Seven Sisters. The eye sees six or seven small stars close together.
+hya|Hyades|Star cluster|Naked eye|The V shape on the face of Taurus, one of the nearest star clusters to us.
+m1|Crab Nebula M1|Nebula|Small telescope|The wreckage of a supernova that exploded in AD 1054. Chinese records of the time noted this “guest star.”
+m42|Orion Nebula M42|Nebula|Naked eye|The hazy patch below Orion’s belt, a place where new stars are being born, about 1,300 light-years away.
+m35|Cluster M35|Star cluster|Binoculars|A cluster of stars at the feet of Gemini.
+m44|Beehive Cluster M44|Star cluster|Naked eye in a dark place|A misty patch in Cancer, known since ancient times as the Manger.
+m81|Galaxy M81|Galaxy|Binoculars|A bright spiral galaxy in Ursa Major, about 12 million light-years away.
+car|Carina Nebula|Nebula|Naked eye (southern sky)|The most spectacular nebula of the southern sky, larger than the Orion Nebula. It is easy to see from New Zealand and Australia.
+m87|Galaxy M87|Galaxy|Small telescope|The giant elliptical galaxy at the center of the Virgo Cluster, the subject of the first picture of a black hole.
+m104|Sombrero Galaxy M104|Galaxy|Small telescope|A galaxy seen edge-on, looking like a wide-brimmed hat.
+jwl|Jewel Box|Star cluster|Binoculars (southern sky)|A small cluster right beside the Southern Cross, with red and blue stars like a box of jewels.
+m51|Whirlpool Galaxy M51|Galaxy|Small telescope|A spiral galaxy near the end of the Big Dipper’s handle, with very clear spiral arms.
+ocn|Omega Centauri|Star cluster|Naked eye (southern sky)|The largest and brightest globular cluster in the whole sky, with some ten million stars.
+m4|Cluster M4|Star cluster|Binoculars|Right beside red Antares in Scorpius, one of the nearest globular clusters to us.
+m13|Great Hercules Cluster M13|Star cluster|Binoculars|The best-known globular cluster of the northern sky: hundreds of thousands of stars packed into a ball.
+m6|Butterfly Cluster M6|Star cluster|Binoculars|A cluster near the tail of Scorpius, shaped like a butterfly.
+m7|Ptolemy’s Cluster M7|Star cluster|Naked eye|A cluster beside the tail of Scorpius, recorded by the astronomer Ptolemy two thousand years ago.
+m8|Lagoon Nebula M8|Nebula|Naked eye in a dark place|A glowing cloud of gas in Sagittarius, in the brightest part of the summer Milky Way.
+m22|Cluster M22|Star cluster|Binoculars|A globular cluster beside the lid of the Sagittarius “teapot.”
+m11|Wild Duck Cluster M11|Star cluster|Binoculars|A dense cluster in Scutum, like a flock of wild ducks taking flight.
+m57|Ring Nebula M57|Nebula|Small telescope|A small ring of light in Lyra, gas blown off by a Sun-like star at the end of its life.
+m27|Dumbbell Nebula M27|Nebula|Binoculars|The same kind of object as the Ring Nebula, but larger and brighter.
+t47|47 Tucanae|Star cluster|Naked eye (southern sky)|The second-brightest globular cluster in the sky, right beside the Small Magellanic Cloud.
+smc|Small Magellanic Cloud|Galaxy|Naked eye (southern sky)|A satellite galaxy of the Milky Way, like a small cloud that has drifted off from it.
+lmc|Large Magellanic Cloud|Galaxy|Naked eye (southern sky)|A satellite galaxy of the Milky Way, prominent in the night sky of the Southern Hemisphere.

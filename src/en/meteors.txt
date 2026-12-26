@@ -1,0 +1,9 @@
+# Major annual meteor showers. Each line: name|active period|about it  (dates and numbers come from the Chinese file, same order)
+Quadrantids|December 28 to January 12|The peak is very short, only a few hours. The radiant is in northern Boötes; the hours after midnight are best.
+Lyrids|April 16 to 25|Observed for more than 2,600 years, the longest record of any meteor shower.
+Eta Aquariids|April 19 to May 28|Caused by dust left by Halley’s Comet. More are seen from the Southern Hemisphere than the Northern; the hours before dawn are best.
+Perseids|July 17 to August 24|The favorite summer shower of the Northern Hemisphere, with many bright meteors.
+Orionids|October 2 to November 7|Also dust from Halley’s Comet. The meteors are very fast.
+Leonids|November 6 to 30|Usually modest, but history records “meteor storms” of thousands an hour.
+Geminids|December 4 to 20|The most reliable and richest shower of the year, visible from early evening.
+Ursids|December 17 to 26|Around the winter solstice. Few meteors, and seen only from the Northern Hemisphere.

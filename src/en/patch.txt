@@ -68,14 +68,6 @@ settings:{get:function(){return ST.ttsen},save:save}
 ====
  return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+' '+d.getUTCDate()+', '+(h%12||12)+':'+(mi<10?'0':'')+mi+(h<12?' AM':' PM')}
 @@@@
-(x.alt>0?'現在在'+dirName(x.az)+'，高度約 '+Math.round(x.alt)+'°'+(x.alt>75?'（接近頭頂）':x.alt<20?'（貼近地平線，要找沒有遮蔽的地方）':''):'現在在地平線下，這個時間看不見')
-====
-(x.alt>0?'Now in the '+dirName(x.az)+', about '+Math.round(x.alt)+'° up'+(x.alt>75?' (nearly overhead)':x.alt<20?' (low on the horizon; find an open view)':''):'Below the horizon now; it cannot be seen at this time')
-@@@@
-mp[0]+'，亮面約 '+mp[1]+'%。'+(r.moon[0]>0?'現在在'+dirName(r.moon[1])+'，高度約 '+Math.round(r.moon[0])+'°。':'這個時間月亮在地平線下。')+(mp[1]>60?'月光很亮的晚上，暗的星會看不清楚。':'')
-====
-mp[0]+', about '+mp[1]+'% lit. '+(r.moon[0]>0?'Now in the '+dirName(r.moon[1])+', about '+Math.round(r.moon[0])+'° up. ':'The Moon is below the horizon at this time. ')+(mp[1]>60?'On nights with a bright Moon, faint stars are hard to see.':'')
-@@@@
 <small>'+dirName(up[i].az)+'，高度約 '+Math.round(up[i].alt)+'°</small>
 ====
 <small>In the '+dirName(up[i].az)+', about '+Math.round(up[i].alt)+'° up</small>
@@ -100,6 +92,46 @@ t+='　（這支手機沒有提供指南針，方向可能不準）'
 ====
 t+=' (this phone has no compass, so directions may be off)'
 @@@@
-(r.pl[i].hid?'離太陽太近，這陣子看不見。':r.pl[i].alt>0?'現在在'+dirName(r.pl[i].az)+'，高度約 '+Math.round(r.pl[i].alt)+'°。':'這個時間在地平線下。')
+(a[0]>0?'現在在'+dirName(a[1])+'，高度約 '+Math.round(a[0])+'°'+(a[0]>75?'（接近頭頂）':a[0]<20?'（貼近地平線，要找沒有遮蔽的地方）':''):'現在在地平線下，這個時間看不見')
 ====
-(r.pl[i].hid?'Too close to the Sun to be seen these days.':r.pl[i].alt>0?'Now in the '+dirName(r.pl[i].az)+', about '+Math.round(r.pl[i].alt)+'° up.':'Below the horizon at this time.')
+(a[0]>0?'Now in the '+dirName(a[1])+', about '+Math.round(a[0])+'° up'+(a[0]>75?' (nearly overhead)':a[0]<20?' (low on the horizon; find an open view)':''):'Below the horizon now; it cannot be seen at this time')
+@@@@
+return '升起 '+hm(r.rise)+'　最高 '+hm(r.top)+'（'+Math.round(r.ta)+'°）　落下 '+hm(r.set)}
+====
+return 'Rises '+hm(r.rise)+' · Highest '+hm(r.top)+' ('+Math.round(r.ta)+'°) · Sets '+hm(r.set)}
+@@@@
+>看'+esc(o.n)+'的照片和介紹 ›</button>
+====
+>Photo and facts about '+esc(o.n)+' ›</button>
+@@@@
+h+='<p>'+f[0]+'，亮面約 '+f[1]+'%。</p>
+====
+h+='<p>'+f[0]+', about '+f[1]+'% lit.</p>
+@@@@
+<small>亮度</small>'+o.mag+' 等'+(o.mag<1?'（非常亮）':o.mag<2?'（很亮）':'')+'</div><div><small>英文名</small>'+esc(o.en)+'</div></div><p class="sub">星等的數字越小，星越亮。</p>
+====
+<small>Brightness</small>Magnitude '+o.mag+(o.mag<1?' (very bright)':o.mag<2?' (bright)':'')+'</div></div><p class="sub">The smaller the magnitude number, the brighter the star.</p>
+@@@@
+(d.up===d.n?'今晚天不會全黑':hm(d.set)+' 到 '+hm(d.rise))
+====
+(d.up===d.n?'The sky does not get fully dark tonight':hm(d.set)+' to '+hm(d.rise))
+@@@@
+mp[0]+' '+mp[1]+'%<br>'+(m.rise!=null?'升 '+hm(m.rise):'')+(m.set!=null?'　落 '+hm(m.set):'')
+====
+mp[0]+' '+mp[1]+'%<br>'+(m.rise!=null?'Rises '+hm(m.rise):'')+(m.set!=null?' · Sets '+hm(m.set):'')
+@@@@
+W=['日','一','二','三','四','五','六']
+====
+W=['Su','Mo','Tu','We','Th','Fr','Sa']
+@@@@
+<h3>'+y+' 年 '+(m+1)+' 月的月相</h3><p class="sub">'+esc(L.n)+'。圖是每天晚上 8 點的樣子'+(L.lat<0?'（南半球看到的左右相反）':'')+'。</p>
+====
+<h3>Moon phases, '+['January','February','March','April','May','June','July','August','September','October','November','December'][m]+' '+y+'</h3><p class="sub">'+esc(L.n)+'. The pictures show the Moon at 8 PM each day'+(L.lat<0?' (seen from the Southern Hemisphere it is flipped left to right)':'')+'.</p>
+@@@@
+<p><b>'+dd.getUTCFullYear()+' 年 '+(dd.getUTCMonth()+1)+' 月 '+dd.getUTCDate()+' 日前後</b>'+(days<=0?'（就是這兩天）':'（還有 '+days+' 天）')+'</p><p class="sub">活動期間：'+esc(M[i].m.per)+'　條件好時每小時約 '+M[i].m.zhr+' 顆　那一晚月亮亮面約 '+lit+'%'+(lit>60?'，月光會干擾':lit<30?'，月光不礙事':'')+'</p>
+====
+<p><b>Around '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dd.getUTCMonth()]+' '+dd.getUTCDate()+', '+dd.getUTCFullYear()+'</b>'+(days<=0?' (right now)':' (in '+days+' days)')+'</p><p class="sub">Active: '+esc(M[i].m.per)+' · About '+M[i].m.zhr+' an hour in good conditions · Moon about '+lit+'% lit that night'+(lit>60?', so moonlight will interfere':lit<30?', so moonlight is no trouble':'')+'</p>
+@@@@
+>流星從'+esc(c.n)+'的方向散開，在星圖上看 ›</button>
+====
+>The meteors spread out from '+esc(c.n)+'. Show it on the chart ›</button>

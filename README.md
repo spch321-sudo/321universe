@@ -32,3 +32,4 @@ python3 tools/build.py   # 產生 data/、index.html、sw.js、version.json 和 
 - 星座介紹在 `src/const.txt`（英文在 `src/en/const.txt`）；城市名單在 `tools/index.html` 的 `CITIES`。
 - 太陽、月亮、行星（水、金、火、木、土）用簡化算法，誤差約一度以內；行星用 JPL 的簡化軌道根數（1800–2050 年適用）。
 - 「跟著手機轉動」用 DeviceOrientation 事件把星空投影到畫布上（`liveStart`、`liveEv`、`liveDraw`）；iOS 要先取得「動作與方向」許可。城市名單裡最後一欄是磁偏角，用來把指南針的磁北換成真北。
+- 觀星頁另有：點選行星、月亮、亮星、深空天體看資料與升落時間；「今晚的天象」；月相月曆；流星雨（`src/meteors.txt`）；深空天體（`src/deepsky.txt`）；搜尋；選日期時間與「讓天空轉動」；夜視紅光；跟著手機轉動時可縮放、可疊上相機畫面。英文在 `src/en/deepsky.txt`、`src/en/meteors.txt`（與中文同順序）。
