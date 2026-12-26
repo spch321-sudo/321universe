@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321认识宇宙">
 <meta property="og:image" content="../img/cover-sc.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612260859">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612260909">
 <style>
 :root{--bg:#0a0f24;--card:#151c38;--ink:#eef1fa;--sub:#a3add0;--line:#2b3560;--navy:#070b1f;--gold:#ffd35c;--btn:#3b4fb8;--fs:19px;
 --spk-bar-bottom:calc(66px + env(safe-area-inset-bottom));--spk-bar-bg:#070b1f;--spk-bar-on:#ffd35c;--spk-now:#5a4c1c;--spk-bar-z:55;--spk-bar-gap-right:60px}
@@ -55,6 +55,9 @@ blockquote p{margin:0}blockquote small{display:block;color:var(--sub);margin-top
 #read p{margin:12px 0}
 .sky{background:#03050f;border-radius:14px;overflow:hidden;margin:10px 0;box-shadow:0 1px 6px rgba(0,0,0,.4)}
 .sky svg{display:block;width:100%;height:auto}
+.sky .tw{animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.sky .tw{animation:none}}
 .sky text{fill:#dfe6ff;font-size:11px;font-family:inherit}
 .sky .lb{fill:#ffd35c;font-size:12px;font-weight:700}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -97,10 +100,10 @@ html.red{filter:grayscale(1) sepia(1) saturate(9) hue-rotate(-38deg) brightness(
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612260859"></script>
-<script src="../bgm321.js?v=1.0.202612260859"></script>
+<script src="../tts321.js?v=1.0.202612260909"></script>
+<script src="../bgm321.js?v=1.0.202612260909"></script>
 <script>
-var APPVER='1.0.202612260859',LANG='sc',KEY='wu321';
+var APPVER='1.0.202612260909',LANG='sc',KEY='wu321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',geo:'https://spch321-sudo.github.io/321worldgeo/',hist:'https://spch321-sudo.github.io/321worldhistory/'};
 var ST={fs:0,light:0,read:{},seen:{},best:0},TX={read:[],solar:[],ladder:[],gal:[],sky:[],quiz:[],verses:{}},cur='read',arg='',app;
 function $(i){return document.getElementById(i)}
@@ -260,7 +263,7 @@ function skyLoc(){if(SO.city<0&&SO.geo){var bd=1e9,dc=0,k,dd;for(k=0;k<CITIES.le
  var c=CITIES[Math.max(0,SO.city)],m=(new Date(SO.t)).getUTCMonth(),d=c[4]==='s'?(m>=9||m<=2):c[4]==='n'?(m>=3&&m<=9):0;return {n:c[0],lat:c[1],lon:c[2],tz:c[3]+(d?1:0),decl:c[5]}}
 function skyWhen(){var L=skyLoc(),d=new Date(SO.t+L.tz*3600000),h=d.getUTCHours(),mi=d.getUTCMinutes();
  return (d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日 '+(h<5?'凌晨':h<12?'上午':h<18?'下午':'晚上')+' '+(h%12||12)+':'+(mi<10?'0':'')+mi}
-function skyAt(h){var L=skyLoc(),d=new Date(Date.now()+L.tz*3600000);SO.t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h)-L.tz*3600000;if(h<12&&SO.t<Date.now())SO.t+=86400000;vSkyMap()}
+function skyAt(h){SO.t=skyT(h);vSkyMap()}
 function lstDeg(t,lon){var d=t/86400000+2440587.5-2451545;return ((280.46061837+360.98564736629*d+lon)%360+360)%360}
 function altaz(ra,dec,L,lat){var H=(L-ra)*RAD,d=dec*RAD,p=lat*RAD,sa=Math.sin(d)*Math.sin(p)+Math.cos(d)*Math.cos(p)*Math.cos(H),alt=Math.asin(Math.max(-1,Math.min(1,sa))),az=Math.atan2(-Math.cos(d)*Math.sin(H),Math.sin(d)*Math.cos(p)-Math.cos(d)*Math.sin(p)*Math.cos(H));return [alt/RAD,(az/RAD+360)%360]}
 function ecl2eq(lam,bet,n){var e=(23.439-0.0000004*n)*RAD,l=lam*RAD,b=bet*RAD;return [(Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l))/RAD+360)%360,Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l))/RAD]}
@@ -286,12 +289,32 @@ function moonPhase(t){var e=((moonPos(t).lam-sunPos(t).lam)%360+360)%360,f=Math.
 function dirName(az){return ['北方','东北方','东方','东南方','南方','西南方','西方','西北方'][Math.round(az/45)%8]}
 function sxy(a){var r=188*(90-a[0])/90;return [(200-r*Math.sin(a[1]*RAD)).toFixed(1),(200-r*Math.cos(a[1]*RAD)).toFixed(1)]}
 function skyNow(){var L=skyLoc(),lst=lstDeg(SO.t,L.lon),out=[],i,c,a;for(i=0;i<SKY.con.length;i++){c=SKY.con[i];a=altaz(c.c[0],c.c[1],lst,L.lat);out.push({c:c,alt:a[0],az:a[1]})}return out}
+var SCOL=['#b4ccff','#d6e2ff','#ffffff','#fff6e0','#ffe6c2','#ffd3a6','#ffb890'];
+function starDefs(){var o='',i;for(i=0;i<7;i++)o+='<radialGradient id="sg'+i+'"><stop offset="0" stop-color="'+SCOL[i]+'" stop-opacity=".75"/><stop offset=".3" stop-color="'+SCOL[i]+'" stop-opacity=".22"/><stop offset="1" stop-color="'+SCOL[i]+'" stop-opacity="0"/></radialGradient>';return o}
+function starDot(x,y,m,ci,k,dim,tw){var c=SCOL[ci]||'#fff',r=Math.max(0.3,2.7-0.5*m)*k,op=(m<3.5?1:Math.max(0.3,1-(m-3.5)*0.3))*dim,o='';
+ if(m<2.3)o+='<circle'+(tw?' class="tw" style="animation-delay:-'+(((x*7+y*3)%34)/10).toFixed(1)+'s"':'')+' cx="'+x+'" cy="'+y+'" r="'+(r*3.6).toFixed(1)+'" fill="url(#sg'+ci+')" opacity="'+dim+'"/>';
+ if(m<0.7)o+='<path d="M'+(x-r*4.4).toFixed(1)+' '+y+'H'+(x+r*4.4).toFixed(1)+'M'+x+' '+(y-r*4.4).toFixed(1)+'V'+(y+r*4.4).toFixed(1)+'" stroke="'+c+'" stroke-width=".4" opacity="'+(0.6*dim).toFixed(2)+'"/>';
+ return o+'<circle cx="'+x+'" cy="'+y+'" r="'+r.toFixed(2)+'" fill="'+c+'" opacity="'+op.toFixed(2)+'"/>'}
+function conFig(id){var c=null,i,j,k,x=0,y=0,z=0,a,d,n=0;for(i=0;i<SKY.con.length;i++)if(SKY.con[i].id===id)c=SKY.con[i];if(!c||!c.l.length)return '';
+ for(j=0;j<c.l.length;j++)for(k=0;k<c.l[j].length;k++){a=c.l[j][k][0]*RAD;d=c.l[j][k][1]*RAD;x+=Math.cos(d)*Math.cos(a);y+=Math.cos(d)*Math.sin(a);z+=Math.sin(d)}
+ var ra0=Math.atan2(y,x),d0=Math.atan2(z,Math.sqrt(x*x+y*y)),mx=0.01,my=0.01,q,o='',S=SKY.stars,sc;
+ function tp(ra,dec){var da=ra*RAD-ra0,dd=dec*RAD,cc=Math.sin(d0)*Math.sin(dd)+Math.cos(d0)*Math.cos(dd)*Math.cos(da);if(cc<0.25)return null;return [Math.cos(dd)*Math.sin(da)/cc,(Math.cos(d0)*Math.sin(dd)-Math.sin(d0)*Math.cos(dd)*Math.cos(da))/cc]}
+ for(j=0;j<c.l.length;j++)for(k=0;k<c.l[j].length;k++){q=tp(c.l[j][k][0],c.l[j][k][1]);if(q){mx=Math.max(mx,Math.abs(q[0]));my=Math.max(my,Math.abs(q[1]))}}
+ sc=Math.min(135/mx,95/my);function X(q){return +(160-q[0]*sc).toFixed(1)}function Y(q){return +(120-q[1]*sc).toFixed(1)}
+ for(j=0;j<c.l.length;j++){d='';for(k=0;k<c.l[j].length;k++){q=tp(c.l[j][k][0],c.l[j][k][1]);if(q)d+=(d?'L':'M')+X(q)+' '+Y(q)}if(d)o+='<path d="'+d+'" fill="none" stroke="#8fa6ff" stroke-width="1.1" stroke-linejoin="round" opacity=".75"/>'}
+ for(i=0;i<S.length;i++){q=tp(S[i][0],S[i][1]);if(!q)continue;x=X(q);y=Y(q);if(x<2||x>318||y<2||y>238)continue;o+=starDot(x,y,S[i][2],+SKY.col.charAt(i),1.5,1,1);
+  if(S[i].length>3&&S[i][2]<=2.6&&(SKY.names[S[i][3]][0]||S[i][2]<=1.5)&&n<9){n++;o+='<text x="'+(x+7)+'" y="'+(y-6)+'" style="font-size:10px;fill:#cfd8ff;paint-order:stroke;stroke:#070b1f;stroke-width:2.5px">'+esc(SKY.names[S[i][3]][0]||SKY.names[S[i][3]][1])+'</text>'}}
+ return '<div class="sky"><svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(c.n)+'"><defs>'+starDefs()+'<radialGradient id="cfb"><stop offset="0" stop-color="#0c1436"/><stop offset="1" stop-color="#04060f"/></radialGradient></defs><rect width="320" height="240" fill="url(#cfb)"/>'+o+'</svg></div><p class="sub">星座示意图：上方是北。点越大、光晕越亮，星就越亮；颜色是星星本来的颜色。</p>'}
+function skyT(h){var L=skyLoc(),d=new Date(Date.now()+L.tz*3600000),t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h)-L.tz*3600000;if(h<12&&t<Date.now())t+=86400000;return t}
 function skySVG(){var L=skyLoc(),lst=lstDeg(SO.t,L.lon),S=SKY.stars,i,j,k,a,p,q,o='',sun=sunPos(SO.t),sa=altaz(sun.ra,sun.dec,lst,L.lat),day=sa[0]>-6,mo=moonPos(SO.t),ma=altaz(mo.ra,mo.dec,lst,L.lat);
- o+='<circle cx="200" cy="200" r="190" fill="'+(sa[0]>0?'#2b5d9c':day?'#17305e':'#060a1c')+'" stroke="#5c6aa8" stroke-width="1.5"/><circle cx="200" cy="200" r="125" fill="none" stroke="#2b3560" stroke-dasharray="2 4"/><circle cx="200" cy="200" r="63" fill="none" stroke="#2b3560" stroke-dasharray="2 4"/>';
+ var sh=sa[0],lim=sh>0?2.2:sh>-4?2.6:sh<-14?9:2.6+(-4-sh)/10*3.4,dim=sh>0?0.4:sh>-4?0.65:1,bg=sh>0?['#2f69b0','#8ab9e6']:sh>-6?['#16306a','#4a66a8']:sh>-12?['#0c1840','#24366e']:['#060a1c','#131c42'];
+ o+='<defs>'+starDefs()+'<radialGradient id="skb"><stop offset="0" stop-color="'+bg[0]+'"/><stop offset=".62" stop-color="'+bg[0]+'"/><stop offset="1" stop-color="'+bg[1]+'"/></radialGradient><clipPath id="skcp"><circle cx="200" cy="200" r="189"/></clipPath><filter id="skbl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter></defs><circle cx="200" cy="200" r="190" fill="url(#skb)" stroke="#5c6aa8" stroke-width="1.5"/><circle cx="200" cy="200" r="125" fill="none" stroke="#fff" stroke-opacity=".09" stroke-dasharray="2 4"/><circle cx="200" cy="200" r="63" fill="none" stroke="#fff" stroke-opacity=".09" stroke-dasharray="2 4"/>';
+ if(sh<-10){var mw='',gl,gw;for(i=0;i<360;i+=3){gl=(122.93192-i)*RAD;a=altaz(((192.85948+Math.atan2(Math.sin(gl),-Math.sin(27.12825*RAD)*Math.cos(gl))/RAD)%360+360)%360,Math.asin(Math.cos(27.12825*RAD)*Math.cos(gl))/RAD,lst,L.lat);if(a[0]<-6)continue;p=sxy(a);gw=0.5+0.5*Math.cos(i*RAD);mw+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(9+9*gw).toFixed(1)+'" fill="#d5dcff" opacity="'+(0.05+0.06*gw).toFixed(3)+'"/>'}
+  o+='<g clip-path="url(#skcp)"><g filter="url(#skbl)">'+mw+'</g></g>'}
  var info=TX.cons||{},cn=skyNow(),so=selObj();SKH=[];
  for(i=0;i<SKY.con.length;i++){var c=SKY.con[i],sel=c.id===SO.sel,d='';for(j=0;j<c.l.length;j++){var seg=c.l[j],pen=0;for(k=0;k<seg.length;k++){a=altaz(seg[k][0],seg[k][1],lst,L.lat);if(a[0]<0){pen=0;continue}p=sxy(a);d+=(pen?'L':'M')+p[0]+' '+p[1];pen=1}}
-  if(d)o+='<path d="'+d+'" fill="none" stroke="'+(sel?'#ffd35c':'#5f74c4')+'" stroke-width="'+(sel?1.8:0.8)+'" opacity="'+(sel?1:(info[c.id]?0.85:0.45))+'"/>'}
- if(sa[0]<=0)for(i=0;i<S.length;i++){a=altaz(S[i][0],S[i][1],lst,L.lat);if(a[0]<=0)continue;if(day&&S[i][2]>1.5)continue;p=sxy(a);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+Math.max(0.5,3.3-0.62*S[i][2]).toFixed(2)+'" fill="#fff" opacity="'+(S[i][2]<3?1:0.75)+'"/>';
+  if(d&&(sel||!SO.nl))o+='<path d="'+d+'" fill="none" stroke="'+(sel?'#ffd35c':'#8fa6ff')+'" stroke-width="'+(sel?1.6:0.7)+'" stroke-linejoin="round" opacity="'+(sel?1:(info[c.id]?0.5:0.24))+'"/>'}
+ for(i=0;i<S.length;i++){if(S[i][2]>lim)break;a=altaz(S[i][0],S[i][1],lst,L.lat);if(a[0]<=0)continue;p=sxy(a);o+=starDot(+p[0],+p[1],S[i][2],+SKY.col.charAt(i),1,dim,!SO.play);
    if(S[i].length>3)SKH.push([+p[0],+p[1],'s:'+i]);if(S[i].length>3&&(S[i][2]<=1.5||SO.sel==='s:'+i)&&(SKY.names[S[i][3]][0]||SO.sel==='s:'+i))o+='<text x="'+(+p[0]+5)+'" y="'+(+p[1]-4)+'" style="font-size:9px;fill:#cfd8ff">'+esc(SKY.names[S[i][3]][0]||SKY.names[S[i][3]][1])+'</text>'}
  if(SO.ds||(so&&so.kind==='d'))for(i=0;i<(TX.dso||[]).length;i++){var D=TX.dso[i];if(!SO.ds&&SO.sel!=='d:'+D.id)continue;a=altaz(D.ra,D.dec,lst,L.lat);if(a[0]<=0)continue;p=sxy(a);SKH.push([+p[0],+p[1],'d:'+D.id]);o+='<rect x="'+(+p[0]-3)+'" y="'+(+p[1]-3)+'" width="6" height="6" fill="none" stroke="#c9a0ff" stroke-width="1.2" transform="rotate(45 '+p[0]+' '+p[1]+')"/>'+(SO.ds?'<text x="'+(+p[0]+6)+'" y="'+(+p[1]+3)+'" style="font-size:8px;fill:#c9a0ff">'+esc(D.n.replace(/^.* (M\d+)$/,'$1'))+'</text>':'')}
  for(i=0;i<cn.length;i++){c=cn[i].c;if(cn[i].alt<8)continue;if(!info[c.id]&&!SO.all&&c.id!==SO.sel)continue;p=sxy([cn[i].alt,cn[i].az]);o+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" data-k="'+c.id+'" style="font-size:'+(info[c.id]?12:9)+'px;font-weight:700;fill:'+(c.id===SO.sel?'#fff':info[c.id]?'#ffd35c':'#93a0d0')+';paint-order:stroke;stroke:#060a1c;stroke-width:3px">'+esc(c.n)+'</text>'}
@@ -302,12 +325,12 @@ function skySVG(){var L=skyLoc(),lst=lstDeg(SO.t,L.lon),S=SKY.stars,i,j,k,a,p,q,
  o+='<g style="font-size:15px;font-weight:700;fill:#fff"><text x="200" y="26" text-anchor="middle">北</text><text x="200" y="388" text-anchor="middle">南</text><text x="16" y="205">东</text><text x="370" y="205">西</text></g>';
  return {svg:'<div class="sky"><svg id="skm" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">'+o+'</svg></div>',sun:sa[0],moon:ma,cn:cn,pl:pv}}
 function vSkyMap(){$('ttl').textContent='今晚的星空';if(!SKY){app.innerHTML='<div class="card"><p>星图载入中…</p></div>';getj('data/sky.json',function(d){if(d){SKY=d;if(cur==='sky')vSkyMap()}else app.innerHTML='<div class="card"><p>星图没有载入成功，请检查网路后再试一次。</p></div>'});return}
- if(!SO.t)SO.t=Date.now();var L=skyLoc(),r=skySVG(),i,mp=moonPhase(SO.t);
+ if(!SO.t){SO.t=Date.now();var L0=skyLoc(),s0=sunPos(SO.t);if(altaz(s0.ra,s0.dec,lstDeg(SO.t,L0.lon),L0.lat)[0]>-6){SO.t=skyT(20);SO.auto=SO.t}}var L=skyLoc(),r=skySVG(),i,mp=moonPhase(SO.t);
  var h='<div class="card"><h3>在哪里看、什么时候看</h3><div class="acts" style="margin:6px 0"><select class="srch" style="flex:1;min-width:150px;min-height:48px" onchange="SO.city=+this.value;vSkyMap()">'+(SO.geo?'<option value="-1"'+(SO.city<0?' selected':'')+'>我的位置</option>':'')+CITIES.map(function(c,k){return '<option value="'+k+'"'+(SO.city===k?' selected':'')+'>'+c[0]+'</option>'}).join('')+'</select><button class="btn o" onclick="skyGeo()">📍 用我的位置</button></div>';
  h+='<p style="margin:6px 0"><b id="skt">'+esc(L.n)+'　'+skyWhen()+'</b></p>'+(LV.on?'<p class="sub">跟着手机转动的时候，看的是现在的天空。</p>':'<div class="chips"><button class="chip" onclick="SO.t=Date.now();vSkyMap()">现在</button><button class="chip" onclick="skyAt(20)">今晚 8 点</button><button class="chip" onclick="skyAt(22)">今晚 10 点</button><button class="chip" onclick="skyAt(4)">凌晨 4 点</button><button class="chip" onclick="SO.t-=3600000;vSkyMap()">－1 小时</button><button class="chip" onclick="SO.t+=3600000;vSkyMap()">＋1 小时</button></div><div class="acts" style="margin:6px 0"><input class="srch" type="datetime-local" style="flex:1;min-width:190px;min-height:48px" value="'+skyDT()+'" onchange="skySetDT(this.value)" aria-label="选日期和时间"><button class="btn o" id="skp" onclick="skyPlay()">'+(SO.play?'⏸ 停止':'▶ 让天空转动')+'</button></div>')+'</div>';
- if(r.sun>0)h+='<div class="card"><p>☀️ 这个时间是白天，星星看不见。按「今晚 8 点」看晚上的星空。</p></div>';else if(r.sun>-6)h+='<div class="card"><p>🌅 这个时间天还没有全黑，只看得见最亮的几颗星。</p></div>';
+ if(SO.auto&&SO.auto===SO.t&&!LV.on)h+='<div class="card"><p>☀️ 现在是白天，先给你看今晚 8 点的星空。</p></div>';else if(r.sun>0)h+='<div class="card"><p>☀️ 这个时间是白天，星星被阳光盖住了，图上只淡淡画出最亮的几颗。按「今晚 8 点」看晚上的星空。</p></div>';else if(r.sun>-6)h+='<div class="card"><p>🌅 这个时间天还没有全黑，只看得见最亮的几颗星。</p></div>';
  if(LV.on)h=liveBlock()+h;else h+='<div class="acts"><button class="btn g" onclick="liveStart()">📱 跟着手机转动</button></div><p class="sub">按了以后，把手机举向天空，画面会跟着你转，就像透过手机看星星。第一次会问要不要允许「动作与方向」，请按允许。</p><div id="skw">'+r.svg+'</div><p class="sub">这张图是躺着往上看的整片天空：中心是头顶，圆边是地平线。把手机举到头上，让图上的「北」朝向北方，图就和天空对上了（所以东在左边）。</p>';
- h+='<div class="chips"><button class="chip'+(SO.all?' on':'')+'" onclick="SO.all=SO.all?0:1;vSkyMap()">全部 88 个星座</button><button class="chip'+(SO.ds?' on':'')+'" onclick="SO.ds=SO.ds?0:1;vSkyMap()">星云、星团、星系</button><button class="chip'+(ST.red?' on':'')+'" onclick="skyRed()">🔴 夜视红光</button></div><input class="srch" placeholder="🔍 找星座、行星、星星、星云" oninput="skySearch(this.value)"><div class="chips" id="skr"></div>'+skyCard()+skyTonight();
+ h+='<div class="chips"><button class="chip'+(SO.all?' on':'')+'" onclick="SO.all=SO.all?0:1;vSkyMap()">全部 88 个星座</button><button class="chip'+(SO.nl?'':' on')+'" onclick="SO.nl=SO.nl?0:1;vSkyMap()">星座连线</button><button class="chip'+(SO.ds?' on':'')+'" onclick="SO.ds=SO.ds?0:1;vSkyMap()">星云、星团、星系</button><button class="chip'+(ST.red?' on':'')+'" onclick="skyRed()">🔴 夜视红光</button></div><input class="srch" placeholder="🔍 找星座、行星、星星、星云" oninput="skySearch(this.value)"><div class="chips" id="skr"></div>'+skyCard()+skyTonight();
  var up=r.cn.filter(function(x){return x.alt>10&&(TX.cons||{})[x.c.id]}).sort(function(a,b){return b.alt-a.alt});
  h+='<div class="card"><h3>现在看得到的星座</h3><p class="sub">从最高的排到最低的。点一个，星图上会亮起来。</p></div>';
  for(i=0;i<up.length;i++)h+='<button class="ec" onclick="skySel(\''+up[i].c.id+'\')"><i style="background:#1d2752">★</i><span><b>'+esc(up[i].c.n)+'</b><small>'+dirName(up[i].az)+'，高度约 '+Math.round(up[i].alt)+'°</small></span></button>';
@@ -337,7 +360,7 @@ function riseSet(fn,h0){var L=skyLoc(),t0=noon0(),st=360000,i,t,q,a,pa=null,r={r
 function rsText(r){if(r.up===r.n)return '整夜都在地平线上';if(r.up===0)return '今天在这里看不到';return '升起 '+hm(r.rise)+'　最高 '+hm(r.top)+'（'+Math.round(r.ta)+'°）　落下 '+hm(r.set)}
 function skyCard(){var o=selObj();if(!o)return '<div class="card" id="skc"><p class="sub">点星图上的星座名字、行星、月亮或有名字的亮星，看它的介绍、现在的方位和升落时间。也可以在下面搜寻。</p></div>';
  var L=skyLoc(),a=altaz(o.ra,o.dec,lstDeg(SO.t,L.lon),L.lat),rs=riseSet(objFn(o),o.kind==='m'?0.1:-0.6),h='<div class="card" id="skc"><h3>'+esc(o.n)+'</h3><p><b>'+(a[0]>0?'现在在'+dirName(a[1])+'，高度约 '+Math.round(a[0])+'°'+(a[0]>75?'（接近头顶）':a[0]<20?'（贴近地平线，要找没有遮蔽的地方）':''):'现在在地平线下，这个时间看不见')+'</b></p><p class="sub">'+rsText(rs)+'</p>',f;
- if(o.kind==='c'){f=(TX.cons||{})[o.key];if(f)h+='<div class="facts"><div style="grid-column:1/3"><small>最容易看见的时候</small>'+esc(f[0])+'</div><div style="grid-column:1/3"><small>怎么认</small>'+esc(f[1])+'</div></div><p>'+esc(f[2])+'</p>'}
+ if(o.kind==='c'){h+=conFig(o.key);f=(TX.cons||{})[o.key];if(f)h+='<div class="facts"><div style="grid-column:1/3"><small>最容易看见的时候</small>'+esc(f[0])+'</div><div style="grid-column:1/3"><small>怎么认</small>'+esc(f[1])+'</div></div><p>'+esc(f[2])+'</p>'}
  else if(o.kind==='p'){f=byId(TX.solar,['mercury','venus','mars','jupiter','saturn'][o.i]);if(o.el<(o.i===0?15:10))h+='<p>这阵子离太阳太近，看不见。</p>';if(f)h+='<p>'+esc(f.s)+'</p><div class="acts"><button class="btn o" onclick="go(\'b\',\''+f.id+'\')">看'+esc(o.n)+'的照片和介绍 ›</button></div>'}
  else if(o.kind==='m'){f=moonPhase(SO.t);h+='<p>'+f[0]+'，亮面约 '+f[1]+'%。</p><div class="acts"><button class="btn o" onclick="moonCal()">📅 这个月的月相</button><button class="btn o" onclick="go(\'b\',\'moon\')">月亮的照片和介绍 ›</button></div>'}
  else if(o.kind==='s')h+='<div class="facts"><div><small>亮度</small>'+o.mag+' 等'+(o.mag<1?'（非常亮）':o.mag<2?'（很亮）':'')+'</div><div><small>英文名</small>'+esc(o.en)+'</div></div><p class="sub">星等的数字越小，星越亮。</p>';
@@ -387,7 +410,7 @@ function liveEv(e){var al;if(e.webkitCompassHeading!=null)al=360-e.webkitCompass
  if(!LV.raf)LV.raf=(window.requestAnimationFrame||function(f){return setTimeout(f,60)})(function(){LV.raf=0;liveDraw()})}
 function v3(a){var c=Math.cos(a[0]*RAD);return [c*Math.sin(a[1]*RAD),c*Math.cos(a[1]*RAD),Math.sin(a[0]*RAD)]}
 function livePrep(){var L=skyLoc(),lst=lstDeg(SO.t,L.lon),S=SKY.stars,i,j,k,d={st:[],ln:[],lb:[],ob:[],hz:[]},info=TX.cons||{},c,seg,a;
- for(i=0;i<S.length;i++){a=altaz(S[i][0],S[i][1],lst,L.lat);d.st.push([v3(a),S[i][2],S[i].length>3&&S[i][2]<=1.5?SKY.names[S[i][3]][0]:'',S[i].length>3?'s:'+i:''])}
+ for(i=0;i<S.length;i++){a=altaz(S[i][0],S[i][1],lst,L.lat);d.st.push([v3(a),S[i][2],S[i].length>3&&S[i][2]<=1.5?SKY.names[S[i][3]][0]:'',S[i].length>3?'s:'+i:'',+SKY.col.charAt(i)])}
  for(i=0;i<SKY.con.length;i++){c=SKY.con[i];for(j=0;j<c.l.length;j++){seg=[];for(k=0;k<c.l[j].length;k++)seg.push(v3(altaz(c.l[j][k][0],c.l[j][k][1],lst,L.lat)));d.ln.push([seg,c.id])}
   a=altaz(c.c[0],c.c[1],lst,L.lat);d.lb.push([v3(a),c.n,c.id,info[c.id]?1:0,a[0]])}
  var so=selObj();d.tg=null;if(so){a=altaz(so.ra,so.dec,lst,L.lat);d.tg=[v3(a),so.n,so.key,so.kind,a[0]]}
@@ -402,8 +425,8 @@ function liveDraw(){var cv=$('lvc');if(!cv||!LV.on||!LV.d||!LV.m)return;var W=cv
  LV.hit=[];if(LV.cam){g.clearRect(0,0,W,H);g.fillStyle='rgba(6,10,28,.25)'}else g.fillStyle=d.sun>0?'#2b5d9c':d.sun>-6?'#17305e':'#060a1c';g.fillRect(0,0,W,H);
  g.strokeStyle='#4f8a5b';g.lineWidth=2;g.beginPath();q=null;for(i=0;i<d.hz.length;i++){p=pr(d.hz[i]);if(p&&q&&Math.abs(p[0]-q[0])<W)g.moveTo(q[0],q[1]),g.lineTo(p[0],p[1]);q=p}g.stroke();
  g.font='700 18px sans-serif';g.textAlign='center';g.fillStyle='#9fe0ad';for(i=0;i<d.cd.length;i++){p=pr(d.cd[i][0]);if(p)g.fillText(d.cd[i][1],p[0],p[1]-6)}
- for(i=0;i<d.ln.length;i++){s=d.ln[i];g.strokeStyle=s[1]===SO.sel?'#ffd35c':'#5f74c4';g.lineWidth=s[1]===SO.sel?2.2:1;g.beginPath();q=null;for(j=0;j<s[0].length;j++){p=pr(s[0][j]);if(p&&q&&Math.abs(p[0]-q[0])<W*2)g.moveTo(q[0],q[1]),g.lineTo(p[0],p[1]);q=p}g.stroke()}
- g.textAlign='left';if(d.sun<=0)for(i=0;i<d.st.length;i++){s=d.st[i];if(s[0][2]<0)continue;p=pr(s[0]);if(!p||p[0]<-5||p[0]>W+5||p[1]<-5||p[1]>H+5)continue;if(s[3])LV.hit.push([p[0],p[1],s[3]]);g.fillStyle='rgba(255,255,255,'+(s[1]<3?1:0.75)+')';g.beginPath();g.arc(p[0],p[1],Math.max(0.9,4.4-0.8*s[1]),0,6.283);g.fill();if(s[2]){g.font='12px sans-serif';g.fillStyle='#cfd8ff';g.fillText(s[2],p[0]+7,p[1]-6)}}
+ for(i=0;i<d.ln.length;i++){s=d.ln[i];if(SO.nl&&s[1]!==SO.sel)continue;g.strokeStyle=s[1]===SO.sel?'#ffd35c':'rgba(143,166,255,.55)';g.lineWidth=s[1]===SO.sel?2.2:1;g.beginPath();q=null;for(j=0;j<s[0].length;j++){p=pr(s[0][j]);if(p&&q&&Math.abs(p[0]-q[0])<W*2)g.moveTo(q[0],q[1]),g.lineTo(p[0],p[1]);q=p}g.stroke()}
+ g.textAlign='left';if(d.sun<=0)for(i=0;i<d.st.length;i++){s=d.st[i];if(s[0][2]<0)continue;p=pr(s[0]);if(!p||p[0]<-5||p[0]>W+5||p[1]<-5||p[1]>H+5)continue;if(s[3])LV.hit.push([p[0],p[1],s[3]]);var sr=Math.max(0.55,4.4-0.82*s[1]),scl=SCOL[s[4]]||'#fff';if(s[1]<2.3){var gg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],sr*3.6);gg.addColorStop(0,scl);gg.addColorStop(0.3,'rgba(255,255,255,.2)');gg.addColorStop(1,'rgba(255,255,255,0)');g.globalAlpha=0.75;g.fillStyle=gg;g.beginPath();g.arc(p[0],p[1],sr*3.6,0,6.283);g.fill()}g.globalAlpha=s[1]<3.5?1:Math.max(0.3,1-(s[1]-3.5)*0.3);g.fillStyle=scl;g.beginPath();g.arc(p[0],p[1],sr,0,6.283);g.fill();g.globalAlpha=1;if(s[2]){g.font='12px sans-serif';g.fillStyle='#cfd8ff';g.fillText(s[2],p[0]+7,p[1]-6)}}
  g.textAlign='center';for(i=0;i<d.lb.length;i++){s=d.lb[i];if(!s[3]&&!SO.all&&s[2]!==SO.sel)continue;p=pr(s[0]);if(!p)continue;g.font='700 '+(s[3]?16:12)+'px sans-serif';g.lineWidth=4;g.strokeStyle='#060a1c';g.strokeText(s[1],p[0],p[1]);g.fillStyle=s[2]===SO.sel?'#fff':s[3]?'#ffd35c':'#93a0d0';g.fillText(s[1],p[0],p[1])}
  g.textAlign='left';if(SO.ds)for(i=0;i<d.ds.length;i++){s=d.ds[i];p=pr(s[0]);if(!p)continue;LV.hit.push([p[0],p[1],s[2]]);g.strokeStyle='#c9a0ff';g.lineWidth=1.5;g.strokeRect(p[0]-5,p[1]-5,10,10);g.font='12px sans-serif';g.fillStyle='#c9a0ff';g.fillText(s[1],p[0]+9,p[1]+4)}
  for(i=0;i<d.ob.length;i++){s=d.ob[i];p=pr(s[0]);if(!p)continue;if(s[4])LV.hit.push([p[0],p[1],s[4]]);g.fillStyle=s[2];g.beginPath();g.arc(p[0],p[1],s[3],0,6.283);g.fill();g.font='700 15px sans-serif';g.lineWidth=4;g.strokeStyle='#060a1c';g.strokeText(s[1],p[0]+s[3]+5,p[1]+5);g.fillStyle='#ffd35c';g.fillText(s[1],p[0]+s[3]+5,p[1]+5)}
@@ -436,7 +459,7 @@ function qAns(k){var q=QZ.qs[QZ.i],i;if(QZ.done)return;QZ.done=1;for(i=0;i<q.o.l
 function vMe(){$('ttl').textContent='我的';var rd=0,sn=0,k,tot=TX.solar.length+TX.gal.length+TX.sky.length;for(k in ST.read)if(ST.read[k])rd++;for(k in ST.seen)if(ST.seen[k])sn++;
  var h='<div class="card"><h3>我的进度</h3><div class="pst"><span><b>'+rd+'</b>读本读完（共 '+TX.read.length+'）</span><span><b>'+sn+'</b>看过的星球与星系（共 '+tot+'）</span><span><b>'+(ST.best||0)+'</b>测验最高分</span></div><div class="acts"><button class="btn g" onclick="go(\'quiz\')">🎯 宇宙小测验</button></div></div>';
  h+='<div class="card"><h3>设置</h3><p>字的大小</p><div class="chips">'+['标准','大','特大'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>画面</p><div class="chips"><button class="chip'+(!ST.light?' on':'')+'" onclick="ST.light=0;save();skin();vMe()">深色（星空）</button><button class="chip'+(ST.light?' on':'')+'" onclick="ST.light=1;save();skin();vMe()">浅色</button></div><div class="acts"><button class="btn o" onclick="swLang()">🌐 语言</button><button class="btn o" onclick="BGM321.open()">🎵 背景音乐</button></div></div>';
- h+='<div class="card"><h3>更多</h3><div class="acts" style="flex-direction:column;align-items:stretch"><button class="btn o" onclick="go(\'help\')">📘 使用说明</button><button class="btn o" onclick="go(\'src\')">📚 资料来源</button><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.geo+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌍 321世界地理</a><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.hist+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌊 321世界历史</a><button class="btn o" onclick="chkUpd(1)">🔄 检查更新</button></div><p class="sub">版本 '+APPVER+'<br>贵格会新埔教会 · 国度321空中团契</p></div>';
+ h+='<div class="card"><h3>更多</h3><div class="acts" style="flex-direction:column;align-items:stretch"><button class="btn o" onclick="go(\'help\')">📘 使用说明</button><button class="btn o" onclick="go(\'src\')">📚 资料来源</button><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.geo+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌍 321世界地理</a><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.hist+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌊 321世界历史</a><button class="btn o" onclick="chkUpd(1)">🔄 检查更新</button><button class="btn o" onclick="forceUpd()">强制更新</button></div><p class="sub">版本 '+APPVER+'<br>贵格会新埔教会 · 国度321空中团契</p></div>';
  app.innerHTML=h}
 function vSrc(){$('ttl').textContent='资料来源';app.innerHTML='<div class="card"><h3>资料来源</h3><p><b>天文数字</b>：采用美国太空总署（NASA）等机构公布、天文学界通用的约数。许多数字是估计值（例如银河系有多少恒星、宇宙有多少星系），不同的研究会有出入；卫星的数目也会随着新发现增加。</p><p><b>照片</b>：取自美国太空总署的图库（images.nasa.gov），每张照片下面都注明出处和编号。许多天文照片是用紫外线或红外线拍的，颜色是后来加上的，和肉眼看见的不一样。</p><p><b>示意图</b>：轨道、宇宙地址、星座等图是程式画的示意图；除了注明「照比例」的以外，大小和远近都没有照比例。</p><p><b>宇宙的年代</b>：基督徒对创世记的年代有不同的理解。本 App 只介绍观测到的大小和距离，不替年代下定论。</p><p><b>星图</b>：恒星的位置和星座连线取自 d3-celestial（Olaf Frohn，BSD 授权）。星图是照地点和时间算出来的，月亮和行星的位置是简化算法，误差约一度以内。「跟着手机转动」靠手机的指南针和陀螺仪，准确度依手机而定。</p><p><b>经文</b>：和合本。</p><p><b>短文</b>：由本团契编写。</p><p class="sub">发现错误，请告诉带领的同工，我们会更正。</p></div><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ 回到我的</button></div>'}
 function vHelp(){$('ttl').textContent='使用说明';var S=[['✨ 宇宙','最上面是「今天的经文」，每天换一节。下面有十篇短文，点一篇进去读。','按「▶ 朗读这一篇」可以用听的；按「🎵 背景音乐」可以配上音乐。','读完按「我读完这一篇了」，目录上的号码会变成绿色的勾。'],
@@ -470,23 +493,60 @@ function speak(){if(!ttsInit()){toast('朗读模组还没载入，请稍候再�
  try{TTS321.play(us,{title:CHCUR?CHCUR.t:'321认识宇宙',scope:cur+arg})}catch(e){toast('朗读没有成功：'+e.message)}}
 function stopSpeak(){try{if(window.TTS321&&TTSOK)TTS321.stop()}catch(e){}}
 
-/* ── 自动更新（防回圈）── */
-function chkUpd(manual){var x=new XMLHttpRequest();x.open('GET','../version.json?t='+Date.now());x.onload=function(){var v='';try{v=JSON.parse(x.responseText).v}catch(e){}
- if(!v){if(manual)toast('现在连不上，稍后再试');return}
- if(v===APPVER){if(manual)toast('已经是最新版');return}
- var tried='';try{tried=sessionStorage.getItem('wu_upd')||''}catch(e){}
- if(tried===v&&!manual)return;try{sessionStorage.setItem('wu_upd',v)}catch(e){}
- if(window.TTS321&&TTSOK&&TTS321.isOn()&&!manual)return;
- var fin=function(){location.reload()};
- if(window.caches&&caches.keys)caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('wu321-')===0}).map(function(k){return caches.delete(k)}))}).then(fin,fin);else fin()};
- x.onerror=function(){if(manual)toast('现在连不上，稍后再试')};x.send()}
+/* ── 自动更新（说明见 README）── */
+var UPD={reg:null,target:'',pending:false,tm:0,pfx:'wu321-',k:'wu_upd'};
+function ssG(k){try{return sessionStorage.getItem(k)||''}catch(e){return ''}}
+function ssS(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function updBusy(){try{
+ if(window.TTS321&&TTSOK&&TTS321.isOn())return 1;
+ if(typeof LV!=='undefined'&&LV&&LV.on)return 1;
+ if(typeof SO!=='undefined'&&SO&&SO.play)return 1;
+ var a=document.activeElement;if(a&&a.value&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&/^(text|search|)$/.test(a.type||''))))return 1;
+ var m=document.querySelectorAll('audio,video'),i;for(i=0;i<m.length;i++)if(!m[i].paused&&!m[i].ended)return 1;
+}catch(e){}return 0}
+function verFetch(ok,fail){var x=new XMLHttpRequest();x.open('GET','../version.json?t='+Date.now(),true);try{x.setRequestHeader('Cache-Control','no-cache')}catch(e){}x.timeout=15000;
+ x.onload=function(){var v='';try{v=JSON.parse(x.responseText).v||''}catch(e){}if(v)ok(v);else if(fail)fail()};
+ x.onerror=x.ontimeout=function(){if(fail)fail()};x.send()}
+function updBar(on){var b=$('updbar');if(!on){if(b)b.parentNode.removeChild(b);return}
+ if(!b){b=document.createElement('div');b.id='updbar';b.setAttribute('role','button');b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:98;background:#b8860b;color:#fff;font-weight:700;text-align:center;padding:14px 12px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer';b.onclick=function(){applyUpdate(ssG(UPD.k)===UPD.target)};document.body.appendChild(b)}
+ b.textContent='已有新版本，点这里更新'}
+function reloadFresh(){if(window.__reloading)return;window.__reloading=1;location.replace(location.pathname+'?u='+Date.now()+location.hash)}
+function applyUpdate(hard){updBar(false);toast('正在更新到新版…');ssS(UPD.k,UPD.target||'x');
+ if(!hard&&UPD.reg){try{if(UPD.reg.waiting)UPD.reg.waiting.postMessage('skip');UPD.reg.update()}catch(e){}setTimeout(reloadFresh,900);return}
+ ssS(UPD.k+'H',UPD.target||'x');
+ var done=0,fin=function(){if(!done){done=1;reloadFresh()}};
+ try{var p=[];
+  if(window.caches&&caches.keys)p.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf(UPD.pfx)===0}).map(function(k){return caches['delete'](k)}))}));
+  if(UPD.reg)p.push(UPD.reg.unregister());
+  Promise.all(p).then(fin,fin)}catch(e){}
+ setTimeout(fin,1500)}
+function onNewVersion(v){if(!v||v===APPVER)return;UPD.target=v;
+ if(updBusy()){UPD.pending=true;updBar(true);if(!UPD.tm)UPD.tm=setInterval(updIdle,20000);return}
+ if(ssG(UPD.k+'H')===v){updBar(true);return}
+ applyUpdate(ssG(UPD.k)===v)}
+function updIdle(){if(UPD.pending&&!updBusy()){UPD.pending=false;if(UPD.tm){clearInterval(UPD.tm);UPD.tm=0}onNewVersion(UPD.target)}}
+function chkUpd(manual){if(navigator.onLine===false){if(manual)toast('现在连不上，稍后再试');return}
+ try{if(UPD.reg)UPD.reg.update()}catch(e){}
+ verFetch(function(v){if(v===APPVER){if(manual)toast('已经是最新版');return}
+  if(manual){UPD.target=v;applyUpdate(true)}else onNewVersion(v)},function(){if(manual)toast('现在连不上，稍后再试')})}
+function forceUpd(){UPD.target=UPD.target||APPVER;applyUpdate(true)}
+function initUpd(){if(!/^https?:/.test(location.protocol))return;
+ if(/[?&]u=\d+/.test(location.search)&&history.replaceState){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+ if('serviceWorker' in navigator){var sw=navigator.serviceWorker;
+  sw.register('../sw.js',{updateViaCache:'none'}).then(function(reg){UPD.reg=reg;
+   var track=function(w){if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&sw.controller)chkUpd()})};
+   track(reg.installing);track(reg.waiting);reg.addEventListener('updatefound',function(){track(reg.installing)})})['catch'](function(){});
+  sw.addEventListener('message',function(e){var d=e.data||{};if(d.t==='sw-updated'&&d.v&&d.v!==APPVER)onNewVersion(d.v)});
+  sw.addEventListener('controllerchange',function(){if(UPD.target&&UPD.target!==APPVER&&!updBusy())reloadFresh()})}
+ setTimeout(chkUpd,2500);setInterval(chkUpd,30*60*1000);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chkUpd()});
+ window.addEventListener('pageshow',function(e){if(e.persisted)chkUpd()});
+ window.addEventListener('online',function(){chkUpd()})}
 
 /* ── 启动 ── */
 function splash(){var d=document.createElement('div');d.id='splash';d.innerHTML='<img src="../img/cover-sc.jpg" alt="321认识宇宙"><p>诸天述说神的荣耀，穹苍传扬他的手段。<br>认识神所造的宇宙、银河系、太阳系，和我们的地球。</p><button class="btn g" style="font-size:20px;padding:12px 40px">进入</button>';d.onclick=function(){d.parentNode.removeChild(d);ST.in=1;save()};document.body.appendChild(d)}
 app=$('app');load();skin();
-getj('data/text.json',function(d){if(d)TX=d;if(!ST.in&&!location.hash)splash();route();setTimeout(chkUpd,3000)});
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chkUpd()});
-if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})});
+getj('data/text.json',function(d){if(d)TX=d;if(!ST.in&&!location.hash)splash();route();initUpd()});
 </script>
 </body>
 </html>
