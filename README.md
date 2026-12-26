@@ -24,3 +24,10 @@ python3 tools/build.py   # 產生 data/、index.html、sw.js、version.json 和 
 - 經文：和合本。
 
 貴格會新埔教會 · 國度321空中團契
+
+## 觀星（今晚的星空）
+
+- 星圖在「星系星空」分頁最上面，網址 `#/sky`。依地點和時間算出星星的高度和方位，畫成整片天空的圓形星圖。
+- 星表 `src/gen/sky.json` 由 `python3 tools/sky.py <d3-celestial 的 data 資料夾>` 產生（ofrohn/d3-celestial，BSD 授權）；星表不變就不用重跑。
+- 星座介紹在 `src/const.txt`（英文在 `src/en/const.txt`）；城市名單在 `tools/index.html` 的 `CITIES`。
+- 月亮和太陽用簡化算法（月亮誤差約一度）；行星沒有畫。

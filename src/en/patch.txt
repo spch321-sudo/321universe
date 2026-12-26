@@ -63,3 +63,19 @@ settings:{get:function(){return ST.ttsen},save:save}
 <small>圖：'+esc(s.ph[1])+'（'+esc(s.ph[3])+'）</small>
 ====
 <small>Image: '+esc(s.ph[1])+' ('+esc(s.ph[3])+')</small>
+@@@@
+ return (d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日 '+(h<5?'凌晨':h<12?'上午':h<18?'下午':'晚上')+' '+(h%12||12)+':'+(mi<10?'0':'')+mi}
+====
+ return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+' '+d.getUTCDate()+', '+(h%12||12)+':'+(mi<10?'0':'')+mi+(h<12?' AM':' PM')}
+@@@@
+(x.alt>0?'現在在'+dirName(x.az)+'，高度約 '+Math.round(x.alt)+'°'+(x.alt>75?'（接近頭頂）':x.alt<20?'（貼近地平線，要找沒有遮蔽的地方）':''):'現在在地平線下，這個時間看不見')
+====
+(x.alt>0?'Now in the '+dirName(x.az)+', about '+Math.round(x.alt)+'° up'+(x.alt>75?' (nearly overhead)':x.alt<20?' (low on the horizon; find an open view)':''):'Below the horizon now; it cannot be seen at this time')
+@@@@
+mp[0]+'，亮面約 '+mp[1]+'%。'+(r.moon[0]>0?'現在在'+dirName(r.moon[1])+'，高度約 '+Math.round(r.moon[0])+'°。':'這個時間月亮在地平線下。')+(mp[1]>60?'月光很亮的晚上，暗的星會看不清楚。':'')
+====
+mp[0]+', about '+mp[1]+'% lit. '+(r.moon[0]>0?'Now in the '+dirName(r.moon[1])+', about '+Math.round(r.moon[0])+'° up. ':'The Moon is below the horizon at this time. ')+(mp[1]>60?'On nights with a bright Moon, faint stars are hard to see.':'')
+@@@@
+<small>'+dirName(up[i].az)+'，高度約 '+Math.round(up[i].alt)+'°</small>
+====
+<small>In the '+dirName(up[i].az)+', about '+Math.round(up[i].alt)+'° up</small>

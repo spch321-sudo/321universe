@@ -67,7 +67,17 @@ def _en():
         if None in ts: print('!! 英文經文取不到', k); ts = [t for t in ts if t]
         VEN[k] = ['%s %d:%s' % ({'Psalms': 'Psalm'}.get(bk['en'], bk['en']), c, str(a) if a == z else '%d-%d' % (a, z)), ' '.join(ts)]
     E = ROOT + '/en'
-    dump(E + '/data', 'text.json', {'read': RE, 'solar': addph(secs(P[0]), 'b', 1), 'ladder': addph(secs(P[1]), 'w', 1), 'gal': addph(secs(P[2]), 'g', 1), 'sky': addph(secs(P[3]), 'k', 1), 'quiz': QE, 'verses': VEN})
+    CE = {}
+    for l in lines('src/en/const.txt'):
+        p = [x.strip() for x in l.split('|')]
+        if len(p) != 4 or p[0] not in CONS or CJK.search(l): print('!! 英文星座介紹', l[:20]); continue
+        CE[p[0]] = p[1:]
+    if len(CE) != len(CONS): print('!! 英文星座介紹少了', len(CE), len(CONS))
+    SE = json.loads(json.dumps(SKYD))
+    for c in SE['con']: c['n'] = c['en']
+    SE['names'] = [[n[1], n[1]] for n in SE['names']]
+    dump(E + '/data', 'sky.json', SE)
+    dump(E + '/data', 'text.json', {'read': RE, 'solar': addph(secs(P[0]), 'b', 1), 'ladder': addph(secs(P[1]), 'w', 1), 'gal': addph(secs(P[2]), 'g', 1), 'sky': addph(secs(P[3]), 'k', 1), 'quiz': QE, 'cons': CE, 'verses': VEN})
     h = re.sub(r'/\* ──.*?── \*/', '', tpl)
     for x in [x for x in rd('src/en/patch.txt').split('\n@@@@\n') if x.strip()]:
         a, b2 = x.strip('\n').split('\n====\n')
@@ -82,7 +92,7 @@ def _en():
                  ('"PingFang TC","Noto Sans TC","Microsoft JhengHei",', '"Segoe UI",Roboto,"Helvetica Neue",')]:
         if x not in h: print('!! 英文版樣板找不到', x)
         h = h.replace(x, y)
-    left = sorted(set(re.findall(u'[^\'"<>+=|,\\[\\]()]*[\u3400-\u9fff\uff00-\uffef\u3000-\u303f][^\'"<>|,\\[\\]()]*', h)) - set([u'繁體中文', u'简体中文', u'語言 · Language']))
+    left = sorted(set(re.findall(u'[^\'"<>+=|,\\[\\]()]*[\u3400-\u9fff\uff00-\uffef\u3000-\u303f][^\'"<>|,\\[\\]()]*', h)) - set([u'繁體中文', u'简体中文', u'語言 · Language', u'－1 小時', u'＋1 小時']))
     if left: print('!! 英文版還有中文：', left[:40])
     io.open(E + '/index.html', 'w', encoding='utf-8').write(h)
     man = json.load(io.open(ROOT + '/manifest.json', encoding='utf-8'))

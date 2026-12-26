@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321认识宇宙">
 <meta property="og:image" content="../img/cover-sc.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612260824">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612260830">
 <style>
 :root{--bg:#0a0f24;--card:#151c38;--ink:#eef1fa;--sub:#a3add0;--line:#2b3560;--navy:#070b1f;--gold:#ffd35c;--btn:#3b4fb8;--fs:19px;
 --spk-bar-bottom:calc(66px + env(safe-area-inset-bottom));--spk-bar-bg:#070b1f;--spk-bar-on:#ffd35c;--spk-now:#5a4c1c;--spk-bar-z:55;--spk-bar-gap-right:60px}
@@ -95,10 +95,10 @@ blockquote p{margin:0}blockquote small{display:block;color:var(--sub);margin-top
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612260824"></script>
-<script src="../bgm321.js?v=1.0.202612260824"></script>
+<script src="../tts321.js?v=1.0.202612260830"></script>
+<script src="../bgm321.js?v=1.0.202612260830"></script>
 <script>
-var APPVER='1.0.202612260824',LANG='sc',KEY='wu321';
+var APPVER='1.0.202612260830',LANG='sc',KEY='wu321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',geo:'https://spch321-sudo.github.io/321worldgeo/',hist:'https://spch321-sudo.github.io/321worldhistory/'};
 var ST={fs:0,light:0,read:{},seen:{},best:0},TX={read:[],solar:[],ladder:[],gal:[],sky:[],quiz:[],verses:{}},cur='read',arg='',app;
 function $(i){return document.getElementById(i)}
@@ -115,8 +115,8 @@ function swLang(){var L=[['繁体中文','tc'],['简体中文','sc'],['English',
  sheet('<button class="x" onclick="shut()">✕</button><h3>语言 · Language</h3><div class="acts" style="flex-direction:column;align-items:stretch">'+L.map(function(l){return l[1]===LANG?'<button class="btn g" onclick="shut()">✓ '+l[0]+'</button>':'<button class="btn o" onclick="location.href=\''+up+(l[1]==='tc'?'':l[1]+'/')+'index.html\'+(location.hash||\'\')">'+l[0]+'</button>'}).join('')+'</div>')}
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/read').replace(/^#\//,'').split('/');cur=h[0]||'read';arg=h[1]||'';
- var tab={ch:'read',b:'solar',g:'gal',k:'gal',quiz:'me',src:'me',help:'me'}[cur]||cur,b=$('nav').getElementsByTagName('button'),i;for(i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-t')===tab?'on':'';
- ({read:vRead,ch:vCh,where:vWhere,solar:vSolar,b:vBody,gal:vGal,g:vGalaxy,k:vSky,me:vMe,quiz:vQuiz,src:vSrc,help:vHelp}[cur]||vRead)();window.scrollTo(0,0)}
+ var tab={ch:'read',b:'solar',g:'gal',k:'gal',sky:'gal',quiz:'me',src:'me',help:'me'}[cur]||cur,b=$('nav').getElementsByTagName('button'),i;for(i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-t')===tab?'on':'';
+ ({read:vRead,ch:vCh,where:vWhere,solar:vSolar,b:vBody,gal:vGal,g:vGalaxy,k:vSky,sky:vSkyMap,me:vMe,quiz:vQuiz,src:vSrc,help:vHelp}[cur]||vRead)();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 function short(n){return String(n).replace(/[与（(].*$/,'')}
 function byId(l,id){for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null}
@@ -234,7 +234,7 @@ function vBody(){var b=byId(TX.solar,arg);if(!b){vSolar();return}var r=b.id==='s
 
 /* ── 星系与星空 ── */
 function galPic(g){return wrap(400,230,stars(100,400,230,13)+galaxy(200,115,g.x.shape==='irr'?70:100,g.x.shape,g.id.length*7+g.id.charCodeAt(1),g.c,g.x.shape==='edge'?0.16:g.id==='mw'?0.78:0.5,g.id==='mw'?900:700)+(g.id==='mw'?pin(200+100*0.53*Math.cos(1.1),115+100*0.53*Math.sin(1.1)*0.78,'太阳',1):''))}
-function vGal(){$('ttl').textContent='星系与星空';var G=TX.gal,K=TX.sky,i,h='<div class="card"><h3>星系</h3><p class="sub">星系是由几亿到几千亿颗恒星组成的「星之岛」。点名字进去看照片和介绍。</p><div class="facts"><div><small>螺旋星系</small>有旋臂的圆盘</div><div><small>棒旋星系</small>中心多一根棒子</div><div><small>椭圆星系</small>圆球或橄榄球形</div><div><small>不规则星系</small>没有固定形状</div></div></div>';
+function vGal(){$('ttl').textContent='星系与星空';var G=TX.gal,K=TX.sky,i,h='<div class="card"><h3>🔭 今晚的星空</h3><p class="sub">选地点和时间，看现在天上有哪些星座、在哪个方向。</p><div class="acts"><button class="btn g" onclick="go(\'sky\')">打开星图 ›</button></div></div><div class="card"><h3>星系</h3><p class="sub">星系是由几亿到几千亿颗恒星组成的「星之岛」。点名字进去看照片和介绍。</p><div class="facts"><div><small>螺旋星系</small>有旋臂的圆盘</div><div><small>棒旋星系</small>中心多一根棒子</div><div><small>椭圆星系</small>圆球或橄榄球形</div><div><small>不规则星系</small>没有固定形状</div></div></div>';
  for(i=0;i<G.length;i++)h+='<button class="ec" onclick="go(\'g\',\''+G[i].id+'\')">'+thumb(G[i],'<span class="dot" style="background:radial-gradient(circle,#fff,'+G[i].c+' 30%,#0000 70%)"></span>')+'<span><b>'+esc(G[i].n)+(ST.seen['g'+G[i].id]?' ✓':'')+'</b><small>'+esc(G[i].k)+'　'+esc(G[i].s)+'</small></span></button>';
  h+='<div class="card"><h3>圣经里的星空</h3><p class="sub">圣经多次叫人擡头看天。这里是圣经提到的星和天象。</p></div>';
  for(i=0;i<K.length;i++)h+='<button class="ec" onclick="go(\'k\',\''+K[i].id+'\')">'+thumb(K[i],'<i style="background:#1d2752">★</i>')+'<span><b>'+esc(K[i].n)+(ST.seen['k'+K[i].id]?' ✓':'')+'</b><small>'+esc(K[i].k)+'　'+esc(K[i].s)+'</small></span></button>';
@@ -250,6 +250,58 @@ function skyPic(s){var o=stars(140,400,230,17),P={orion:[[150,40,3.2,'#ffb08a'],
  else o+=galaxy(200,125,150,'edge',23,'#c9a0ff',0.16,900);
  return wrap(400,230,o)}
 function vSky(){var s=byId(TX.sky,arg);if(!s){vGal();return}app.innerHTML=secHTML(s,skyPic(s)+photo(s),TX.sky,'k','gal','回到星系与星空')}
+
+/* ── 观星 ── */
+var SKY=null,SO={city:0,t:0,sel:'',all:0,geo:null},RAD=Math.PI/180;
+var CITIES=[['台北',25.03,121.56,8,''],['高雄',22.63,120.30,8,''],['吉隆坡',3.14,101.69,8,''],['新加坡',1.35,103.82,8,''],['香港',22.32,114.17,8,''],['上海',31.23,121.47,8,''],['北京',39.90,116.40,8,''],['奥克兰',-36.85,174.76,12,'s'],['雪梨',-33.87,151.21,10,'s'],['耶路撒冷',31.78,35.22,2,'n'],['伦敦',51.51,-0.13,0,'n'],['洛杉矶',34.05,-118.24,-8,'n'],['纽约',40.71,-74.01,-5,'n']];
+function skyLoc(){if(SO.city<0&&SO.geo)return {n:'我的位置',lat:SO.geo[0],lon:SO.geo[1],tz:-(new Date(SO.t)).getTimezoneOffset()/60};
+ var c=CITIES[Math.max(0,SO.city)],m=(new Date(SO.t)).getUTCMonth(),d=c[4]==='s'?(m>=9||m<=2):c[4]==='n'?(m>=3&&m<=9):0;return {n:c[0],lat:c[1],lon:c[2],tz:c[3]+(d?1:0)}}
+function skyWhen(){var L=skyLoc(),d=new Date(SO.t+L.tz*3600000),h=d.getUTCHours(),mi=d.getUTCMinutes();
+ return (d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日 '+(h<5?'凌晨':h<12?'上午':h<18?'下午':'晚上')+' '+(h%12||12)+':'+(mi<10?'0':'')+mi}
+function skyAt(h){var L=skyLoc(),d=new Date(Date.now()+L.tz*3600000);SO.t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h)-L.tz*3600000;if(h<12&&SO.t<Date.now())SO.t+=86400000;vSkyMap()}
+function lstDeg(t,lon){var d=t/86400000+2440587.5-2451545;return ((280.46061837+360.98564736629*d+lon)%360+360)%360}
+function altaz(ra,dec,L,lat){var H=(L-ra)*RAD,d=dec*RAD,p=lat*RAD,sa=Math.sin(d)*Math.sin(p)+Math.cos(d)*Math.cos(p)*Math.cos(H),alt=Math.asin(Math.max(-1,Math.min(1,sa))),az=Math.atan2(-Math.cos(d)*Math.sin(H),Math.sin(d)*Math.cos(p)-Math.cos(d)*Math.sin(p)*Math.cos(H));return [alt/RAD,(az/RAD+360)%360]}
+function ecl2eq(lam,bet,n){var e=(23.439-0.0000004*n)*RAD,l=lam*RAD,b=bet*RAD;return [(Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l))/RAD+360)%360,Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l))/RAD]}
+function sunPos(t){var n=t/86400000+2440587.5-2451545,g=(357.528+0.9856003*n)*RAD,lam=280.460+0.9856474*n+1.915*Math.sin(g)+0.020*Math.sin(2*g),q=ecl2eq(lam,0,n);return {ra:q[0],dec:q[1],lam:((lam%360)+360)%360}}
+function moonPos(t){var n=t/86400000+2440587.5-2451545,T=n/36525,s=function(a,b){return Math.sin((a+b*T)*RAD)};
+ var lam=218.32+481267.881*T+6.29*s(135.0,477198.87)-1.27*s(259.3,-413335.36)+0.66*s(235.7,890534.22)+0.21*s(269.9,954397.74)-0.19*s(357.5,35999.05)-0.11*s(186.5,966404.03);
+ var bet=5.13*s(93.3,483202.02)+0.28*s(228.2,960400.89)-0.28*s(318.3,6003.15)-0.17*s(217.6,-407332.21),q=ecl2eq(lam,bet,n);return {ra:q[0],dec:q[1],lam:((lam%360)+360)%360}}
+function moonPhase(t){var e=((moonPos(t).lam-sunPos(t).lam)%360+360)%360,f=Math.round((1-Math.cos(e*RAD))/2*100),nm=e<12||e>348?'新月':e<78?'眉月':e<102?'上弦月':e<168?'盈凸月':e<192?'满月':e<258?'亏凸月':e<282?'下弦月':'残月';return [nm,f]}
+function dirName(az){return ['北方','东北方','东方','东南方','南方','西南方','西方','西北方'][Math.round(az/45)%8]}
+function sxy(a){var r=188*(90-a[0])/90;return [(200-r*Math.sin(a[1]*RAD)).toFixed(1),(200-r*Math.cos(a[1]*RAD)).toFixed(1)]}
+function skyNow(){var L=skyLoc(),lst=lstDeg(SO.t,L.lon),out=[],i,c,a;for(i=0;i<SKY.con.length;i++){c=SKY.con[i];a=altaz(c.c[0],c.c[1],lst,L.lat);out.push({c:c,alt:a[0],az:a[1]})}return out}
+function skySVG(){var L=skyLoc(),lst=lstDeg(SO.t,L.lon),S=SKY.stars,i,j,k,a,p,q,o='',sun=sunPos(SO.t),sa=altaz(sun.ra,sun.dec,lst,L.lat),day=sa[0]>-6,mo=moonPos(SO.t),ma=altaz(mo.ra,mo.dec,lst,L.lat);
+ o+='<circle cx="200" cy="200" r="190" fill="'+(sa[0]>0?'#2b5d9c':day?'#17305e':'#060a1c')+'" stroke="#5c6aa8" stroke-width="1.5"/><circle cx="200" cy="200" r="125" fill="none" stroke="#2b3560" stroke-dasharray="2 4"/><circle cx="200" cy="200" r="63" fill="none" stroke="#2b3560" stroke-dasharray="2 4"/>';
+ var info=TX.cons||{},cn=skyNow();
+ for(i=0;i<SKY.con.length;i++){var c=SKY.con[i],sel=c.id===SO.sel,d='';for(j=0;j<c.l.length;j++){var seg=c.l[j],pen=0;for(k=0;k<seg.length;k++){a=altaz(seg[k][0],seg[k][1],lst,L.lat);if(a[0]<0){pen=0;continue}p=sxy(a);d+=(pen?'L':'M')+p[0]+' '+p[1];pen=1}}
+  if(d)o+='<path d="'+d+'" fill="none" stroke="'+(sel?'#ffd35c':'#5f74c4')+'" stroke-width="'+(sel?1.8:0.8)+'" opacity="'+(sel?1:(info[c.id]?0.85:0.45))+'"/>'}
+ if(sa[0]<=0)for(i=0;i<S.length;i++){a=altaz(S[i][0],S[i][1],lst,L.lat);if(a[0]<=0)continue;if(day&&S[i][2]>1.5)continue;p=sxy(a);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+Math.max(0.5,3.3-0.62*S[i][2]).toFixed(2)+'" fill="#fff" opacity="'+(S[i][2]<3?1:0.75)+'"/>';
+   if(S[i].length>3&&S[i][2]<=1.5&&SKY.names[S[i][3]][0])o+='<text x="'+(+p[0]+5)+'" y="'+(+p[1]-4)+'" style="font-size:9px;fill:#cfd8ff">'+esc(SKY.names[S[i][3]][0])+'</text>'}
+ for(i=0;i<cn.length;i++){c=cn[i].c;if(cn[i].alt<8)continue;if(!info[c.id]&&!SO.all&&c.id!==SO.sel)continue;p=sxy([cn[i].alt,cn[i].az]);o+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" data-k="'+c.id+'" style="font-size:'+(info[c.id]?12:9)+'px;font-weight:700;fill:'+(c.id===SO.sel?'#fff':info[c.id]?'#ffd35c':'#93a0d0')+';paint-order:stroke;stroke:#060a1c;stroke-width:3px">'+esc(c.n)+'</text>'}
+ if(ma[0]>0){p=sxy(ma);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#f4f1e4" stroke="#fff"/><text class="lb" x="'+(+p[0]+10)+'" y="'+(+p[1]+4)+'">月亮</text>'}
+ if(sa[0]>0){p=sxy(sa);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#ffc21a"/><text class="lb" x="'+(+p[0]+12)+'" y="'+(+p[1]+4)+'">太阳</text>'}
+ o+='<g style="font-size:15px;font-weight:700;fill:#fff"><text x="200" y="26" text-anchor="middle">北</text><text x="200" y="388" text-anchor="middle">南</text><text x="16" y="205">东</text><text x="370" y="205">西</text></g>';
+ return {svg:'<div class="sky"><svg id="skm" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">'+o+'</svg></div>',sun:sa[0],moon:ma,cn:cn}}
+function skyCard(cn){var c=null,i,x=null;for(i=0;i<cn.length;i++)if(cn[i].c.id===SO.sel){c=cn[i].c;x=cn[i]}if(!c)return '<div class="card" id="skc"><p class="sub">点星图上金色的星座名字，或下面名单里的星座，看它的介绍和现在的方位。</p></div>';
+ var f=(TX.cons||{})[c.id],h='<div class="card" id="skc"><h3>'+esc(c.n)+'</h3><p><b>'+(x.alt>0?'现在在'+dirName(x.az)+'，高度约 '+Math.round(x.alt)+'°'+(x.alt>75?'（接近头顶）':x.alt<20?'（贴近地平线，要找没有遮蔽的地方）':''):'现在在地平线下，这个时间看不见')+'</b></p>';
+ if(f)h+='<div class="facts"><div class="w" style="grid-column:1/3"><small>最容易看见的时候</small>'+esc(f[0])+'</div><div style="grid-column:1/3"><small>怎么认</small>'+esc(f[1])+'</div></div><p>'+esc(f[2])+'</p>';
+ return h+'</div>'}
+function vSkyMap(){$('ttl').textContent='今晚的星空';if(!SKY){app.innerHTML='<div class="card"><p>星图载入中…</p></div>';getj('data/sky.json',function(d){if(d){SKY=d;if(cur==='sky')vSkyMap()}else app.innerHTML='<div class="card"><p>星图没有载入成功，请检查网路后再试一次。</p></div>'});return}
+ if(!SO.t)SO.t=Date.now();var L=skyLoc(),r=skySVG(),i,mp=moonPhase(SO.t);
+ var h='<div class="card"><h3>在哪里看、什么时候看</h3><div class="acts" style="margin:6px 0"><select class="srch" style="flex:1;min-width:150px;min-height:48px" onchange="SO.city=+this.value;vSkyMap()">'+(SO.geo?'<option value="-1"'+(SO.city<0?' selected':'')+'>我的位置</option>':'')+CITIES.map(function(c,k){return '<option value="'+k+'"'+(SO.city===k?' selected':'')+'>'+c[0]+'</option>'}).join('')+'</select><button class="btn o" onclick="skyGeo()">📍 用我的位置</button></div>';
+ h+='<p style="margin:6px 0"><b>'+esc(L.n)+'　'+skyWhen()+'</b></p><div class="chips"><button class="chip" onclick="SO.t=Date.now();vSkyMap()">现在</button><button class="chip" onclick="skyAt(20)">今晚 8 点</button><button class="chip" onclick="skyAt(22)">今晚 10 点</button><button class="chip" onclick="skyAt(4)">凌晨 4 点</button><button class="chip" onclick="SO.t-=3600000;vSkyMap()">－1 小时</button><button class="chip" onclick="SO.t+=3600000;vSkyMap()">＋1 小时</button></div></div>';
+ if(r.sun>0)h+='<div class="card"><p>☀️ 这个时间是白天，星星看不见。按「今晚 8 点」看晚上的星空。</p></div>';else if(r.sun>-6)h+='<div class="card"><p>🌅 这个时间天还没有全黑，只看得见最亮的几颗星。</p></div>';
+ h+=r.svg+'<p class="sub">这张图是躺着往上看的整片天空：中心是头顶，圆边是地平线。把手机举到头上，让图上的「北」朝向北方，图就和天空对上了（所以东在左边）。</p>';
+ h+='<div class="chips"><button class="chip'+(SO.all?' on':'')+'" onclick="SO.all=SO.all?0:1;vSkyMap()">显示全部 88 个星座的名字</button></div>'+skyCard(r.cn);
+ h+='<div class="card"><h3>月亮</h3><p>'+mp[0]+'，亮面约 '+mp[1]+'%。'+(r.moon[0]>0?'现在在'+dirName(r.moon[1])+'，高度约 '+Math.round(r.moon[0])+'°。':'这个时间月亮在地平线下。')+(mp[1]>60?'月光很亮的晚上，暗的星会看不清楚。':'')+'</p></div>';
+ var up=r.cn.filter(function(x){return x.alt>10&&(TX.cons||{})[x.c.id]}).sort(function(a,b){return b.alt-a.alt});
+ h+='<div class="card"><h3>现在看得到的星座</h3><p class="sub">从最高的排到最低的。点一个，星图上会亮起来。</p></div>';
+ for(i=0;i<up.length;i++)h+='<button class="ec" onclick="skySel(\''+up[i].c.id+'\')"><i style="background:#1d2752">★</i><span><b>'+esc(up[i].c.n)+'</b><small>'+dirName(up[i].az)+'，高度约 '+Math.round(up[i].alt)+'°</small></span></button>';
+ if(!up.length)h+='<p class="sub">这个时间没有容易认的星座在高处。换个时间试试。</p>';
+ h+='<div class="card"><h3>观星小提醒</h3><p>1. 找一个没有路灯的地方，让眼睛在黑暗里适应十到二十分钟。</p><p>2. 图上只有恒星和月亮，没有行星。如果天上有一颗很亮、不闪烁、图上却找不到的「星」，多半是金星、木星、火星或土星。</p><p>3. 城市里通常只看得见图上比较大的星点。</p><p>4. 千万不要用眼睛或望远镜直接看太阳。</p></div><div class="acts"><button class="btn o" onclick="go(\'gal\')">回到星系与星空</button></div>';
+ app.innerHTML=h;var sv=$('skm');if(sv)sv.addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k)skySel(k,1)})}
+function skySel(k,stay){SO.sel=SO.sel===k&&stay?'':k;var y=window.pageYOffset;vSkyMap();if(stay)window.scrollTo(0,y);else{var m=$('skm');if(m){m.parentNode.scrollIntoView({block:'start'});window.scrollBy(0,-70)}}}
+function skyGeo(){if(!navigator.geolocation){toast('这支手机没有提供位置，请从名单选一个城市');return}toast('正在取得位置…');navigator.geolocation.getCurrentPosition(function(p){SO.geo=[p.coords.latitude,p.coords.longitude];SO.city=-1;vSkyMap()},function(){toast('没有取得位置，请从名单选一个城市')},{timeout:10000,maximumAge:600000})}
 
 /* ── 小测验 ── */
 var QZ=null;
@@ -268,11 +320,11 @@ function vMe(){$('ttl').textContent='我的';var rd=0,sn=0,k,tot=TX.solar.length
  h+='<div class="card"><h3>设置</h3><p>字的大小</p><div class="chips">'+['标准','大','特大'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>画面</p><div class="chips"><button class="chip'+(!ST.light?' on':'')+'" onclick="ST.light=0;save();skin();vMe()">深色（星空）</button><button class="chip'+(ST.light?' on':'')+'" onclick="ST.light=1;save();skin();vMe()">浅色</button></div><div class="acts"><button class="btn o" onclick="swLang()">🌐 语言</button><button class="btn o" onclick="BGM321.open()">🎵 背景音乐</button></div></div>';
  h+='<div class="card"><h3>更多</h3><div class="acts" style="flex-direction:column;align-items:stretch"><button class="btn o" onclick="go(\'help\')">📘 使用说明</button><button class="btn o" onclick="go(\'src\')">📚 资料来源</button><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.geo+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌍 321世界地理</a><a class="btn o" style="text-decoration:none;text-align:center" href="'+CFG.hist+(LANG==='tc'?'':LANG+'/')+'" target="_blank" rel="noopener">🌊 321世界历史</a><button class="btn o" onclick="chkUpd(1)">🔄 检查更新</button></div><p class="sub">版本 '+APPVER+'<br>贵格会新埔教会 · 国度321空中团契</p></div>';
  app.innerHTML=h}
-function vSrc(){$('ttl').textContent='资料来源';app.innerHTML='<div class="card"><h3>资料来源</h3><p><b>天文数字</b>：采用美国太空总署（NASA）等机构公布、天文学界通用的约数。许多数字是估计值（例如银河系有多少恒星、宇宙有多少星系），不同的研究会有出入；卫星的数目也会随着新发现增加。</p><p><b>照片</b>：取自美国太空总署的图库（images.nasa.gov），每张照片下面都注明出处和编号。许多天文照片是用紫外线或红外线拍的，颜色是后来加上的，和肉眼看见的不一样。</p><p><b>示意图</b>：轨道、宇宙地址、星座等图是程式画的示意图；除了注明「照比例」的以外，大小和远近都没有照比例。</p><p><b>宇宙的年代</b>：基督徒对创世记的年代有不同的理解。本 App 只介绍观测到的大小和距离，不替年代下定论。</p><p><b>经文</b>：和合本。</p><p><b>短文</b>：由本团契编写。</p><p class="sub">发现错误，请告诉带领的同工，我们会更正。</p></div><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ 回到我的</button></div>'}
+function vSrc(){$('ttl').textContent='资料来源';app.innerHTML='<div class="card"><h3>资料来源</h3><p><b>天文数字</b>：采用美国太空总署（NASA）等机构公布、天文学界通用的约数。许多数字是估计值（例如银河系有多少恒星、宇宙有多少星系），不同的研究会有出入；卫星的数目也会随着新发现增加。</p><p><b>照片</b>：取自美国太空总署的图库（images.nasa.gov），每张照片下面都注明出处和编号。许多天文照片是用紫外线或红外线拍的，颜色是后来加上的，和肉眼看见的不一样。</p><p><b>示意图</b>：轨道、宇宙地址、星座等图是程式画的示意图；除了注明「照比例」的以外，大小和远近都没有照比例。</p><p><b>宇宙的年代</b>：基督徒对创世记的年代有不同的理解。本 App 只介绍观测到的大小和距离，不替年代下定论。</p><p><b>星图</b>：恒星的位置和星座连线取自 d3-celestial（Olaf Frohn，BSD 授权）。星图是照地点和时间算出来的，月亮的位置是简化算法，误差约一度；行星没有画。</p><p><b>经文</b>：和合本。</p><p><b>短文</b>：由本团契编写。</p><p class="sub">发现错误，请告诉带领的同工，我们会更正。</p></div><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ 回到我的</button></div>'}
 function vHelp(){$('ttl').textContent='使用说明';var S=[['✨ 宇宙','最上面是「今天的经文」，每天换一节。下面有十篇短文，点一篇进去读。','按「▶ 朗读这一篇」可以用听的；按「🎵 背景音乐」可以配上音乐。','读完按「我读完这一篇了」，目录上的号码会变成绿色的勾。'],
  ['📍 我们在哪里','从地球出发，一层一层往外看：地月系、太阳系、邻近的恒星、银河系、本星系群、超星系团，直到整个看得见的宇宙。','按「往外一层 ›」走到更大的一层；按「‹ 往回一层」回来。','最下面的「我们的宇宙地址」会跟着一层一层写出来。'],
  ['🪐 太阳系','上面有三个按钮：「轨道」看各行星的位置；「大小比一比」照真实比例排出各星球，可以左右滑；「距离比一比」看各行星离太阳多远。','点图上的星球，或下面名单里的名字，看每一颗的介绍。'],
- ['🌌 星系星空','上半是星系，下半是圣经里提到的星和天象。点名字进去看。'],
+ ['🌌 星系星空','最上面的「🔭 今晚的星空」是星图：先选地点（或按「📍 用我的位置」），再选时间，就看得到那时候天上的星座。','星图的中心是头顶，圆边是地平线。把手机举到头上，让图上的「北」朝向北方，就和天空对上了。','点金色的星座名字，或星图下面名单里的星座，可以看介绍和现在的方位。','再往下是星系，和圣经里提到的星和天象。点名字进去看。'],
  ['👤 我的','可以做小测验、调整字的大小、换深色或浅色画面、换繁体或简体、看资料来源、检查更新。','右上角的「Aa」也可以随时换字的大小。'],
  ['📲 加到手机桌面','iPhone：用 Safari 打开，按下面中间的「分享」，选「加入主画面」。','Android：用 Chrome 打开，按右上角「⋮」，选「加到主画面」或「安装应用程式」。']],h='',i,j;
  for(i=0;i<S.length;i++){h+='<div class="card"><h3>'+S[i][0]+'</h3>';for(j=1;j<S[i].length;j++)h+='<p>'+j+'. '+S[i][j]+'</p>';h+='</div>'}

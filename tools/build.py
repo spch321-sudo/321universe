@@ -78,19 +78,27 @@ def addph(secs, kind, lang=0):
         if p: x['ph'] = [p[1], p[3], p[5] if lang else p[4], p[2]]
     return secs
 SOLAR = sections('src/solar.txt'); LADDER = sections('src/ladder.txt'); GAL = sections('src/galaxies.txt'); SKY = sections('src/sky.txt')
+CONS = {}
+for l in lines('src/const.txt'):
+    p = [x.strip() for x in l.split('|')]
+    if len(p) != 4: print('!! 星座介紹格式', l[:20]); continue
+    CONS[p[0]] = p[1:]
+SKYD = json.load(io.open(ROOT + '/src/gen/sky.json', encoding='utf-8'))
+for k in CONS:
+    if k not in [c['id'] for c in SKYD['con']]: print('!! 星座代號', k)
 QUIZ = []
 for l in lines('src/quiz.txt'):
     p = [x.strip() for x in l.split('|')]
     if len(p) != 5 or len(set(p[1:])) != 4: print('!! 題庫格式', l[:30]); continue
     QUIZ.append(p)
 addph(SOLAR, 'b'); addph(GAL, 'g'); addph(SKY, 'k'); addph(LADDER, 'w')
-TEXT = {'read': READ, 'solar': SOLAR, 'ladder': LADDER, 'gal': GAL, 'sky': SKY, 'quiz': QUIZ, 'verses': VERSES}
+TEXT = {'read': READ, 'solar': SOLAR, 'ladder': LADDER, 'gal': GAL, 'sky': SKY, 'quiz': QUIZ, 'cons': CONS, 'verses': VERSES}
 def dump(d, name, obj, conv=None):
     s = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
     if conv: s = conv(s)
     if not os.path.isdir(d): os.makedirs(d)
     io.open(d + '/' + name, 'w', encoding='utf-8').write(s)
-dump(ROOT + '/data', 'text.json', TEXT)
+dump(ROOT + '/data', 'text.json', TEXT); dump(ROOT + '/data', 'sky.json', SKYD)
 tpl = rd('tools/index.html').replace('@@VER@@', VER)
 io.open(ROOT + '/index.html', 'w', encoding='utf-8').write(tpl.replace('@@LANG@@', 'tc'))
 io.open(ROOT + '/sw.js', 'w', encoding='utf-8').write(rd('tools/sw.js').replace('@@VER@@', VER))
@@ -102,7 +110,7 @@ try:
     PM = dict(x.split('=') for x in lines('src/words_sc.txt'))
     PRE = re.compile('|'.join(sorted((re.escape(x) for x in PM), key=lambda x: -len(x))))
     def sc(s): return PRE.sub(lambda m: PM[m.group(0)], cc.convert(s))
-    dump(ROOT + '/sc/data', 'text.json', TEXT, sc)
+    dump(ROOT + '/sc/data', 'text.json', TEXT, sc); dump(ROOT + '/sc/data', 'sky.json', SKYD, sc)
     h = sc(tpl)
     for x, y in [('lang="zh-TW"', 'lang="zh-CN"'), ('href="favicon.png"', 'href="../favicon.png"'), ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
                  ('href="spk.css', 'href="../spk.css'), ('src="tts321.js', 'src="../tts321.js'), ('src="bgm321.js', 'src="../bgm321.js'),

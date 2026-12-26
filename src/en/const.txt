@@ -1,0 +1,23 @@
+# Constellation notes for the stargazing page. Each line: id|best season (Northern Hemisphere evenings)|how to find it|about it
+Ori|Winter|Three bright stars in a row make the “belt,” with two bright stars above and two below forming a rectangle.|The easiest constellation in the whole sky to recognize. The red star at the upper left is Betelgeuse, and the blue-white one at the lower right is Rigel. The hazy glow below the belt is the Orion Nebula.
+UMa|Spring|Seven stars form a dipper.|The Big Dipper is part of the Great Bear, the “Bear” mentioned in the Bible. Follow the line of the two stars at the front of the bowl five times its length to find the North Star.
+UMi|All year (Northern Hemisphere)|The North Star is at the end of the little dipper’s handle.|The Little Bear is best known for Polaris, the North Star. It sits almost exactly above Earth’s axis, so it stays still all night while the other stars circle it. It cannot be seen from the Southern Hemisphere.
+Cas|Fall|Five stars make a W or an M.|Cassiopeia sits across the North Star from the Big Dipper. When the Dipper is low, use Cassiopeia to find north.
+Cyg|Summer|Several stars form a large cross lying along the Milky Way.|Cygnus looks like a swan flying along the Milky Way and is also called the Northern Cross. The bright star at the tail is Deneb, which joins Vega and Altair to form the Summer Triangle.
+Lyr|Summer|A very bright blue-white star with a small parallelogram beside it.|The bright star of Lyra is Vega, the brightest star near the top of the sky on summer nights.
+Aql|Summer|A bright star with a fainter star on each side, three in a row.|The bright star of Aquila is Altair. It and Vega lie on opposite banks of the Milky Way.
+Sco|Summer|A chain of stars forms a big hook, with a bright red star in the middle.|Scorpius really does look like a scorpion with its tail raised. Red Antares is a red supergiant hundreds of times wider than the Sun.
+Sgr|Summer|Several stars form the shape of a teapot.|When you look toward Sagittarius you are looking toward the center of the Milky Way. On summer nights the Milky Way is brightest and widest here.
+Leo|Spring|The stars of the head form a backward question mark.|The bright star at the bottom of Leo’s question mark is Regulus.
+Tau|Winter|An orange-red bright star with a V of stars beside it.|The bright star of Taurus is Aldebaran. The little cluster on the bull’s back is the Pleiades, mentioned in the Bible.
+Gem|Winter|Two stars of about the same brightness side by side.|The two bright stars of Gemini are Castor and Pollux.
+CMa|Winter|Follow Orion’s belt down and to the left to the brightest star you can find.|Sirius in Canis Major is the brightest star in the night sky, only 8.6 light-years away.
+CMi|Winter|A lone bright star to the left of Orion.|The bright star of Canis Minor is Procyon. With Sirius and Betelgeuse it forms the Winter Triangle.
+Vir|Spring|Follow the curve of the Big Dipper’s handle past Arcturus to the next bright star.|The bright star of Virgo is Spica.
+Boo|Spring|Follow the curve of the Big Dipper’s handle to the first bright orange star.|The bright star of Boötes is Arcturus, one of the brightest stars in the northern sky.
+Peg|Fall|Four stars form a very large square.|The Great Square of Pegasus rides high on fall evenings.
+And|Fall|A chain of stars stretching from one corner of the Great Square.|Andromeda holds the Andromeda Galaxy. From a very dark place you can see it as a small smudge of light, another galaxy 2.5 million light-years away.
+Aur|Winter|Several stars form a pentagon, one of them bright and yellow.|The bright star of Auriga is Capella.
+Cru|Spring (all year in the Southern Hemisphere)|Four bright stars form a small cross.|The Southern Cross is the smallest constellation in the sky. It can be seen all year from New Zealand and Australia, and it is on both countries’ flags. From Taiwan it barely clears the southern horizon in spring, and farther north it cannot be seen.
+Cen|Spring (Southern Hemisphere)|Two very bright stars beside the Southern Cross.|Alpha Centauri in Centaurus is the nearest star system to the Sun, about 4.3 light-years away. The line through the two bright stars points to the Southern Cross.
+Car|Winter (the southern sky)|A very bright star far below Sirius.|Canopus in Carina is the second-brightest star in the whole sky. From Taiwan it can be seen low over the southern horizon in winter.
