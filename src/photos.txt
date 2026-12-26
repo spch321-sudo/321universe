@@ -20,3 +20,4 @@ g.m104|m104|PIA15226|NASA/ESA/Hubble Heritage Team (STScI/AURA)|草帽星系（�
 g.m51|m51|GSFC_20171208_Archive_e001925|NASA/ESA/Hubble Heritage Team (STScI/AURA)|渦狀星系（哈伯太空望遠鏡）|The Whirlpool Galaxy, seen by the Hubble Space Telescope
 k.orion|orion|PIA01322|NASA/JPL-Caltech/STScI|獵戶座大星雲（哈伯與史匹哲太空望遠鏡合成）|The Orion Nebula, Hubble and Spitzer images combined
 k.pleiades|pleiades|PIA09262|NASA/JPL-Caltech/J. Stauffer|昴星團（史匹哲太空望遠鏡的紅外線影像，所以是紅色的；肉眼看是藍白色）|The Pleiades in infrared light from the Spitzer Space Telescope, which is why it looks red; to the eye the stars are blue-white
+w.earth|bluemarble|GSFC_20171208_Archive_e001386|NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring|地球：「藍色彈珠 2012」，由 Suomi NPP 衛星繞行地球多圈的影像合成|Earth: “Blue Marble 2012,” a composite of images from several orbits of the Suomi NPP satellite

@@ -83,7 +83,7 @@ for l in lines('src/quiz.txt'):
     p = [x.strip() for x in l.split('|')]
     if len(p) != 5 or len(set(p[1:])) != 4: print('!! 題庫格式', l[:30]); continue
     QUIZ.append(p)
-addph(SOLAR, 'b'); addph(GAL, 'g'); addph(SKY, 'k')
+addph(SOLAR, 'b'); addph(GAL, 'g'); addph(SKY, 'k'); addph(LADDER, 'w')
 TEXT = {'read': READ, 'solar': SOLAR, 'ladder': LADDER, 'gal': GAL, 'sky': SKY, 'quiz': QUIZ, 'verses': VERSES}
 def dump(d, name, obj, conv=None):
     s = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))

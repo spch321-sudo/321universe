@@ -192,7 +192,7 @@ function scene(id){var W=400,H=260,o=stars(90,W,H,7),i,r,a,x,y,L=TX.solar;
   o+='</g>'+pin(200,130,'我們在這裡',1)+'<text x="200" y="258" text-anchor="middle">星系連成絲和網（示意圖）</text>'}
  return wrap(W,H,o)}
 function vWhere(){$('ttl').textContent='我們在哪裡';var L=TX.ladder,i=Math.max(0,Math.min(L.length-1,WS.i)),s=L[i],j;WS.i=i;if(!s){app.innerHTML='';return}
- var h='<div class="steps">';for(j=0;j<L.length;j++)h+='<i'+(j<=i?' class="on"':'')+'></i>';h+='</div>'+scene(s.id);
+ var h='<div class="steps">';for(j=0;j<L.length;j++)h+='<i'+(j<=i?' class="on"':'')+'></i>';h+='</div>'+(photo(s)||scene(s.id));
  h+='<div class="acts" data-noread><button class="btn o" '+(i>0?'onclick="WS.i--;vWhere()"':'disabled style="opacity:.35"')+'>‹ 往回一層</button><button class="btn g" '+(i<L.length-1?'onclick="WS.i++;vWhere()"':'disabled style="opacity:.35"')+'>往外一層 ›</button></div>';
  h+='<div id="read"><div class="card"><p class="sub">第 '+(i+1)+' 層，共 '+L.length+' 層</p><h2 style="margin:0">'+esc(s.n)+'</h2><p><b style="color:var(--gold)">'+esc(s.k)+'</b></p>';
  for(j=0;j<s.p.length;j++)h+='<p>'+esc(s.p[j])+'</p>';h+='</div>';

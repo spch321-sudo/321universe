@@ -67,7 +67,7 @@ def _en():
         if None in ts: print('!! 英文經文取不到', k); ts = [t for t in ts if t]
         VEN[k] = ['%s %d:%s' % ({'Psalms': 'Psalm'}.get(bk['en'], bk['en']), c, str(a) if a == z else '%d-%d' % (a, z)), ' '.join(ts)]
     E = ROOT + '/en'
-    dump(E + '/data', 'text.json', {'read': RE, 'solar': addph(secs(P[0]), 'b', 1), 'ladder': secs(P[1]), 'gal': addph(secs(P[2]), 'g', 1), 'sky': addph(secs(P[3]), 'k', 1), 'quiz': QE, 'verses': VEN})
+    dump(E + '/data', 'text.json', {'read': RE, 'solar': addph(secs(P[0]), 'b', 1), 'ladder': addph(secs(P[1]), 'w', 1), 'gal': addph(secs(P[2]), 'g', 1), 'sky': addph(secs(P[3]), 'k', 1), 'quiz': QE, 'verses': VEN})
     h = re.sub(r'/\* ──.*?── \*/', '', tpl)
     for x in [x for x in rd('src/en/patch.txt').split('\n@@@@\n') if x.strip()]:
         a, b2 = x.strip('\n').split('\n====\n')

@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321 Explore the Universe">
 <meta property="og:image" content="../img/cover-en.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612260618">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612260824">
 <style>
 :root{--bg:#0a0f24;--card:#151c38;--ink:#eef1fa;--sub:#a3add0;--line:#2b3560;--navy:#070b1f;--gold:#ffd35c;--btn:#3b4fb8;--fs:19px;
 --spk-bar-bottom:calc(66px + env(safe-area-inset-bottom));--spk-bar-bg:#070b1f;--spk-bar-on:#ffd35c;--spk-now:#5a4c1c;--spk-bar-z:55;--spk-bar-gap-right:60px}
@@ -95,10 +95,10 @@ blockquote p{margin:0}blockquote small{display:block;color:var(--sub);margin-top
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612260618"></script>
-<script src="../bgm321.js?v=1.0.202612260618"></script>
+<script src="../tts321.js?v=1.0.202612260824"></script>
+<script src="../bgm321.js?v=1.0.202612260824"></script>
 <script>
-var APPVER='1.0.202612260618',LANG='en',KEY='wu321';
+var APPVER='1.0.202612260824',LANG='en',KEY='wu321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',geo:'https://spch321-sudo.github.io/321worldgeo/',hist:'https://spch321-sudo.github.io/321worldhistory/'};
 var ST={fs:0,light:0,read:{},seen:{},best:0},TX={read:[],solar:[],ladder:[],gal:[],sky:[],quiz:[],verses:{}},cur='read',arg='',app;
 function $(i){return document.getElementById(i)}
@@ -192,7 +192,7 @@ function scene(id){var W=400,H=260,o=stars(90,W,H,7),i,r,a,x,y,L=TX.solar;
   o+='</g>'+pin(200,130,'We are here',1)+'<text x="200" y="258" text-anchor="middle">Galaxies link into threads and a web (diagram)</text>'}
  return wrap(W,H,o)}
 function vWhere(){$('ttl').textContent='Where We Are';var L=TX.ladder,i=Math.max(0,Math.min(L.length-1,WS.i)),s=L[i],j;WS.i=i;if(!s){app.innerHTML='';return}
- var h='<div class="steps">';for(j=0;j<L.length;j++)h+='<i'+(j<=i?' class="on"':'')+'></i>';h+='</div>'+scene(s.id);
+ var h='<div class="steps">';for(j=0;j<L.length;j++)h+='<i'+(j<=i?' class="on"':'')+'></i>';h+='</div>'+(photo(s)||scene(s.id));
  h+='<div class="acts" data-noread><button class="btn o" '+(i>0?'onclick="WS.i--;vWhere()"':'disabled style="opacity:.35"')+'>‹ One step in</button><button class="btn g" '+(i<L.length-1?'onclick="WS.i++;vWhere()"':'disabled style="opacity:.35"')+'>One step out ›</button></div>';
  h+='<div id="read"><div class="card"><p class="sub">Step '+(i+1)+' of '+L.length+'</p><h2 style="margin:0">'+esc(s.n)+'</h2><p><b style="color:var(--gold)">'+esc(s.k)+'</b></p>';
  for(j=0;j<s.p.length;j++)h+='<p>'+esc(s.p[j])+'</p>';h+='</div>';
