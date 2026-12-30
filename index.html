@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321認識宇宙">
 <meta property="og:image" content="img/cover-tc.jpg">
-<link rel="stylesheet" href="spk.css?v=1.0.202612260920">
+<link rel="stylesheet" href="spk.css?v=1.0.202612260920-hub1230">
 <style>
 :root{--bg:#0a0f24;--card:#151c38;--ink:#eef1fa;--sub:#a3add0;--line:#2b3560;--navy:#070b1f;--gold:#ffd35c;--btn:#3b4fb8;--fs:19px;
 --spk-bar-bottom:calc(66px + env(safe-area-inset-bottom));--spk-bar-bg:#070b1f;--spk-bar-on:#ffd35c;--spk-now:#5a4c1c;--spk-bar-z:55;--spk-bar-gap-right:60px}
@@ -100,10 +100,10 @@ html.red{filter:grayscale(1) sepia(1) saturate(9) hue-rotate(-38deg) brightness(
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="tts321.js?v=1.0.202612260920"></script>
-<script src="bgm321.js?v=1.0.202612260920"></script>
+<script src="tts321.js?v=1.0.202612260920-hub1230"></script>
+<script src="bgm321.js?v=1.0.202612260920-hub1230"></script>
 <script>
-var APPVER='1.0.202612260920',LANG='tc',KEY='wu321';
+var APPVER='1.0.202612260920-hub1230',LANG='tc',KEY='wu321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',geo:'https://spch321-sudo.github.io/321worldgeo/',hist:'https://spch321-sudo.github.io/321worldhistory/'};
 var ST={fs:0,light:0,read:{},seen:{},best:0},TX={read:[],solar:[],ladder:[],gal:[],sky:[],quiz:[],verses:{}},cur='read',arg='',app;
 function $(i){return document.getElementById(i)}
@@ -549,6 +549,6 @@ function splash(){var d=document.createElement('div');d.id='splash';d.innerHTML=
 app=$('app');load();skin();
 getj('data/text.json',function(d){if(d)TX=d;if(!ST.in&&!location.hash)splash();route();initUpd()});
 </script>
-<script src="eco321.js?v=eco1230b" data-auto></script>
+<script src="eco321.js?v=eco1230g" data-auto></script>
 </body>
 </html>
